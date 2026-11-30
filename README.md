@@ -247,14 +247,14 @@ original README. They are retained as reported; the 8-PE area and timing
 match the latest reported benchmark above. Other configurations were not
 remeasured in that invocation:
 
-| Metric | 2 PE design | 4 PE design | 8 PE design |
-|---|---:|---:|---:|---:|
-| Area | 213215.226 um^2 | 2458191.464 um^2 | 310231.544 um^2 |
-| Critical path | 1.28 ns | 1.34 ns | 1.36 ns |
-| Start-to-done latency | 674 cycles | 386 cycles | 242 cycles |
-| Worst slack at a 5 ns constraint | 3.68 ns | 3.62 ns | 3.60 ns |
-| WNS | 0.000 ns | 0.000 ns | 0.000 ns |
-| TNS | 0.000 ns | 0.000 ns | 0.000 ns |
+| Metric | 2 PEs | 4 PEs | 8 PEs |
+| --- | ---: | ---: | ---: |
+| Area (µm²) | 213,215.226 | 245,891.464 | 310,231.544 |
+| Critical path (ns) | 1.28 | 1.34 | 1.36 |
+| Start-to-done latency (cycles) | 674 | 386 | 242 |
+| Worst slack at a 5 ns constraint (ns) | 3.68 | 3.62 | 3.60 |
+| WNS (ns) | 0.000 | 0.000 | 0.000 |
+| TNS (ns) | 0.000 | 0.000 | 0.000 |
 
 ## Development environment
 
