@@ -13,6 +13,8 @@ module Component.NTT
 
 import Component.NTTConfig
   ( PECount
+  , LogicalRowCount
+  , RamsPerCluster
   )
 
 import Component.NTTCore
@@ -59,6 +61,11 @@ import Prelude hiding ((!!), map, not, repeat, zipWith, (&&))
 
 type Poly = Vec 256 Coeff
 
+type OutputRows = Vec LogicalRowCount (Vec RamsPerCluster Coeff)
+
+emptyOutputRows :: OutputRows
+emptyOutputRows = repeat (repeat 0)
+
 -- ------------------------------------------------------------------
 -- Controller state
 -- stateUseA == True  : read A, write B
@@ -83,7 +90,8 @@ data NTTState = NTTState
   , stateLoadRow   :: LogicalRow
   , stateUnloadRow :: LogicalRow
   , stateInput     :: Poly
-  , stateOutput    :: Poly
+  , stateOutputLower :: OutputRows
+  , stateOutputUpper :: OutputRows
   }
   deriving (Generic, NFDataX)
 
@@ -100,7 +108,8 @@ initialState =
     , stateLoadRow   = 0
     , stateUnloadRow = 0
     , stateInput     = repeat 0
-    , stateOutput    = repeat 0
+    , stateOutputLower = emptyOutputRows
+    , stateOutputUpper = emptyOutputRows
     }
 
 type UnloadMeta =
@@ -184,33 +193,24 @@ makeUnloadReadAddresses sourceBase unloadRow =
   repeat
     (physicalRow sourceBase unloadRow)
 
-collectUnloadRow
-  :: UnloadMeta
-  -> ReadResults
-  -> NTTState
-  -> NTTState
+collectUnloadRow :: UnloadMeta -> ReadResults -> NTTState -> NTTState
 collectUnloadRow (valid, unloadRow) ramOutputs state
-  | not valid =
-      state
-
+  | not valid = state
   | otherwise =
       state
-        { stateOutput =
-            C.foldl
-              storeCoefficient
-              (stateOutput state)
-              (C.zip C.indicesI ramOutputs)
+        { stateOutputLower =
+            C.replace unloadRow lowerRow (stateOutputLower state)
+        , stateOutputUpper =
+            C.replace unloadRow upperRow (stateOutputUpper state)
         }
   where
-    storeCoefficient
-      :: Poly
-      -> (RamIndex, Coeff)
-      -> Poly
-    storeCoefficient poly (ramIndex, coefficient) =
-      replace
-        (memoryCoefficientIndex unloadRow ramIndex)
-        coefficient
-        poly
+    (lowerRow, upperRow) =
+      C.splitAt (SNat @RamsPerCluster) ramOutputs
+
+currentResult :: NTTState -> Poly
+currentResult state =
+  C.concat (stateOutputLower state)
+    C.++ C.concat (stateOutputUpper state)
 
 nttNextState
   :: NTTState
@@ -238,7 +238,8 @@ nttNextState
               , stateLoadRow   = 0
               , stateUnloadRow = 0
               , stateInput     = inputPoly
-              , stateOutput    = repeat 0
+              , stateOutputLower = emptyOutputRows
+              , stateOutputUpper = emptyOutputRows
               }
           else
             stateAfterUnload
@@ -345,7 +346,7 @@ nttPipelined
 nttPipelined inputSignal =
   bundle
     ( fmap stateDone stateSignal
-    , fmap stateOutput stateSignal
+    , fmap currentResult stateSignal
     )
   where
 
