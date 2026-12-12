@@ -45,14 +45,14 @@
         },
         {
             "name": "NTT256.v",
-            "sha256": "a8e4bfaf0d9237603198494d7a4c88bf063a674087759e4bc0b8ce03ed108362"
+            "sha256": "b9012c8b8fa0a904c1c03ae0ef31ee64013b7a6abececa4377d57b7ae23bc11b"
         }
     ],
     "flags": [
         20,
         20
     ],
-    "hash": "d097646e230266216defa4bd5f46dc939821b572f5524e64163382fbbcc5522b",
+    "hash": "8a1436a768f8464746b0c862a977158a2d0ef9ac844dbd56f93357323014056a",
     "top_component": {
         "name": "NTT256",
         "ports_flat": [

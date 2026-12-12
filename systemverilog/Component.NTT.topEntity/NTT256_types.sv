@@ -36,12 +36,6 @@ package NTT256_types;
     logic [33:0] MulPartial3_sel2;
   } MulPartial3;
   typedef struct packed {
-    logic [2:0] Tuple2_1_sel0;
-    logic [22:0] Tuple2_1_sel1;
-  } Tuple2_1;
-  typedef Tuple2_1  array_of_8_Tuple2_1 [0:7];
-  typedef logic [2:0] array_of_8_logic_vector_3 [0:7];
-  typedef struct packed {
     logic [22:0] Tuple2_0_sel0;
     logic [22:0] Tuple2_0_sel1;
   } Tuple2_0;
@@ -72,26 +66,31 @@ package NTT256_types;
     logic Tuple2_2_sel0;
     logic [4:0] Tuple2_2_sel1;
   } Tuple2_2;
+  typedef logic [22:0] array_of_4_logic_vector_23 [0:3];
+  typedef struct packed {
+    logic[0:3][22:0] Tuple2_1_sel0;
+    logic[0:3][22:0] Tuple2_1_sel1;
+  } Tuple2_1;
+  typedef logic [0:3][22:0] array_of_32_array_of_4_logic_vector_23 [0:31];
   typedef Tuple3  array_of_2_Tuple3 [0:1];
   typedef logic [7:0] array_of_2_logic_vector_8 [0:1];
   typedef logic [22:0] array_of_256_logic_vector_23 [0:255];
   typedef struct packed {
+    logic [2:0] Tuple10_sel0;
+    logic Tuple10_sel1;
+    logic [2:0] Tuple10_sel2;
+    logic [5:0] Tuple10_sel3;
+    logic [5:0] Tuple10_sel4;
+    logic [4:0] Tuple10_sel5;
+    logic [4:0] Tuple10_sel6;
+    logic[0:255][22:0] Tuple10_sel7;
+    logic[0:31][0:3][22:0] Tuple10_sel8;
+    logic[0:31][0:3][22:0] Tuple10_sel9;
+  } Tuple10;
+  typedef struct packed {
     logic Tuple2_3_sel0;
     logic[0:255][22:0] Tuple2_3_sel1;
   } Tuple2_3;
-  typedef struct packed {
-    logic [2:0] Tuple9_sel0;
-    logic Tuple9_sel1;
-    logic [2:0] Tuple9_sel2;
-    logic [5:0] Tuple9_sel3;
-    logic [5:0] Tuple9_sel4;
-    logic [4:0] Tuple9_sel5;
-    logic [4:0] Tuple9_sel6;
-    logic[0:255][22:0] Tuple9_sel7;
-    logic[0:255][22:0] Tuple9_sel8;
-  } Tuple9;
-  typedef logic [0:255][22:0] array_of_8_array_of_256_logic_vector_23 [0:7];
-  typedef logic [0:255][22:0] array_of_9_array_of_256_logic_vector_23 [0:8];
   typedef struct packed {
     logic [2:0] NTTState_sel0;
     logic NTTState_sel1;
@@ -101,7 +100,8 @@ package NTT256_types;
     logic [4:0] NTTState_sel5;
     logic [4:0] NTTState_sel6;
     logic[0:255][22:0] NTTState_sel7;
-    logic[0:255][22:0] NTTState_sel8;
+    logic[0:31][0:3][22:0] NTTState_sel8;
+    logic[0:31][0:3][22:0] NTTState_sel9;
   } NTTState;
   typedef struct packed {
     logic [22:0] Tuple2_4_sel0;
@@ -117,6 +117,7 @@ package NTT256_types;
     logic [24:0] Mont3Low_sel1;
     logic [1:0] Mont3Low_sel2;
   } Mont3Low;
+  typedef logic [22:0] array_of_128_logic_vector_23 [0:127];
   typedef logic [22:0] array_of_2_logic_vector_23 [0:1];
   typedef logic [0:1][22:0] array_of_4_array_of_2_logic_vector_23 [0:3];
   function automatic logic [0:47][22:0] array_of_48_logic_vector_23_to_lv(array_of_48_logic_vector_23 i);
@@ -142,30 +143,6 @@ package NTT256_types;
   function automatic array_of_8_logic_vector_30 array_of_8_logic_vector_30_cons(logic [29:0] x,logic [29:0] xs [0:6]);
     array_of_8_logic_vector_30_cons[0] = x;
     array_of_8_logic_vector_30_cons[1:7] = xs;
-  endfunction
-  function automatic logic [0:7][25:0] array_of_8_Tuple2_1_to_lv(array_of_8_Tuple2_1 i);
-    for (int n = 0; n < 8; n=n+1)
-      array_of_8_Tuple2_1_to_lv[n] = i[n];
-  endfunction
-  function automatic array_of_8_Tuple2_1 array_of_8_Tuple2_1_from_lv(logic [0:7][25:0] i);
-    for (int n = 0; n < 8; n=n+1)
-      array_of_8_Tuple2_1_from_lv[n] = i[n];
-  endfunction
-  function automatic array_of_8_Tuple2_1 array_of_8_Tuple2_1_cons(Tuple2_1 x,Tuple2_1  xs [0:6]);
-    array_of_8_Tuple2_1_cons[0] = x;
-    array_of_8_Tuple2_1_cons[1:7] = xs;
-  endfunction
-  function automatic logic [0:7][2:0] array_of_8_logic_vector_3_to_lv(array_of_8_logic_vector_3 i);
-    for (int n = 0; n < 8; n=n+1)
-      array_of_8_logic_vector_3_to_lv[n] = i[n];
-  endfunction
-  function automatic array_of_8_logic_vector_3 array_of_8_logic_vector_3_from_lv(logic [0:7][2:0] i);
-    for (int n = 0; n < 8; n=n+1)
-      array_of_8_logic_vector_3_from_lv[n] = i[n];
-  endfunction
-  function automatic array_of_8_logic_vector_3 array_of_8_logic_vector_3_cons(logic [2:0] x,logic [2:0] xs [0:6]);
-    array_of_8_logic_vector_3_cons[0] = x;
-    array_of_8_logic_vector_3_cons[1:7] = xs;
   endfunction
   function automatic logic [0:1][45:0] array_of_2_Tuple2_0_to_lv(array_of_2_Tuple2_0 i);
     for (int n = 0; n < 2; n=n+1)
@@ -215,6 +192,30 @@ package NTT256_types;
     array_of_2_signed_64_cons[0] = x;
     array_of_2_signed_64_cons[1:1] = xs;
   endfunction
+  function automatic logic [0:3][22:0] array_of_4_logic_vector_23_to_lv(array_of_4_logic_vector_23 i);
+    for (int n = 0; n < 4; n=n+1)
+      array_of_4_logic_vector_23_to_lv[n] = i[n];
+  endfunction
+  function automatic array_of_4_logic_vector_23 array_of_4_logic_vector_23_from_lv(logic [0:3][22:0] i);
+    for (int n = 0; n < 4; n=n+1)
+      array_of_4_logic_vector_23_from_lv[n] = i[n];
+  endfunction
+  function automatic array_of_4_logic_vector_23 array_of_4_logic_vector_23_cons(logic [22:0] x,logic [22:0] xs [0:2]);
+    array_of_4_logic_vector_23_cons[0] = x;
+    array_of_4_logic_vector_23_cons[1:3] = xs;
+  endfunction
+  function automatic logic [0:31][91:0] array_of_32_array_of_4_logic_vector_23_to_lv(array_of_32_array_of_4_logic_vector_23 i);
+    for (int n = 0; n < 32; n=n+1)
+      array_of_32_array_of_4_logic_vector_23_to_lv[n] = i[n];
+  endfunction
+  function automatic array_of_32_array_of_4_logic_vector_23 array_of_32_array_of_4_logic_vector_23_from_lv(logic [0:31][91:0] i);
+    for (int n = 0; n < 32; n=n+1)
+      array_of_32_array_of_4_logic_vector_23_from_lv[n] = i[n];
+  endfunction
+  function automatic array_of_32_array_of_4_logic_vector_23 array_of_32_array_of_4_logic_vector_23_cons(array_of_4_logic_vector_23 x,logic [0:3][22:0] xs [0:30]);
+    array_of_32_array_of_4_logic_vector_23_cons[0] = {array_of_4_logic_vector_23_to_lv(x)};
+    array_of_32_array_of_4_logic_vector_23_cons[1:31] = xs;
+  endfunction
   function automatic logic [0:1][68:0] array_of_2_Tuple3_to_lv(array_of_2_Tuple3 i);
     for (int n = 0; n < 2; n=n+1)
       array_of_2_Tuple3_to_lv[n] = i[n];
@@ -251,29 +252,17 @@ package NTT256_types;
     array_of_256_logic_vector_23_cons[0] = x;
     array_of_256_logic_vector_23_cons[1:255] = xs;
   endfunction
-  function automatic logic [0:7][5887:0] array_of_8_array_of_256_logic_vector_23_to_lv(array_of_8_array_of_256_logic_vector_23 i);
-    for (int n = 0; n < 8; n=n+1)
-      array_of_8_array_of_256_logic_vector_23_to_lv[n] = i[n];
+  function automatic logic [0:127][22:0] array_of_128_logic_vector_23_to_lv(array_of_128_logic_vector_23 i);
+    for (int n = 0; n < 128; n=n+1)
+      array_of_128_logic_vector_23_to_lv[n] = i[n];
   endfunction
-  function automatic array_of_8_array_of_256_logic_vector_23 array_of_8_array_of_256_logic_vector_23_from_lv(logic [0:7][5887:0] i);
-    for (int n = 0; n < 8; n=n+1)
-      array_of_8_array_of_256_logic_vector_23_from_lv[n] = i[n];
+  function automatic array_of_128_logic_vector_23 array_of_128_logic_vector_23_from_lv(logic [0:127][22:0] i);
+    for (int n = 0; n < 128; n=n+1)
+      array_of_128_logic_vector_23_from_lv[n] = i[n];
   endfunction
-  function automatic array_of_8_array_of_256_logic_vector_23 array_of_8_array_of_256_logic_vector_23_cons(array_of_256_logic_vector_23 x,logic [0:255][22:0] xs [0:6]);
-    array_of_8_array_of_256_logic_vector_23_cons[0] = {array_of_256_logic_vector_23_to_lv(x)};
-    array_of_8_array_of_256_logic_vector_23_cons[1:7] = xs;
-  endfunction
-  function automatic logic [0:8][5887:0] array_of_9_array_of_256_logic_vector_23_to_lv(array_of_9_array_of_256_logic_vector_23 i);
-    for (int n = 0; n < 9; n=n+1)
-      array_of_9_array_of_256_logic_vector_23_to_lv[n] = i[n];
-  endfunction
-  function automatic array_of_9_array_of_256_logic_vector_23 array_of_9_array_of_256_logic_vector_23_from_lv(logic [0:8][5887:0] i);
-    for (int n = 0; n < 9; n=n+1)
-      array_of_9_array_of_256_logic_vector_23_from_lv[n] = i[n];
-  endfunction
-  function automatic array_of_9_array_of_256_logic_vector_23 array_of_9_array_of_256_logic_vector_23_cons(array_of_256_logic_vector_23 x,logic [0:255][22:0] xs [0:7]);
-    array_of_9_array_of_256_logic_vector_23_cons[0] = {array_of_256_logic_vector_23_to_lv(x)};
-    array_of_9_array_of_256_logic_vector_23_cons[1:8] = xs;
+  function automatic array_of_128_logic_vector_23 array_of_128_logic_vector_23_cons(logic [22:0] x,logic [22:0] xs [0:126]);
+    array_of_128_logic_vector_23_cons[0] = x;
+    array_of_128_logic_vector_23_cons[1:127] = xs;
   endfunction
   function automatic logic [0:1][22:0] array_of_2_logic_vector_23_to_lv(array_of_2_logic_vector_23 i);
     for (int n = 0; n < 2; n=n+1)

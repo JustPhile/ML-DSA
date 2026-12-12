@@ -249,7 +249,7 @@ remeasured in that invocation:
 
 | Metric | 2 PEs | 4 PEs | 8 PEs |
 | --- | ---: | ---: | ---: |
-| Area (µm²) | 213,215.226 | 245,891.464 | 310,231.544 |
+| Area (µm²) | 213222.940 | 245,891.464 | 310,231.544 |
 | Critical path (ns) | 1.28 | 1.34 | 1.36 |
 | Start-to-done latency (cycles) | 674 | 386 | 242 |
 | Worst slack at a 5 ns constraint (ns) | 3.68 | 3.62 | 3.60 |

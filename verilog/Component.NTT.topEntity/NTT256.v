@@ -176,38 +176,38 @@ module NTT256
                                                           23'd0,   23'd0,
                                                           23'd0,   23'd0,
                                                           23'd0,   23'd0},
- {23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-  23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0}};
+ {{23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0}},
+ {{23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+  {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0}}};
   wire  finalReturned;
   reg [11804:0] result_11;
   wire [11804:0] c$case_alt_0;
@@ -228,9 +228,10 @@ module NTT256
   wire [2:0] stateStage1;
   wire  stateDone1;
   wire [2:0] eta1;
-  wire [52991:0] ws;
-  wire [47103:0] ws1;
-  wire [207:0] xs0;
+  wire [2943:0] c$nttNextState_$j_tupIn_app_arg;
+  wire [2943:0] c$nttNextState_$j_tupIn_app_arg_0;
+  wire [183:0] ds3;
+  wire signed [63:0] c$nttNextState_$j_tupIn_app_arg_1;
   wire [4:0] unloadRow;
   wire [183:0] result_14;
   reg [239:0] c$memoryOutputs_case_alt;
@@ -284,22 +285,22 @@ module NTT256
   wire [7:0] c$i_61;
   wire [5:0] c$i_62;
   wire [2:0] result_selection_9;
-  wire [47103:0] c$vec2;
-  wire [23:0] xs0_res;
+  wire [2943:0] c$vec_0;
+  wire [2943:0] c$vec_1;
   wire [2:0] c$memoryOutputs_case_alt_selection_1;
-  wire [239:0] c$vec_0;
-  wire [137:0] c$vec_1;
   wire [239:0] c$vec_2;
-  wire [4:0] c$i_1223;
+  wire [137:0] c$vec_3;
+  wire [239:0] c$vec_4;
+  wire [4:0] c$i_1215;
   wire [2:0] c$memoryOutputs_case_alt_selection_4;
-  wire [5:0] c$i_1225;
-  wire [4:0] c$i_1227;
+  wire [5:0] c$i_1217;
+  wire [4:0] c$i_1219;
   wire [2:0] c$dtt_rhs_4;
   wire [7:0] c$bv_38;
   wire [5888:0] result_0;
 
   assign result_0 = {stateSignal[11801:11801],
-                     stateSignal[5887:0]};
+                     {(stateSignal[5887:2944]),(stateSignal[2943:0])}};
 
   // register begin
   always @(posedge clk or  posedge  rst) begin : c$x_app_arg_register
@@ -697,38 +698,38 @@ module NTT256
                                                             23'd0,   23'd0,
                                                             23'd0,   23'd0,
                                                             23'd0,   23'd0},
-   {23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,
-    23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0,   23'd0}};
+   {{23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0}},
+   {{23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0},
+    {23'd0,   23'd0,   23'd0,   23'd0},   {23'd0,   23'd0,   23'd0,   23'd0}}};
     end else if (en) begin
       stateSignal <= result_11;
     end
@@ -753,7 +754,8 @@ module NTT256
                              c$nttNextState_$j_tupIn[11785:11781],
                              c$nttNextState_$j_tupIn[11780:11776],
                              c$nttNextState_$j_tupIn[11775:5888],
-                             c$nttNextState_$j_tupIn[5887:0]};
+                             c$nttNextState_$j_tupIn[5887:2944],
+                             c$nttNextState_$j_tupIn[2943:0]};
     endcase
   end
 
@@ -765,7 +767,8 @@ module NTT256
                                                                            c$nttNextState_$j_tupIn[11785:11781],
                                                                            c$nttNextState_$j_tupIn[11780:11776],
                                                                            c$nttNextState_$j_tupIn[11775:5888],
-                                                                           c$nttNextState_$j_tupIn[5887:0]} : {3'd4,
+                                                                           c$nttNextState_$j_tupIn[5887:2944],
+                                                                           c$nttNextState_$j_tupIn[2943:0]} : {3'd4,
                                                                                                                1'b0,
                                                                                                                c$nttNextState_$j_tupIn[11800:11798],
                                                                                                                c$nttNextState_$j_tupIn[11797:11792],
@@ -773,7 +776,8 @@ module NTT256
                                                                                                                c$nttNextState_$j_tupIn[11785:11781],
                                                                                                                c$nttNextState_$j_tupIn[11780:11776] + 5'd1,
                                                                                                                c$nttNextState_$j_tupIn[11775:5888],
-                                                                                                               c$nttNextState_$j_tupIn[5887:0]};
+                                                                                                               c$nttNextState_$j_tupIn[5887:2944],
+                                                                                                               c$nttNextState_$j_tupIn[2943:0]};
 
   assign c$case_alt_1 = finalReturned ? result_12 : {3'd3,
                                                      1'b0,   c$nttNextState_$j_tupIn[11800:11798],
@@ -782,7 +786,8 @@ module NTT256
                                                      c$nttNextState_$j_tupIn[11785:11781],
                                                      c$nttNextState_$j_tupIn[11780:11776],
                                                      c$nttNextState_$j_tupIn[11775:5888],
-                                                     c$nttNextState_$j_tupIn[5887:0]};
+                                                     c$nttNextState_$j_tupIn[5887:2944],
+                                                     c$nttNextState_$j_tupIn[2943:0]};
 
   assign c$case_alt_2 = (c$nttNextState_$j_tupIn[11797:11792] == 6'd63) ? {3'd3,
                                                                            1'b0,
@@ -792,7 +797,8 @@ module NTT256
                                                                            c$nttNextState_$j_tupIn[11785:11781],
                                                                            c$nttNextState_$j_tupIn[11780:11776],
                                                                            c$nttNextState_$j_tupIn[11775:5888],
-                                                                           c$nttNextState_$j_tupIn[5887:0]} : {3'd2,
+                                                                           c$nttNextState_$j_tupIn[5887:2944],
+                                                                           c$nttNextState_$j_tupIn[2943:0]} : {3'd2,
                                                                                                                1'b0,
                                                                                                                c$nttNextState_$j_tupIn[11800:11798],
                                                                                                                c$nttNextState_$j_tupIn[11797:11792] + 6'd1,
@@ -800,7 +806,8 @@ module NTT256
                                                                                                                c$nttNextState_$j_tupIn[11785:11781],
                                                                                                                c$nttNextState_$j_tupIn[11780:11776],
                                                                                                                c$nttNextState_$j_tupIn[11775:5888],
-                                                                                                               c$nttNextState_$j_tupIn[5887:0]};
+                                                                                                               c$nttNextState_$j_tupIn[5887:2944],
+                                                                                                               c$nttNextState_$j_tupIn[2943:0]};
 
   assign c$case_alt_3 = (c$nttNextState_$j_tupIn[11785:11781] == 5'd31) ? {3'd2,
                                                                            1'b0,
@@ -810,7 +817,8 @@ module NTT256
                                                                            c$nttNextState_$j_tupIn[11785:11781],
                                                                            c$nttNextState_$j_tupIn[11780:11776],
                                                                            c$nttNextState_$j_tupIn[11775:5888],
-                                                                           c$nttNextState_$j_tupIn[5887:0]} : {3'd1,
+                                                                           c$nttNextState_$j_tupIn[5887:2944],
+                                                                           c$nttNextState_$j_tupIn[2943:0]} : {3'd1,
                                                                                                                1'b0,
                                                                                                                c$nttNextState_$j_tupIn[11800:11798],
                                                                                                                c$nttNextState_$j_tupIn[11797:11792],
@@ -818,18 +826,21 @@ module NTT256
                                                                                                                c$nttNextState_$j_tupIn[11785:11781] + 5'd1,
                                                                                                                c$nttNextState_$j_tupIn[11780:11776],
                                                                                                                c$nttNextState_$j_tupIn[11775:5888],
-                                                                                                               c$nttNextState_$j_tupIn[5887:0]};
+                                                                                                               c$nttNextState_$j_tupIn[5887:2944],
+                                                                                                               c$nttNextState_$j_tupIn[2943:0]};
 
   assign c$case_alt_4 = start ? {3'd1,   1'b0,
                                  3'd0,   6'd0,   6'd0,   5'd0,   5'd0,   poly,
-                                 {256 {23'd0}}} : {3'd0,   1'b0,
-                                                   c$nttNextState_$j_tupIn[11800:11798],
-                                                   c$nttNextState_$j_tupIn[11797:11792],
-                                                   c$nttNextState_$j_tupIn[11791:11786],
-                                                   c$nttNextState_$j_tupIn[11785:11781],
-                                                   c$nttNextState_$j_tupIn[11780:11776],
-                                                   c$nttNextState_$j_tupIn[11775:5888],
-                                                   c$nttNextState_$j_tupIn[5887:0]};
+                                 {32 {({4 {23'd0}})}},
+                                 {32 {({4 {23'd0}})}}} : {3'd0,   1'b0,
+                                                          c$nttNextState_$j_tupIn[11800:11798],
+                                                          c$nttNextState_$j_tupIn[11797:11792],
+                                                          c$nttNextState_$j_tupIn[11791:11786],
+                                                          c$nttNextState_$j_tupIn[11785:11781],
+                                                          c$nttNextState_$j_tupIn[11780:11776],
+                                                          c$nttNextState_$j_tupIn[11775:5888],
+                                                          c$nttNextState_$j_tupIn[5887:2944],
+                                                          c$nttNextState_$j_tupIn[2943:0]};
 
   assign result_12 = (c$nttNextState_$j_tupIn[11800:11798] == 3'd7) ? {3'd4,
                                                                        1'b0,   c$nttNextState_$j_tupIn[11800:11798],
@@ -837,7 +848,8 @@ module NTT256
                                                                        result_13,
                                                                        c$nttNextState_$j_tupIn[11785:11781],   5'd0,
                                                                        c$nttNextState_$j_tupIn[11775:5888],
-                                                                       c$nttNextState_$j_tupIn[5887:0]} : {3'd2,
+                                                                       c$nttNextState_$j_tupIn[5887:2944],
+                                                                       c$nttNextState_$j_tupIn[2943:0]} : {3'd2,
                                                                                                            1'b0,
                                                                                                            c$nttNextState_$j_tupIn[11800:11798] + 3'd1,
                                                                                                            6'd0,
@@ -845,7 +857,8 @@ module NTT256
                                                                                                            c$nttNextState_$j_tupIn[11785:11781],
                                                                                                            c$nttNextState_$j_tupIn[11780:11776],
                                                                                                            c$nttNextState_$j_tupIn[11775:5888],
-                                                                                                           c$nttNextState_$j_tupIn[5887:0]};
+                                                                                                           c$nttNextState_$j_tupIn[5887:2944],
+                                                                                                           c$nttNextState_$j_tupIn[2943:0]};
 
   assign c$case_alt_5 = (c$nttNextState_$j_tupIn[11791:11786] == 6'd32) ? 6'd16 : 6'd0;
 
@@ -855,10 +868,13 @@ module NTT256
                                                 stateDone1,   stateStage1,   stateIssue1,
                                                 stateBase1,   stateLoadRow1,
                                                 stateUnloadRow1,   stateInput1,
-                                                stateSignal[5887:0]} : {eta1,   stateDone1,
+                                                stateSignal[5887:2944],
+                                                stateSignal[2943:0]} : {eta1,   stateDone1,
                                                                         stateStage1,   stateIssue1,   stateBase1,
                                                                         stateLoadRow1,   stateUnloadRow1,
-                                                                        stateInput1,   ws[5888-1:0]};
+                                                                        stateInput1,
+                                                                        c$nttNextState_$j_tupIn_app_arg_0,
+                                                                        c$nttNextState_$j_tupIn_app_arg};
 
   assign valid = c$stateSignal_app_arg[5:5];
 
@@ -878,99 +894,31 @@ module NTT256
 
   assign eta1 = stateSignal[11804:11802];
 
-  assign ws = {stateSignal[5887:0],   ws1};
+  assign c$vec_0 = stateSignal[2943:0];
 
-  assign c$vec2 = (ws[52992-1 : 5888]);
+  // vector replace begin
+  genvar i_2;
+  generate
+  for (i_2=0;i_2<32;i_2=i_2+1) begin : vector_replace
+    assign c$nttNextState_$j_tupIn_app_arg[(31-i_2)*92+:92] = c$nttNextState_$j_tupIn_app_arg_1 == i_2 ? ds3[91:0] : c$vec_0[(31-i_2)*92+:92];
+  end
+  endgenerate
+  // vector replace end
 
-  // zipWith start
+  assign c$vec_1 = stateSignal[5887:2944];
+
+  // vector replace begin
   genvar i_3;
   generate
-  for (i_3 = 0; i_3 < 8; i_3 = i_3 + 1) begin : zipWith_1
-    localparam vec_index_2 = 7 - i_3;
-    wire [25:0] zipWith_in1_1;
-    assign zipWith_in1_1 = xs0[vec_index_2*26+:26];
-    wire [5887:0] zipWith_in2_1;
-    assign zipWith_in2_1 = c$vec2[vec_index_2*5888+:5888];
-    wire [5887:0] zip_out_1;
-    wire [2:0] ramIndex;
-    wire [22:0] coefficient;
-    wire [5887:0] c$case_alt_17;
-    wire [7:0] ramWide;
-    wire [7:0] bankNumber;
-    wire signed [63:0] result_21;
-    wire signed [63:0] c$app_arg_16;
-    wire signed [63:0] c$ramWide_app_arg;
-    wire [7:0] c$i_1119;
-    wire [7:0] c$i_1127;
-    assign zip_out_1 = c$case_alt_17;
-
-    assign ramIndex = zipWith_in1_1[25:23];
-
-    assign coefficient = zipWith_in1_1[22:0];
-
-    assign c$i_1119 = ($unsigned(result_21[0+:8]));
-
-    // vector replace begin
-    genvar i_2;
-
-    for (i_2=0;i_2<256;i_2=i_2+1) begin : vector_replace
-      assign c$case_alt_17[(255-i_2)*23+:23] = ($unsigned({{(64-8) {1'b0}},c$i_1119})) == i_2 ? coefficient : zipWith_in2_1[(255-i_2)*23+:23];
-    end
-
-    // vector replace end
-
-    assign ramWide = $unsigned(c$ramWide_app_arg[0+:8]);
-
-    assign bankNumber = ramWide / 8'd2;
-
-    assign c$i_1127 = (((bankNumber / 8'd2) * 8'd128) + (((($unsigned(c$app_arg_16[0+:8])) * 8'd4) + ((bankNumber % 8'd2) * 8'd2)) + (ramWide % 8'd2)));
-
-    assign result_21 = $unsigned({{(64-8) {1'b0}},c$i_1127});
-
-    assign c$app_arg_16 = $unsigned({{(64-5) {1'b0}},unloadRow});
-
-    assign c$ramWide_app_arg = $unsigned({{(64-3) {1'b0}},ramIndex});
-
-
-    assign ws1[vec_index_2*5888+:5888] = zip_out_1;
+  for (i_3=0;i_3<32;i_3=i_3+1) begin : vector_replace_0
+    assign c$nttNextState_$j_tupIn_app_arg_0[(31-i_3)*92+:92] = c$nttNextState_$j_tupIn_app_arg_1 == i_3 ? ds3[183:92] : c$vec_1[(31-i_3)*92+:92];
   end
   endgenerate
-  // zipWith end
+  // vector replace end
 
-  // imap begin
-  genvar i_4;
-  generate
-  for (i_4=0; i_4 < 8; i_4 = i_4 + 1) begin : imap_0
-    localparam vec_index_3 = 7 - i_4;
-    wire [3-1:0] map_index_0;
-    wire [2:0] map_out_0;
+  assign ds3 = result_14;
 
-    assign map_index_0 = i_4[0+:3];
-    assign map_out_0 = map_index_0;
-
-
-    assign xs0_res[vec_index_3*3+:3] = map_out_0;
-  end
-  endgenerate
-  // imap end
-
-  // zipWith start
-  genvar i_5;
-  generate
-  for (i_5 = 0; i_5 < 8; i_5 = i_5 + 1) begin : zipWith_2
-    localparam vec_index_4 = 7 - i_5;
-    wire [2:0] zipWith_in1_2;
-    assign zipWith_in1_2 = xs0_res[vec_index_4*3+:3];
-    wire [22:0] zipWith_in2_2;
-    assign zipWith_in2_2 = result_14[vec_index_4*23+:23];
-    wire [25:0] zip_out_2;
-    assign zip_out_2 = {zipWith_in1_2,   zipWith_in2_2};
-
-
-    assign xs0[vec_index_4*26+:26] = zip_out_2;
-  end
-  endgenerate
-  // zipWith end
+  assign c$nttNextState_$j_tupIn_app_arg_1 = $unsigned({{(64-5) {1'b0}},unloadRow});
 
   assign unloadRow = c$stateSignal_app_arg[4:0];
 
@@ -991,53 +939,53 @@ module NTT256
     endcase
   end
 
-  assign c$vec_0 = ({8 {{1'b0,29'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}}});
+  assign c$vec_2 = ({8 {{1'b0,29'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}}});
 
   // imap begin
-  genvar i_7;
+  genvar i_5;
   generate
-  for (i_7=0; i_7 < 8; i_7 = i_7 + 1) begin : imap_1
-    localparam vec_index_5 = 7 - i_7;
-    wire [3-1:0] map_index_1;
-    wire [29:0] map_in_1;
-    assign map_in_1 = c$vec_0[vec_index_5*30+:30];
-    wire [29:0] map_out_1;
+  for (i_5=0; i_5 < 8; i_5 = i_5 + 1) begin : imap_0
+    localparam vec_index_2 = 7 - i_5;
+    wire [3-1:0] map_index_0;
+    wire [29:0] map_in_0;
+    assign map_in_0 = c$vec_2[vec_index_2*30+:30];
+    wire [29:0] map_out_0;
 
-    assign map_index_1 = i_7[0+:3];
+    assign map_index_0 = i_5[0+:3];
     wire signed [63:0] c$ramNumber_app_arg;
     wire signed [63:0] c$ds9_app_arg;
-    wire [22:0] c$app_arg_17;
-    reg [29:0] result_22;
+    wire [22:0] c$app_arg_16;
+    reg [29:0] result_21;
     wire signed [63:0] \a# ;
     wire signed [63:0] \b# ;
     wire [7:0] ramNumber;
     wire  ramIsUpper;
     wire [7:0] localRamNumber;
     wire [45:0] ds9;
-    wire [7:0] c$i_1128;
+    wire [7:0] c$i_1120;
     wire [7:0] c$bv;
     wire signed [63:0] result_selection_res;
     wire  c$dtt_rhs_1;
-    wire [0:0] c$i_1131;
-    assign map_out_1 = result_22;
+    wire [0:0] c$i_1123;
+    assign map_out_0 = result_21;
 
-    assign c$ramNumber_app_arg = $unsigned({{(64-3) {1'b0}},map_index_1});
+    assign c$ramNumber_app_arg = $unsigned({{(64-3) {1'b0}},map_index_0});
 
-    assign c$i_1128 = (localRamNumber >> (64'sd1));
+    assign c$i_1120 = (localRamNumber >> (64'sd1));
 
-    assign c$ds9_app_arg = $unsigned({{(64-8) {1'b0}},c$i_1128});
+    assign c$ds9_app_arg = $unsigned({{(64-8) {1'b0}},c$i_1120});
 
     assign c$bv = ((localRamNumber));
 
-    assign c$app_arg_17 = ((c$bv[(64'sd0)]) == (1'b1)) ? ds9[22:0] : ds9[45:23];
+    assign c$app_arg_16 = ((c$bv[(64'sd0)]) == (1'b1)) ? ds9[22:0] : ds9[45:23];
 
     assign result_selection_res = (\a#  == \b# ) ? 64'sd1 : 64'sd0;
 
     always @(*) begin
       case(result_selection_res)
-        64'sd1 : result_22 = {1'b1,{row,
-                                    c$app_arg_17}};
-        default : result_22 = {1'b0,29'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
+        64'sd1 : result_21 = {1'b1,{row,
+                                    c$app_arg_16}};
+        default : result_21 = {1'b0,29'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
       endcase
     end
 
@@ -1055,21 +1003,21 @@ module NTT256
 
     assign localRamNumber = ramIsUpper ? (ramNumber - 8'd4) : ramNumber;
 
-    assign c$i_1131 = ($unsigned(c$ds9_app_arg[0+:1]));
+    assign c$i_1123 = ($unsigned(c$ds9_app_arg[0+:1]));
 
     // index begin
     wire [45:0] vecArray [0:2-1];
-    genvar i_6;
+    genvar i_4;
 
-    for (i_6=0; i_6 < 2; i_6=i_6+1) begin : mk_array
-      assign vecArray[(2-1)-i_6] = c$computeCommands_app_arg[i_6*46+:46];
+    for (i_4=0; i_4 < 2; i_4=i_4+1) begin : mk_array
+      assign vecArray[(2-1)-i_4] = c$computeCommands_app_arg[i_4*46+:46];
     end
 
-    assign ds9 = vecArray[($unsigned({{(64-1) {1'b0}},c$i_1131}))];
+    assign ds9 = vecArray[($unsigned({{(64-1) {1'b0}},c$i_1123}))];
     // index end
 
 
-    assign result_15[vec_index_5*30+:30] = map_out_1;
+    assign result_15[vec_index_2*30+:30] = map_out_0;
   end
   endgenerate
   // imap end
@@ -1078,41 +1026,41 @@ module NTT256
 
   assign result_16 = (~ writeControlSignal[66:66]) ? ({8 {{1'b0,29'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}}}) : result_15;
 
-  assign c$vec_1 = (c$x_app_arg);
+  assign c$vec_3 = (c$x_app_arg);
 
   // map begin
-  genvar i_8;
+  genvar i_6;
   generate
-  for (i_8=0; i_8 < 2; i_8 = i_8 + 1) begin : map
-    localparam vec_index_6 = 1 - i_8;
-    wire [68:0] map_in_2;
-    assign map_in_2 = c$vec_1[vec_index_6*69+:69];
-    wire [45:0] map_out_2;
+  for (i_6=0; i_6 < 2; i_6 = i_6 + 1) begin : map
+    localparam vec_index_3 = 1 - i_6;
+    wire [68:0] map_in_1;
+    assign map_in_1 = c$vec_3[vec_index_3*69+:69];
+    wire [45:0] map_out_1;
     wire [22:0] a;
     wire [22:0] b;
     wire [22:0] zeta;
-    wire [24:0] c$app_arg_18;
+    wire [24:0] c$app_arg_17;
+    wire [25:0] c$app_arg_18;
     wire [25:0] c$app_arg_19;
     wire [25:0] c$app_arg_20;
     wire [25:0] c$app_arg_21;
     wire [25:0] c$app_arg_22;
     wire [25:0] c$app_arg_23;
     wire [25:0] c$app_arg_24;
-    wire [25:0] c$app_arg_25;
     reg [229:0] c$ds_app_arg = {23'd0,   26'd0,   26'd0,   26'd0,   26'd0,   26'd0,   26'd0,   26'd0,   25'd0};
     reg [137:0] c$ds_app_arg_0 = {23'd0,   29'd0,   29'd0,   29'd0,   28'd0};
     reg [91:0] c$ds_app_arg_1 = {23'd0,   35'd0,   34'd0};
-    wire [23:0] c$app_arg_26;
+    wire [23:0] c$app_arg_25;
     reg [92:0] c$packet_app_arg = {23'd0,   46'd0,   24'd0};
-    wire [23:0] c$app_arg_27;
+    wire [23:0] c$app_arg_26;
     wire [23:0] m;
     wire [45:0] x;
     reg [118:0] c$packet_app_arg_0 = {23'd0,   22'd0,   24'd0,   26'd0,   24'd0};
     reg [47:0] c$ds_app_arg_2 = {23'd0,   25'd0};
-    wire [24:0] c$case_alt_18;
+    wire [24:0] c$case_alt_17;
     wire [23:0] sumWide;
-    wire [22:0] result_25;
-    wire [22:0] c$app_arg_28;
+    wire [22:0] result_24;
+    wire [22:0] c$app_arg_27;
     wire [22:0] a_0;
     wire [45:0] x_0;
     reg [49:0] packet = {23'd0,   25'd0,   2'd0};
@@ -1120,8 +1068,8 @@ module NTT256
     wire [22:0] t;
     reg [68:0] ds = {23'd0,   46'd0};
     reg [45:0] ds_0 = {23'd0,   23'd0};
-    reg [45:0] result_24 = {23'd0,   23'd0};
-    wire [45:0] result_23;
+    reg [45:0] result_23 = {23'd0,   23'd0};
+    wire [45:0] result_22;
     wire [22:0] c$bv_0;
     wire [22:0] c$bv_1;
     wire [22:0] c$bv_2;
@@ -1160,51 +1108,51 @@ module NTT256
     wire [25:0] c$bv_35;
     wire [34:0] c$bv_36;
     wire [33:0] c$bv_37;
-    assign map_out_2 = result_23;
+    assign map_out_1 = result_22;
 
-    assign a = map_in_2[68:46];
+    assign a = map_in_1[68:46];
 
-    assign b = map_in_2[45:23];
+    assign b = map_in_1[45:23];
 
-    assign zeta = map_in_2[22:0];
+    assign zeta = map_in_1[22:0];
 
     assign c$bv_0 = (b >> (64'sd21));
 
-    assign c$app_arg_18 = zeta * (c$bv_0[0+:2]);
+    assign c$app_arg_17 = zeta * (c$bv_0[0+:2]);
 
     assign c$bv_1 = (b >> (64'sd18));
 
-    assign c$app_arg_19 = zeta * (c$bv_1[0+:3]);
+    assign c$app_arg_18 = zeta * (c$bv_1[0+:3]);
 
     assign c$bv_2 = (b >> (64'sd15));
 
-    assign c$app_arg_20 = zeta * (c$bv_2[0+:3]);
+    assign c$app_arg_19 = zeta * (c$bv_2[0+:3]);
 
     assign c$bv_3 = (b >> (64'sd12));
 
-    assign c$app_arg_21 = zeta * (c$bv_3[0+:3]);
+    assign c$app_arg_20 = zeta * (c$bv_3[0+:3]);
 
     assign c$bv_4 = (b >> (64'sd9));
 
-    assign c$app_arg_22 = zeta * (c$bv_4[0+:3]);
+    assign c$app_arg_21 = zeta * (c$bv_4[0+:3]);
 
     assign c$bv_5 = (b >> (64'sd6));
 
-    assign c$app_arg_23 = zeta * (c$bv_5[0+:3]);
+    assign c$app_arg_22 = zeta * (c$bv_5[0+:3]);
 
     assign c$bv_6 = (b >> (64'sd3));
 
-    assign c$app_arg_24 = zeta * (c$bv_6[0+:3]);
+    assign c$app_arg_23 = zeta * (c$bv_6[0+:3]);
 
-    assign c$app_arg_25 = zeta * (b[0+:3]);
+    assign c$app_arg_24 = zeta * (b[0+:3]);
 
     // register begin
     always @(posedge clk or  posedge  rst) begin : c$ds_app_arg_register
       if ( rst) begin
         c$ds_app_arg <= {23'd0,   26'd0,   26'd0,   26'd0,   26'd0,   26'd0,   26'd0,   26'd0,   25'd0};
       end else if (en) begin
-        c$ds_app_arg <= {a,   c$app_arg_25,   c$app_arg_24,   c$app_arg_23,   c$app_arg_22,
-     c$app_arg_21,   c$app_arg_20,   c$app_arg_19,   c$app_arg_18};
+        c$ds_app_arg <= {a,   c$app_arg_24,   c$app_arg_23,   c$app_arg_22,   c$app_arg_21,
+     c$app_arg_20,   c$app_arg_19,   c$app_arg_18,   c$app_arg_17};
       end
     end
     // register end
@@ -1261,7 +1209,7 @@ module NTT256
 
     assign c$bv_19 = (((x_0[0+:24])));
 
-    assign c$app_arg_26 = ((c$bv_19[(64'sd0)]) == (1'b1)) ? 24'd8388608 : 24'd0;
+    assign c$app_arg_25 = ((c$bv_19[(64'sd0)]) == (1'b1)) ? 24'd8388608 : 24'd0;
 
     assign c$bv_20 = (x_0[0+:24]);
 
@@ -1273,14 +1221,14 @@ module NTT256
         c$packet_app_arg <= {23'd0,   46'd0,   24'd0};
       end else if (en) begin
         c$packet_app_arg <= {a_0,   x_0,
-     (c$app_arg_26 - (({{(24-11) {1'b0}},(c$bv_20[0+:11])}) << (64'sd13))) - (x_0[0+:24])};
+     (c$app_arg_25 - (({{(24-11) {1'b0}},(c$bv_20[0+:11])}) << (64'sd13))) - (x_0[0+:24])};
       end
     end
     // register end
 
     assign c$bv_22 = ((m));
 
-    assign c$app_arg_27 = ((c$bv_22[(64'sd0)]) == (1'b1)) ? 24'd8388608 : 24'd0;
+    assign c$app_arg_26 = ((c$bv_22[(64'sd0)]) == (1'b1)) ? 24'd8388608 : 24'd0;
 
     assign m = c$packet_app_arg[23:0];
 
@@ -1307,7 +1255,7 @@ module NTT256
       end else if (en) begin
         c$packet_app_arg_0 <= {c$packet_app_arg[92:70],   c$bv_23[0+:22],
      ({{(24-23) {1'b0}},(c$bv_24[0+:23])}) - ({{(24-13) {1'b0}},(c$bv_26[0+:13])}),
-     (({{(26-24) {1'b0}},(x[0+:24])}) + ({{(26-24) {1'b0}},m})) + ({{(26-24) {1'b0}},c$app_arg_27}),
+     (({{(26-24) {1'b0}},(x[0+:24])}) + ({{(26-24) {1'b0}},m})) + ({{(26-24) {1'b0}},c$app_arg_26}),
      ({{(24-11) {1'b0}},(m[0+:11])}) << (64'sd13)};
       end
     end
@@ -1325,15 +1273,15 @@ module NTT256
     end
     // register end
 
-    assign c$case_alt_18 = (c$ds_app_arg_2[24:0] >= 25'd8380417) ? (c$ds_app_arg_2[24:0] - 25'd8380417) : c$ds_app_arg_2[24:0];
+    assign c$case_alt_17 = (c$ds_app_arg_2[24:0] >= 25'd8380417) ? (c$ds_app_arg_2[24:0] - 25'd8380417) : c$ds_app_arg_2[24:0];
 
     assign sumWide = ({{(24-23) {1'b0}},a_1}) + ({{(24-23) {1'b0}},t});
 
     assign c$bv_31 = (sumWide - 24'd8380417);
 
-    assign result_25 = (sumWide >= 24'd8380417) ? (c$bv_31[0+:23]) : (sumWide[0+:23]);
+    assign result_24 = (sumWide >= 24'd8380417) ? (c$bv_31[0+:23]) : (sumWide[0+:23]);
 
-    assign c$app_arg_28 = (a_1 >= t) ? (a_1 - t) : (23'd8380417 - (t - a_1));
+    assign c$app_arg_27 = (a_1 >= t) ? (a_1 - t) : (23'd8380417 - (t - a_1));
 
     assign a_0 = ds[68:46];
 
@@ -1383,98 +1331,98 @@ module NTT256
       if ( rst) begin
         ds_0 <= {23'd0,   23'd0};
       end else if (en) begin
-        ds_0 <= {c$ds_app_arg_2[47:25],   c$case_alt_18[0+:23]};
+        ds_0 <= {c$ds_app_arg_2[47:25],   c$case_alt_17[0+:23]};
       end
     end
     // register end
 
     // register begin
-    always @(posedge clk or  posedge  rst) begin : result_24_register
+    always @(posedge clk or  posedge  rst) begin : result_23_register
       if ( rst) begin
-        result_24 <= {23'd0,   23'd0};
+        result_23 <= {23'd0,   23'd0};
       end else if (en) begin
-        result_24 <= {result_25,   c$app_arg_28};
+        result_23 <= {result_24,   c$app_arg_27};
       end
     end
     // register end
 
-    assign result_23 = result_24;
+    assign result_22 = result_23;
 
 
-    assign c$computeCommands_app_arg[vec_index_6*46+:46] = map_out_2;
+    assign c$computeCommands_app_arg[vec_index_3*46+:46] = map_out_1;
   end
   endgenerate
   // map end
 
-  assign c$vec_2 = ({8 {{1'b0,29'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}}});
+  assign c$vec_4 = ({8 {{1'b0,29'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}}});
 
   // imap begin
-  genvar i_10;
+  genvar i_8;
   generate
-  for (i_10=0; i_10 < 8; i_10 = i_10 + 1) begin : imap_2
-    localparam vec_index_7 = 7 - i_10;
-    wire [3-1:0] map_index_2;
-    wire [29:0] map_in_3;
-    assign map_in_3 = c$vec_2[vec_index_7*30+:30];
-    wire [29:0] map_out_3;
+  for (i_8=0; i_8 < 8; i_8 = i_8 + 1) begin : imap_1
+    localparam vec_index_4 = 7 - i_8;
+    wire [3-1:0] map_index_1;
+    wire [29:0] map_in_2;
+    assign map_in_2 = c$vec_4[vec_index_4*30+:30];
+    wire [29:0] map_out_2;
 
-    assign map_index_2 = i_10[0+:3];
-    wire [22:0] c$app_arg_29;
-    wire [7:0] ramWide_0;
-    wire [7:0] bankNumber_0;
-    wire signed [63:0] result_27;
-    wire signed [63:0] c$app_arg_30;
-    wire signed [63:0] c$ramWide_app_arg_0;
-    wire [29:0] result_26;
-    wire [7:0] c$i_1213;
+    assign map_index_1 = i_8[0+:3];
+    wire [22:0] c$app_arg_28;
+    wire [7:0] ramWide;
+    wire [7:0] bankNumber;
+    wire signed [63:0] result_26;
+    wire signed [63:0] c$app_arg_29;
+    wire signed [63:0] c$ramWide_app_arg;
+    wire [29:0] result_25;
+    wire [7:0] c$i_1205;
     wire [5887:0] c$vecFlat;
-    wire [7:0] c$i_1221;
-    wire [4:0] c$i_1222;
-    assign map_out_3 = result_26;
+    wire [7:0] c$i_1213;
+    wire [4:0] c$i_1214;
+    assign map_out_2 = result_25;
 
-    assign c$i_1213 = ($unsigned(result_27[0+:8]));
+    assign c$i_1205 = ($unsigned(result_26[0+:8]));
 
     assign c$vecFlat = stateSignal[11775:5888];
 
     // index begin
     wire [22:0] vecArray_0 [0:256-1];
-    genvar i_9;
+    genvar i_7;
 
-    for (i_9=0; i_9 < 256; i_9=i_9+1) begin : mk_array_0
-      assign vecArray_0[(256-1)-i_9] = c$vecFlat[i_9*23+:23];
+    for (i_7=0; i_7 < 256; i_7=i_7+1) begin : mk_array_0
+      assign vecArray_0[(256-1)-i_7] = c$vecFlat[i_7*23+:23];
     end
 
-    assign c$app_arg_29 = vecArray_0[($unsigned({{(64-8) {1'b0}},c$i_1213}))];
+    assign c$app_arg_28 = vecArray_0[($unsigned({{(64-8) {1'b0}},c$i_1205}))];
     // index end
 
-    assign ramWide_0 = $unsigned(c$ramWide_app_arg_0[0+:8]);
+    assign ramWide = $unsigned(c$ramWide_app_arg[0+:8]);
 
-    assign bankNumber_0 = ramWide_0 / 8'd2;
+    assign bankNumber = ramWide / 8'd2;
 
-    assign c$i_1221 = (((bankNumber_0 / 8'd2) * 8'd128) + (((($unsigned(c$app_arg_30[0+:8])) * 8'd4) + ((bankNumber_0 % 8'd2) * 8'd2)) + (ramWide_0 % 8'd2)));
+    assign c$i_1213 = (((bankNumber / 8'd2) * 8'd128) + (((($unsigned(c$app_arg_29[0+:8])) * 8'd4) + ((bankNumber % 8'd2) * 8'd2)) + (ramWide % 8'd2)));
 
-    assign result_27 = $unsigned({{(64-8) {1'b0}},c$i_1221});
+    assign result_26 = $unsigned({{(64-8) {1'b0}},c$i_1213});
 
-    assign c$i_1222 = stateSignal[11785:11781];
+    assign c$i_1214 = stateSignal[11785:11781];
 
-    assign c$app_arg_30 = $unsigned({{(64-5) {1'b0}},c$i_1222});
+    assign c$app_arg_29 = $unsigned({{(64-5) {1'b0}},c$i_1214});
 
-    assign c$ramWide_app_arg_0 = $unsigned({{(64-3) {1'b0}},map_index_2});
+    assign c$ramWide_app_arg = $unsigned({{(64-3) {1'b0}},map_index_1});
 
-    assign result_26 = {1'b1,{physicalMemoryRow,
-                              c$app_arg_29}};
+    assign result_25 = {1'b1,{physicalMemoryRow,
+                              c$app_arg_28}};
 
 
-    assign result_17[vec_index_7*30+:30] = map_out_3;
+    assign result_17[vec_index_4*30+:30] = map_out_2;
   end
   endgenerate
   // imap end
 
   assign physicalMemoryRow = $unsigned(c$physicalMemoryRow_app_arg[0+:6]);
 
-  assign c$i_1223 = stateSignal[11785:11781];
+  assign c$i_1215 = stateSignal[11785:11781];
 
-  assign c$physicalMemoryRow_app_arg = $unsigned({{(64-5) {1'b0}},c$i_1223});
+  assign c$physicalMemoryRow_app_arg = $unsigned({{(64-5) {1'b0}},c$i_1215});
 
   assign c$memoryOutputs_case_alt_selection_4 = stateSignal[11804:11802];
 
@@ -1487,17 +1435,17 @@ module NTT256
 
   assign value_1 = stateSignal[11791:11786] + ($unsigned(c$memoryOutputs_app_arg[0+:6]));
 
-  assign c$i_1225 = (value_1 - 6'd48);
+  assign c$i_1217 = (value_1 - 6'd48);
 
-  assign c$app_arg_7 = $unsigned({{(64-6) {1'b0}},c$i_1225});
+  assign c$app_arg_7 = $unsigned({{(64-6) {1'b0}},c$i_1217});
 
   assign c$app_arg_8 = $unsigned({{(64-6) {1'b0}},value_1});
 
   assign result_18 = (value_1 >= 6'd48) ? ($unsigned(c$app_arg_7[0+:6])) : ($unsigned(c$app_arg_8[0+:6]));
 
-  assign c$i_1227 = stateSignal[11780:11776];
+  assign c$i_1219 = stateSignal[11780:11776];
 
-  assign c$memoryOutputs_app_arg = $unsigned({{(64-5) {1'b0}},c$i_1227});
+  assign c$memoryOutputs_app_arg = $unsigned({{(64-5) {1'b0}},c$i_1219});
 
   // register begin
   always @(posedge clk or  posedge  rst) begin : c$stateSignal_app_arg_register
