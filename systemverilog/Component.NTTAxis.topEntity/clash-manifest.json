@@ -1,0 +1,129 @@
+{
+    "components": [
+        "NTT256Axis"
+    ],
+    "dependencies": {
+        "transitive": [
+            "Component.NTT.topEntity"
+        ]
+    },
+    "domains": {
+        "IntelSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "System": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Asynchronous",
+            "reset_polarity": "ActiveHigh"
+        },
+        "XilinxSystem": {
+            "active_edge": "Rising",
+            "init_behavior": "Defined",
+            "period": 10000,
+            "reset_kind": "Synchronous",
+            "reset_polarity": "ActiveHigh"
+        }
+    },
+    "files": [
+        {
+            "name": "NTT256Axis.sdc",
+            "sha256": "388c8f2f10854d2124896b63ccd608c470e3f7b9cb2074c85f7471071f3d3384"
+        },
+        {
+            "name": "NTT256Axis_types.sv",
+            "sha256": "8898d45690007578a0c1ac82e559d58d0987e84b7bf540fb83d4ae0a19762402"
+        },
+        {
+            "name": "NTT256Axis.sv",
+            "sha256": "4ef220a1c82289eeebfa6b3edee826c282f9e517d1056dac71c87c919bcc60dd"
+        }
+    ],
+    "flags": [
+        20,
+        20
+    ],
+    "hash": "42f25a5947081835246d1b2120a9daaf15d9d7b126418d55840c9c14741a1434",
+    "top_component": {
+        "name": "NTT256Axis",
+        "ports_flat": [
+            {
+                "direction": "in",
+                "domain": "System",
+                "is_clock": true,
+                "name": "aclk",
+                "type_name": "logic",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "aresetn",
+                "type_name": "logic",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "s_axis_tdata",
+                "type_name": "logic [31:0]",
+                "width": 32
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "s_axis_tvalid",
+                "type_name": "logic",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "s_axis_tlast",
+                "type_name": "logic",
+                "width": 1
+            },
+            {
+                "direction": "in",
+                "is_clock": false,
+                "name": "m_axis_tready",
+                "type_name": "logic",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "s_axis_tready",
+                "type_name": "logic",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "m_axis_tdata",
+                "type_name": "logic [31:0]",
+                "width": 32
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "m_axis_tvalid",
+                "type_name": "logic",
+                "width": 1
+            },
+            {
+                "direction": "out",
+                "is_clock": false,
+                "name": "m_axis_tlast",
+                "type_name": "logic",
+                "width": 1
+            }
+        ]
+    },
+    "version": "unstable"
+}

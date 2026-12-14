@@ -6,6 +6,7 @@ module Test.NTT256 (spec) where
 import Clash.Prelude
 import Clash.Sized.Vector qualified as Vec
 import Component.NTT qualified as DUT
+import Component.NTTAxis qualified as Axis
 import Component.NTTConstants qualified as Constants
 import Data.List qualified as List
 import Data.Vector qualified as V
@@ -169,6 +170,104 @@ allReduced =
 spec :: Spec
 spec =
   describe "Component.NTT pipelined 256-point NTT" P.$ do
+    describe "NTTAxis" P.$ do
+      it "recovers framing, holds stalled beats and transforms two frames" P.$ do
+
+        let frame xs =
+              P.zipWith
+                (\x i -> (True, P.fromInteger x, i == (255 :: P.Int)))
+                xs
+                [0 ..]
+
+            gap =
+              (False, 0, False)
+
+            malformed =
+              [(True, 7, True)]
+                P.++ P.replicate 257 (True, 5, False)
+                P.++ [(True, 9, True)]
+
+            first =
+              malformed
+                P.++ P.concatMap
+                  (\beat -> [gap, beat])
+                  (frame rampPoly)
+
+            second =
+              frame boundaryPoly
+
+            schedule =
+              P.replicate 3 gap
+                P.++ first
+                P.++ P.replicate
+                  (2600 P.- 3 P.- P.length first)
+                  gap
+                P.++ second
+                P.++ P.repeat gap
+
+            readyAt i =
+              i >= 2200 && (i < 2455 || i >= 2458)
+
+            (validIn, dataIn, lastIn) =
+              P.unzip3 schedule
+
+            (readyIn, dataOut, validOut, lastOut) =
+              Axis.topEntity
+                clockGen
+                (fromList (False : False : P.repeat True))
+                (fromList dataIn)
+                (fromList validIn)
+                (fromList lastIn)
+                (fromList (P.map readyAt [0 :: P.Int ..]))
+
+            samples =
+              P.zip [0 ..]
+                (sampleN 5000
+                  (bundle
+                    (readyIn, dataOut, validOut, lastOut)))
+
+            accepted =
+              [ (P.toInteger d, l)
+              | (i, (_, d, True, l)) <- samples
+              , readyAt i
+              ]
+
+            expected xs =
+              P.zip
+                (runReference xs)
+                (P.replicate 255 False P.++ [True])
+
+            firstOutput =
+              P.dropWhile
+                (\(_, (_, _, v, _)) -> P.not v)
+                samples
+
+            stalled =
+              [ (P.toInteger d, l)
+              | (i, (_, d, True, l)) <- samples
+              , P.not (readyAt i)
+              ]
+
+        [ i
+          | ((i, (r, _, _, _)), (v, _, _))
+              <- P.zip samples schedule
+          , v && P.not r
+          ] `shouldBe` []
+
+        P.fst (P.head firstOutput)
+          `shouldSatisfy` (< 2200)
+
+        accepted
+          `shouldBe`
+            (expected rampPoly P.++ expected boundaryPoly)
+
+        stalled
+          `shouldBe`
+            (P.replicate
+              (2200 P.- P.fst (P.head firstOutput))
+              (P.head (expected rampPoly))
+              P.++ P.replicate 3
+                (P.last (expected rampPoly)))
 
     describe "Montgomery multiplication" P.$ do
       it "matches ordinary multiplication when the zeta is in Montgomery form" P.$

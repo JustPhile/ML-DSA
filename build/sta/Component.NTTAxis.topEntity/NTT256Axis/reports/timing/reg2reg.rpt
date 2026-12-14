@@ -1,0 +1,270 @@
+Startpoint: NTT256_ds/_137808_ (rising edge-triggered flip-flop clocked by aclk)
+Endpoint: NTT256_ds/_137711_ (rising edge-triggered flip-flop clocked by aclk)
+Path Group: reg2reg
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock aclk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ NTT256_ds/_137808_/CK (DFFR_X1)
+   0.09    0.09 v NTT256_ds/_137808_/Q (DFFR_X1)
+   0.06    0.15 v NTT256_ds/_068893_/Z (XOR2_X1)
+   0.05    0.21 ^ NTT256_ds/_068894_/ZN (AOI21_X1)
+   0.02    0.23 v NTT256_ds/_068896_/ZN (AOI211_X1)
+   0.06    0.29 ^ NTT256_ds/_068897_/ZN (AOI21_X1)
+   0.02    0.31 v NTT256_ds/_068899_/ZN (AOI211_X1)
+   0.06    0.36 v NTT256_ds/_068900_/ZN (OR2_X1)
+   0.04    0.40 ^ NTT256_ds/_068902_/ZN (OAI21_X1)
+   0.03    0.43 v NTT256_ds/_068903_/ZN (OAI21_X1)
+   0.04    0.47 ^ NTT256_ds/_068905_/ZN (OAI21_X1)
+   0.03    0.50 v NTT256_ds/_068906_/ZN (OAI21_X1)
+   0.04    0.54 ^ NTT256_ds/_068908_/ZN (OAI21_X1)
+   0.03    0.57 v NTT256_ds/_068909_/ZN (OAI21_X1)
+   0.04    0.61 ^ NTT256_ds/_068911_/ZN (OAI211_X1)
+   0.03    0.64 v NTT256_ds/_068912_/ZN (NAND3_X1)
+   0.04    0.68 v NTT256_ds/_068913_/ZN (AND3_X1)
+   0.06    0.73 v NTT256_ds/_068914_/ZN (OR2_X1)
+   0.04    0.77 ^ NTT256_ds/_068916_/ZN (OAI211_X1)
+   0.02    0.79 v NTT256_ds/_068928_/ZN (NAND2_X1)
+   0.05    0.84 v NTT256_ds/_068930_/Z (XOR2_X1)
+   0.10    0.94 v NTT256_ds/_068978_/ZN (OR4_X1)
+   0.12    1.06 ^ NTT256_ds/_068979_/ZN (NOR4_X1)
+   0.03    1.09 v NTT256_ds/_101728_/ZN (AOI221_X1)
+   0.05    1.14 v NTT256_ds/_101729_/Z (BUF_X1)
+   0.06    1.20 v NTT256_ds/_101788_/ZN (OR2_X1)
+   0.06    1.26 v NTT256_ds/_101792_/ZN (OR2_X1)
+   0.06    1.31 v NTT256_ds/_101796_/Z (XOR2_X1)
+   0.06    1.37 v NTT256_ds/_101797_/Z (MUX2_X1)
+   0.00    1.37 v NTT256_ds/_137711_/D (DFFR_X1)
+           1.37   data arrival time
+
+   5.00    5.00   clock aclk (rise edge)
+   0.00    5.00   clock network delay (ideal)
+   0.00    5.00   clock reconvergence pessimism
+           5.00 ^ NTT256_ds/_137711_/CK (DFFR_X1)
+  -0.04    4.96   library setup time
+           4.96   data required time
+---------------------------------------------------------
+           4.96   data required time
+          -1.37   data arrival time
+---------------------------------------------------------
+           3.59   slack (MET)
+
+
+Startpoint: NTT256_ds/_137808_ (rising edge-triggered flip-flop clocked by aclk)
+Endpoint: NTT256_ds/_137712_ (rising edge-triggered flip-flop clocked by aclk)
+Path Group: reg2reg
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock aclk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ NTT256_ds/_137808_/CK (DFFR_X1)
+   0.09    0.09 v NTT256_ds/_137808_/Q (DFFR_X1)
+   0.06    0.15 v NTT256_ds/_068893_/Z (XOR2_X1)
+   0.05    0.21 ^ NTT256_ds/_068894_/ZN (AOI21_X1)
+   0.02    0.23 v NTT256_ds/_068896_/ZN (AOI211_X1)
+   0.06    0.29 ^ NTT256_ds/_068897_/ZN (AOI21_X1)
+   0.02    0.31 v NTT256_ds/_068899_/ZN (AOI211_X1)
+   0.06    0.36 v NTT256_ds/_068900_/ZN (OR2_X1)
+   0.04    0.40 ^ NTT256_ds/_068902_/ZN (OAI21_X1)
+   0.03    0.43 v NTT256_ds/_068903_/ZN (OAI21_X1)
+   0.04    0.47 ^ NTT256_ds/_068905_/ZN (OAI21_X1)
+   0.03    0.50 v NTT256_ds/_068906_/ZN (OAI21_X1)
+   0.04    0.54 ^ NTT256_ds/_068908_/ZN (OAI21_X1)
+   0.03    0.57 v NTT256_ds/_068909_/ZN (OAI21_X1)
+   0.04    0.61 ^ NTT256_ds/_068911_/ZN (OAI211_X1)
+   0.03    0.64 v NTT256_ds/_068912_/ZN (NAND3_X1)
+   0.04    0.68 v NTT256_ds/_068913_/ZN (AND3_X1)
+   0.06    0.73 v NTT256_ds/_068914_/ZN (OR2_X1)
+   0.04    0.77 ^ NTT256_ds/_068916_/ZN (OAI211_X1)
+   0.02    0.79 v NTT256_ds/_068928_/ZN (NAND2_X1)
+   0.05    0.84 v NTT256_ds/_068930_/Z (XOR2_X1)
+   0.10    0.94 v NTT256_ds/_068978_/ZN (OR4_X1)
+   0.12    1.06 ^ NTT256_ds/_068979_/ZN (NOR4_X1)
+   0.03    1.09 v NTT256_ds/_101728_/ZN (AOI221_X1)
+   0.05    1.14 v NTT256_ds/_101729_/Z (BUF_X1)
+   0.06    1.20 v NTT256_ds/_101788_/ZN (OR2_X1)
+   0.06    1.26 v NTT256_ds/_101792_/ZN (OR2_X1)
+   0.03    1.29 ^ NTT256_ds/_101800_/ZN (OAI21_X1)
+   0.02    1.31 v NTT256_ds/_101801_/ZN (NAND2_X1)
+   0.03    1.34 ^ NTT256_ds/_101802_/ZN (OAI21_X1)
+   0.00    1.34 ^ NTT256_ds/_137712_/D (DFFR_X1)
+           1.34   data arrival time
+
+   5.00    5.00   clock aclk (rise edge)
+   0.00    5.00   clock network delay (ideal)
+   0.00    5.00   clock reconvergence pessimism
+           5.00 ^ NTT256_ds/_137712_/CK (DFFR_X1)
+  -0.03    4.97   library setup time
+           4.97   data required time
+---------------------------------------------------------
+           4.97   data required time
+          -1.34   data arrival time
+---------------------------------------------------------
+           3.63   slack (MET)
+
+
+Startpoint: NTT256_ds/_137808_ (rising edge-triggered flip-flop clocked by aclk)
+Endpoint: NTT256_ds/_137697_ (rising edge-triggered flip-flop clocked by aclk)
+Path Group: reg2reg
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock aclk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ NTT256_ds/_137808_/CK (DFFR_X1)
+   0.09    0.09 v NTT256_ds/_137808_/Q (DFFR_X1)
+   0.06    0.15 v NTT256_ds/_068893_/Z (XOR2_X1)
+   0.05    0.21 ^ NTT256_ds/_068894_/ZN (AOI21_X1)
+   0.02    0.23 v NTT256_ds/_068896_/ZN (AOI211_X1)
+   0.06    0.29 ^ NTT256_ds/_068897_/ZN (AOI21_X1)
+   0.02    0.31 v NTT256_ds/_068899_/ZN (AOI211_X1)
+   0.06    0.36 v NTT256_ds/_068900_/ZN (OR2_X1)
+   0.04    0.40 ^ NTT256_ds/_068902_/ZN (OAI21_X1)
+   0.03    0.43 v NTT256_ds/_068903_/ZN (OAI21_X1)
+   0.04    0.47 ^ NTT256_ds/_068905_/ZN (OAI21_X1)
+   0.03    0.50 v NTT256_ds/_068906_/ZN (OAI21_X1)
+   0.04    0.54 ^ NTT256_ds/_068908_/ZN (OAI21_X1)
+   0.03    0.57 v NTT256_ds/_068909_/ZN (OAI21_X1)
+   0.04    0.61 ^ NTT256_ds/_068911_/ZN (OAI211_X1)
+   0.03    0.64 v NTT256_ds/_068912_/ZN (NAND3_X1)
+   0.04    0.68 v NTT256_ds/_068913_/ZN (AND3_X1)
+   0.06    0.73 v NTT256_ds/_068914_/ZN (OR2_X1)
+   0.04    0.77 ^ NTT256_ds/_068916_/ZN (OAI211_X1)
+   0.02    0.79 v NTT256_ds/_068928_/ZN (NAND2_X1)
+   0.05    0.84 v NTT256_ds/_068930_/Z (XOR2_X1)
+   0.10    0.94 v NTT256_ds/_068978_/ZN (OR4_X1)
+   0.12    1.06 ^ NTT256_ds/_068979_/ZN (NOR4_X1)
+   0.03    1.09 v NTT256_ds/_101728_/ZN (AOI221_X1)
+   0.05    1.14 v NTT256_ds/_101729_/Z (BUF_X1)
+   0.05    1.19 ^ NTT256_ds/_101739_/ZN (NOR2_X1)
+   0.02    1.21 v NTT256_ds/_101742_/ZN (NAND2_X1)
+   0.06    1.27 v NTT256_ds/_101743_/Z (XOR2_X1)
+   0.06    1.33 v NTT256_ds/_101745_/Z (MUX2_X1)
+   0.00    1.33 v NTT256_ds/_137697_/D (DFFR_X1)
+           1.33   data arrival time
+
+   5.00    5.00   clock aclk (rise edge)
+   0.00    5.00   clock network delay (ideal)
+   0.00    5.00   clock reconvergence pessimism
+           5.00 ^ NTT256_ds/_137697_/CK (DFFR_X1)
+  -0.04    4.96   library setup time
+           4.96   data required time
+---------------------------------------------------------
+           4.96   data required time
+          -1.33   data arrival time
+---------------------------------------------------------
+           3.63   slack (MET)
+
+
+Startpoint: NTT256_ds/_137808_ (rising edge-triggered flip-flop clocked by aclk)
+Endpoint: NTT256_ds/_137714_ (rising edge-triggered flip-flop clocked by aclk)
+Path Group: reg2reg
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock aclk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ NTT256_ds/_137808_/CK (DFFR_X1)
+   0.09    0.09 v NTT256_ds/_137808_/Q (DFFR_X1)
+   0.06    0.15 v NTT256_ds/_068893_/Z (XOR2_X1)
+   0.05    0.21 ^ NTT256_ds/_068894_/ZN (AOI21_X1)
+   0.02    0.23 v NTT256_ds/_068896_/ZN (AOI211_X1)
+   0.06    0.29 ^ NTT256_ds/_068897_/ZN (AOI21_X1)
+   0.02    0.31 v NTT256_ds/_068899_/ZN (AOI211_X1)
+   0.06    0.36 v NTT256_ds/_068900_/ZN (OR2_X1)
+   0.04    0.40 ^ NTT256_ds/_068902_/ZN (OAI21_X1)
+   0.03    0.43 v NTT256_ds/_068903_/ZN (OAI21_X1)
+   0.04    0.47 ^ NTT256_ds/_068905_/ZN (OAI21_X1)
+   0.03    0.50 v NTT256_ds/_068906_/ZN (OAI21_X1)
+   0.04    0.54 ^ NTT256_ds/_068908_/ZN (OAI21_X1)
+   0.03    0.57 v NTT256_ds/_068909_/ZN (OAI21_X1)
+   0.04    0.61 ^ NTT256_ds/_068911_/ZN (OAI211_X1)
+   0.03    0.64 v NTT256_ds/_068912_/ZN (NAND3_X1)
+   0.04    0.68 v NTT256_ds/_068913_/ZN (AND3_X1)
+   0.06    0.73 v NTT256_ds/_068914_/ZN (OR2_X1)
+   0.04    0.77 ^ NTT256_ds/_068916_/ZN (OAI211_X1)
+   0.02    0.79 v NTT256_ds/_068928_/ZN (NAND2_X1)
+   0.05    0.84 v NTT256_ds/_068930_/Z (XOR2_X1)
+   0.10    0.94 v NTT256_ds/_068978_/ZN (OR4_X1)
+   0.12    1.06 ^ NTT256_ds/_068979_/ZN (NOR4_X1)
+   0.03    1.09 v NTT256_ds/_101728_/ZN (AOI221_X1)
+   0.05    1.14 v NTT256_ds/_101729_/Z (BUF_X1)
+   0.09    1.23 v NTT256_ds/_101803_/ZN (OR3_X1)
+   0.04    1.27 v NTT256_ds/_101809_/ZN (XNOR2_X1)
+   0.06    1.33 v NTT256_ds/_101810_/Z (MUX2_X1)
+   0.00    1.33 v NTT256_ds/_137714_/D (DFFR_X1)
+           1.33   data arrival time
+
+   5.00    5.00   clock aclk (rise edge)
+   0.00    5.00   clock network delay (ideal)
+   0.00    5.00   clock reconvergence pessimism
+           5.00 ^ NTT256_ds/_137714_/CK (DFFR_X1)
+  -0.04    4.96   library setup time
+           4.96   data required time
+---------------------------------------------------------
+           4.96   data required time
+          -1.33   data arrival time
+---------------------------------------------------------
+           3.63   slack (MET)
+
+
+Startpoint: NTT256_ds/_137808_ (rising edge-triggered flip-flop clocked by aclk)
+Endpoint: NTT256_ds/_137698_ (rising edge-triggered flip-flop clocked by aclk)
+Path Group: reg2reg
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock aclk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ NTT256_ds/_137808_/CK (DFFR_X1)
+   0.09    0.09 v NTT256_ds/_137808_/Q (DFFR_X1)
+   0.06    0.15 v NTT256_ds/_068893_/Z (XOR2_X1)
+   0.05    0.21 ^ NTT256_ds/_068894_/ZN (AOI21_X1)
+   0.02    0.23 v NTT256_ds/_068896_/ZN (AOI211_X1)
+   0.06    0.29 ^ NTT256_ds/_068897_/ZN (AOI21_X1)
+   0.02    0.31 v NTT256_ds/_068899_/ZN (AOI211_X1)
+   0.06    0.36 v NTT256_ds/_068900_/ZN (OR2_X1)
+   0.04    0.40 ^ NTT256_ds/_068902_/ZN (OAI21_X1)
+   0.03    0.43 v NTT256_ds/_068903_/ZN (OAI21_X1)
+   0.04    0.47 ^ NTT256_ds/_068905_/ZN (OAI21_X1)
+   0.03    0.50 v NTT256_ds/_068906_/ZN (OAI21_X1)
+   0.04    0.54 ^ NTT256_ds/_068908_/ZN (OAI21_X1)
+   0.03    0.57 v NTT256_ds/_068909_/ZN (OAI21_X1)
+   0.04    0.61 ^ NTT256_ds/_068911_/ZN (OAI211_X1)
+   0.03    0.64 v NTT256_ds/_068912_/ZN (NAND3_X1)
+   0.04    0.68 v NTT256_ds/_068913_/ZN (AND3_X1)
+   0.06    0.73 v NTT256_ds/_068914_/ZN (OR2_X1)
+   0.04    0.77 ^ NTT256_ds/_068916_/ZN (OAI211_X1)
+   0.02    0.79 v NTT256_ds/_068928_/ZN (NAND2_X1)
+   0.05    0.84 v NTT256_ds/_068930_/Z (XOR2_X1)
+   0.10    0.94 v NTT256_ds/_068978_/ZN (OR4_X1)
+   0.12    1.06 ^ NTT256_ds/_068979_/ZN (NOR4_X1)
+   0.03    1.09 v NTT256_ds/_101728_/ZN (AOI221_X1)
+   0.05    1.14 v NTT256_ds/_101729_/Z (BUF_X1)
+   0.05    1.19 ^ NTT256_ds/_101739_/ZN (NOR2_X1)
+   0.03    1.23 v NTT256_ds/_101746_/ZN (NAND3_X1)
+   0.04    1.27 v NTT256_ds/_101747_/ZN (XNOR2_X1)
+   0.06    1.32 v NTT256_ds/_101748_/Z (MUX2_X1)
+   0.00    1.32 v NTT256_ds/_137698_/D (DFFR_X1)
+           1.32   data arrival time
+
+   5.00    5.00   clock aclk (rise edge)
+   0.00    5.00   clock network delay (ideal)
+   0.00    5.00   clock reconvergence pessimism
+           5.00 ^ NTT256_ds/_137698_/CK (DFFR_X1)
+  -0.04    4.96   library setup time
+           4.96   data required time
+---------------------------------------------------------
+           4.96   data required time
+          -1.32   data arrival time
+---------------------------------------------------------
+           3.63   slack (MET)
+
+

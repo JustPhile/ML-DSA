@@ -541,14 +541,40 @@ def run_clash_target(label: str) -> None:
     add_files(verilog_files_from_manifest(manifest_path, manifest))
 
     dep_entries = manifest.get("dependencies", {})
+
     if isinstance(dep_entries, dict):
         transitive = dep_entries.get("transitive", [])
+
         if isinstance(transitive, list):
             for dep in transitive:
                 if not isinstance(dep, str):
                     continue
-                dep_manifest_path, dep_manifest = load_manifest(dep)
-                add_files(verilog_files_from_manifest(dep_manifest_path, dep_manifest))
+
+                # Use the same HDL backend as the top module.
+                dep_manifest_path = (
+                    manifest_path.parent.parent
+                    / dep
+                    / "clash-manifest.json"
+                )
+
+                try:
+                    dep_manifest = json.loads(
+                        dep_manifest_path.read_text(
+                            encoding="utf-8"
+                        )
+                    )
+                except (OSError, ValueError) as exc:
+                    sys.exit(
+                        f"error: failed to read dependency "
+                        f"manifest {dep_manifest_path}: {exc}"
+                    )
+
+                add_files(
+                    verilog_files_from_manifest(
+                        dep_manifest_path,
+                        dep_manifest
+                    )
+                )
 
     label_name = manifest_path.parent.name
     if any(path.suffix.lower() == ".sv" and SYSTEMVERILOG_ROOT in path.parents for path in verilog_files):

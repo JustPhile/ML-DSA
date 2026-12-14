@@ -13,6 +13,7 @@ library
                         MLDSA.Auxiliary,
                         MLDSA.Polynomial,
                         Component.NTT,
+                        Component.NTTAxis,
                         Component.NTTConstants,
                         Component.NTTCore,
                         Component.NTTTH,

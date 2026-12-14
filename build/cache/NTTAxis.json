@@ -1,0 +1,34 @@
+{
+  "stages": {
+    "hdl": {
+      "artifacts": [
+        "/home/user/ML-DSA/systemverilog/Component.NTTAxis.topEntity/clash-manifest.json",
+        "/home/user/ML-DSA/systemverilog/Component.NTTAxis.topEntity/NTT256Axis.sdc",
+        "/home/user/ML-DSA/systemverilog/Component.NTTAxis.topEntity/NTT256Axis_types.sv",
+        "/home/user/ML-DSA/systemverilog/Component.NTTAxis.topEntity/NTT256Axis.sv",
+        "/home/user/ML-DSA/verilog/Component.NTTAxis.topEntity/clash-manifest.json",
+        "/home/user/ML-DSA/verilog/Component.NTTAxis.topEntity/NTT256Axis.sdc",
+        "/home/user/ML-DSA/verilog/Component.NTTAxis.topEntity/NTT256Axis.v"
+      ],
+      "key": "58146f3feb200de6bf7f66abb731aa59114e3bb164898bdbae562a36a2182759",
+      "success": true
+    },
+    "sta": {
+      "artifacts": [
+        "/home/user/ML-DSA/build/bench-sta/Component.NTTAxis.topEntity/reports/summary.rpt"
+      ],
+      "key": "c4cdd271a4bd2d7cbef5db384da21ef95311ae8b9a52fa2243d75c8462930795",
+      "success": true
+    },
+    "synth": {
+      "artifacts": [
+        "/home/user/ML-DSA/build/synth/Component.NTTAxis.topEntity/netlist/NTT256Axis.mapped.v",
+        "/home/user/ML-DSA/build/synth/Component.NTTAxis.topEntity/reports/yosys.log"
+      ],
+      "key": "0bc9e19cf573e9f0ab2948139b0c76732a2c6c355d5b4661720fab316702be95",
+      "success": true
+    }
+  },
+  "target": "NTTAxis",
+  "top": "NTT256Axis"
+}
