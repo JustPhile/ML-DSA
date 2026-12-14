@@ -14,14 +14,14 @@
         "/home/user/ML-DSA/verilog/Component.NTTAxis.topEntity/Component_NTTAxis_topEntity_coeffMemory.v",
         "/home/user/ML-DSA/verilog/Component.NTTAxis.topEntity/NTT256Axis.v"
       ],
-      "key": "f0657cd6840ccc0971212c70e888be81eaee8081c86d2ad0ba7f3e8e51074023",
+      "key": "f909655afc152ebbf18564fc9c26fc7091bdaf3b618ab12606087af8a2e9b19d",
       "success": true
     },
     "sta": {
       "artifacts": [
         "/home/user/ML-DSA/build/bench-sta/Component.NTTAxis.topEntity/reports/summary.rpt"
       ],
-      "key": "c6dd4c8bc44f9954f6c7cfdd96538da7e5f3796a0ab96234f77afcc67ccbd8ad",
+      "key": "11ab91cc0c5ad7d7292f07f47dfc4a5ac515f77187cfa3a775d20c0038528149",
       "success": true
     },
     "synth": {
@@ -29,7 +29,7 @@
         "/home/user/ML-DSA/build/synth/Component.NTTAxis.topEntity/netlist/NTT256Axis.mapped.v",
         "/home/user/ML-DSA/build/synth/Component.NTTAxis.topEntity/reports/yosys.log"
       ],
-      "key": "b573d69b2d6e2b912e27b102c580282311781272d4cbd40a02a7b8b351a138c6",
+      "key": "9509a0ca7d7b051a399b0dd12a5dbc6f3e68ad1842cb7a36c54865d832ce2659",
       "success": true
     }
   },

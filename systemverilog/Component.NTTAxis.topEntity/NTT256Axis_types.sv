@@ -19,7 +19,7 @@ package NTT256Axis_types;
   } MulPartial1;
   typedef struct packed {
     logic Tuple4_sel0;
-    logic [31:0] Tuple4_sel1;
+    logic [255:0] Tuple4_sel1;
     logic Tuple4_sel2;
     logic Tuple4_sel3;
   } Tuple4;
@@ -49,6 +49,7 @@ package NTT256Axis_types;
     logic [23:0] Tuple2_1_sel1;
   } Tuple2_1;
   typedef logic [27:0] array_of_32_logic_vector_28 [0:31];
+  typedef logic [27:0] array_of_8_logic_vector_28 [0:7];
   typedef logic [22:0] array_of_8_logic_vector_23 [0:7];
   typedef logic [0:7][22:0] array_of_4_array_of_8_logic_vector_23 [0:3];
   typedef logic [3:0] array_of_32_logic_vector_4 [0:31];
@@ -68,18 +69,18 @@ package NTT256Axis_types;
     logic [22:0] Tuple3_sel2;
   } Tuple3;
   typedef Tuple3  array_of_8_Tuple3 [0:7];
+  typedef struct packed {
+    logic [2:0] State_sel0;
+    logic [4:0] State_sel1;
+    logic [2:0] State_sel2;
+    logic [3:0] State_sel3;
+    logic [5:0] State_sel4;
+  } State;
   typedef Tuple2_0  array_of_8_Tuple2_0 [0:7];
   typedef struct packed {
     logic [3:0] Tuple2_sel0;
     logic [22:0] Tuple2_sel1;
   } Tuple2;
-  typedef struct packed {
-    logic [2:0] State_sel0;
-    logic [7:0] State_sel1;
-    logic [2:0] State_sel2;
-    logic [3:0] State_sel3;
-    logic [5:0] State_sel4;
-  } State;
   typedef logic [7:0] array_of_8_logic_vector_8 [0:7];
   typedef logic signed [63:0] array_of_8_signed_64 [0:7];
   typedef logic [22:0] array_of_256_logic_vector_23 [0:255];
@@ -98,6 +99,8 @@ package NTT256Axis_types;
     logic [1:0] Mont3Low_sel2;
   } Mont3Low;
   typedef logic [22:0] array_of_32_logic_vector_23 [0:31];
+  typedef logic [31:0] array_of_8_logic_vector_32 [0:7];
+  typedef logic [0:7][27:0] array_of_4_array_of_8_logic_vector_28 [0:3];
   function automatic logic [0:11][22:0] array_of_12_logic_vector_23_to_lv(array_of_12_logic_vector_23 i);
     for (int n = 0; n < 12; n=n+1)
       array_of_12_logic_vector_23_to_lv[n] = i[n];
@@ -121,6 +124,18 @@ package NTT256Axis_types;
   function automatic array_of_32_logic_vector_28 array_of_32_logic_vector_28_cons(logic [27:0] x,logic [27:0] xs [0:30]);
     array_of_32_logic_vector_28_cons[0] = x;
     array_of_32_logic_vector_28_cons[1:31] = xs;
+  endfunction
+  function automatic logic [0:7][27:0] array_of_8_logic_vector_28_to_lv(array_of_8_logic_vector_28 i);
+    for (int n = 0; n < 8; n=n+1)
+      array_of_8_logic_vector_28_to_lv[n] = i[n];
+  endfunction
+  function automatic array_of_8_logic_vector_28 array_of_8_logic_vector_28_from_lv(logic [0:7][27:0] i);
+    for (int n = 0; n < 8; n=n+1)
+      array_of_8_logic_vector_28_from_lv[n] = i[n];
+  endfunction
+  function automatic array_of_8_logic_vector_28 array_of_8_logic_vector_28_cons(logic [27:0] x,logic [27:0] xs [0:6]);
+    array_of_8_logic_vector_28_cons[0] = x;
+    array_of_8_logic_vector_28_cons[1:7] = xs;
   endfunction
   function automatic logic [0:7][22:0] array_of_8_logic_vector_23_to_lv(array_of_8_logic_vector_23 i);
     for (int n = 0; n < 8; n=n+1)
@@ -229,6 +244,30 @@ package NTT256Axis_types;
   function automatic array_of_32_logic_vector_23 array_of_32_logic_vector_23_cons(logic [22:0] x,logic [22:0] xs [0:30]);
     array_of_32_logic_vector_23_cons[0] = x;
     array_of_32_logic_vector_23_cons[1:31] = xs;
+  endfunction
+  function automatic logic [0:7][31:0] array_of_8_logic_vector_32_to_lv(array_of_8_logic_vector_32 i);
+    for (int n = 0; n < 8; n=n+1)
+      array_of_8_logic_vector_32_to_lv[n] = i[n];
+  endfunction
+  function automatic array_of_8_logic_vector_32 array_of_8_logic_vector_32_from_lv(logic [0:7][31:0] i);
+    for (int n = 0; n < 8; n=n+1)
+      array_of_8_logic_vector_32_from_lv[n] = i[n];
+  endfunction
+  function automatic array_of_8_logic_vector_32 array_of_8_logic_vector_32_cons(logic [31:0] x,logic [31:0] xs [0:6]);
+    array_of_8_logic_vector_32_cons[0] = x;
+    array_of_8_logic_vector_32_cons[1:7] = xs;
+  endfunction
+  function automatic logic [0:3][223:0] array_of_4_array_of_8_logic_vector_28_to_lv(array_of_4_array_of_8_logic_vector_28 i);
+    for (int n = 0; n < 4; n=n+1)
+      array_of_4_array_of_8_logic_vector_28_to_lv[n] = i[n];
+  endfunction
+  function automatic array_of_4_array_of_8_logic_vector_28 array_of_4_array_of_8_logic_vector_28_from_lv(logic [0:3][223:0] i);
+    for (int n = 0; n < 4; n=n+1)
+      array_of_4_array_of_8_logic_vector_28_from_lv[n] = i[n];
+  endfunction
+  function automatic array_of_4_array_of_8_logic_vector_28 array_of_4_array_of_8_logic_vector_28_cons(array_of_8_logic_vector_28 x,logic [0:7][27:0] xs [0:2]);
+    array_of_4_array_of_8_logic_vector_28_cons[0] = {array_of_8_logic_vector_28_to_lv(x)};
+    array_of_4_array_of_8_logic_vector_28_cons[1:3] = xs;
   endfunction
 endpackage : NTT256Axis_types
 

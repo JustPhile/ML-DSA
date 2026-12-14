@@ -1,5 +1,5 @@
-Startpoint: _80321_ (rising edge-triggered flip-flop clocked by aclk)
-Endpoint: _80411_ (rising edge-triggered flip-flop clocked by aclk)
+Startpoint: _83568_ (rising edge-triggered flip-flop clocked by aclk)
+Endpoint: _76424_ (rising edge-triggered flip-flop clocked by aclk)
 Path Group: aclk
 Path Type: max
 
@@ -7,53 +7,52 @@ Path Type: max
 ---------------------------------------------------------
    0.00    0.00   clock aclk (rise edge)
    0.00    0.00   clock network delay (ideal)
-   0.00    0.00 ^ _80321_/CK (DFFR_X1)
-   0.10    0.10 ^ _80321_/Q (DFFR_X1)
-   0.06    0.16 ^ _63855_/Z (XOR2_X1)
-   0.02    0.19 v _63856_/ZN (AOI21_X1)
-   0.04    0.23 ^ _63858_/ZN (OAI21_X1)
-   0.02    0.25 v _63860_/ZN (AOI21_X1)
-   0.04    0.29 ^ _63862_/ZN (OAI21_X1)
-   0.03    0.32 v _63864_/ZN (AOI21_X1)
-   0.04    0.36 ^ _63865_/ZN (OAI211_X1)
-   0.02    0.38 v _63866_/ZN (NAND3_X1)
-   0.04    0.42 v _63867_/ZN (AND3_X1)
-   0.08    0.50 v _63868_/ZN (OR3_X1)
-   0.03    0.53 ^ _63869_/ZN (NAND2_X1)
-   0.02    0.56 v _63872_/ZN (OAI211_X1)
-   0.04    0.60 ^ _63873_/ZN (AOI21_X1)
-   0.02    0.62 v _63874_/ZN (AOI21_X1)
-   0.04    0.66 ^ _63875_/ZN (OAI21_X1)
-   0.02    0.69 v _63877_/ZN (AOI21_X1)
-   0.05    0.74 ^ _63878_/ZN (OAI21_X1)
-   0.03    0.77 v _63880_/ZN (OAI211_X1)
-   0.03    0.80 ^ _63881_/ZN (NAND3_X1)
-   0.03    0.83 v _63882_/ZN (OAI211_X1)
-   0.03    0.87 ^ _63883_/ZN (AOI21_X1)
-   0.02    0.89 v _63884_/ZN (AOI21_X1)
-   0.09    0.98 ^ _63886_/ZN (AOI211_X1)
-   0.08    1.06 ^ _63887_/ZN (AND4_X1)
-   0.08    1.14 ^ _63888_/ZN (AND4_X1)
-   0.04    1.18 v _63889_/ZN (NAND4_X1)
-   0.04    1.22 v _63890_/ZN (XNOR2_X1)
-   0.00    1.22 v _80411_/D (DFFR_X1)
+   0.00    0.00 ^ _83568_/CK (DFFR_X1)
+   0.11    0.11 ^ _83568_/Q (DFFR_X1)
+   0.05    0.15 ^ _39508_/Z (BUF_X1)
+   0.05    0.21 ^ _39519_/Z (BUF_X1)
+   0.05    0.26 ^ _39837_/Z (BUF_X1)
+   0.03    0.29 v _41472_/ZN (NAND2_X1)
+   0.05    0.34 ^ _41475_/ZN (AOI21_X1)
+   0.02    0.37 v _41476_/ZN (AOI21_X1)
+   0.05    0.42 ^ _41480_/ZN (OAI22_X1)
+   0.02    0.44 v _41481_/ZN (NAND2_X1)
+   0.03    0.46 ^ _41482_/ZN (OAI21_X1)
+   0.02    0.49 v _41483_/ZN (AOI21_X1)
+   0.05    0.54 ^ _41485_/ZN (OAI22_X1)
+   0.02    0.56 v _41486_/ZN (AOI21_X1)
+   0.05    0.62 v _41487_/ZN (OR2_X1)
+   0.04    0.65 ^ _41488_/ZN (AOI21_X1)
+   0.02    0.68 v _41489_/ZN (OAI21_X1)
+   0.05    0.73 ^ _41490_/ZN (AOI21_X1)
+   0.03    0.76 v _41492_/ZN (AOI21_X1)
+   0.10    0.86 ^ _41493_/ZN (NOR4_X1)
+   0.03    0.89 v _41494_/ZN (OAI21_X1)
+   0.06    0.94 v _41495_/ZN (OR2_X1)
+   0.03    0.98 ^ _41498_/ZN (AOI21_X1)
+   0.03    1.00 v _41500_/ZN (AOI211_X1)
+   0.06    1.07 ^ _41501_/ZN (NOR3_X1)
+   0.03    1.09 v _41503_/ZN (AOI211_X1)
+   0.08    1.18 v _41505_/ZN (OR3_X1)
+   0.05    1.22 v _41508_/Z (MUX2_X1)
+   0.00    1.22 v _76424_/D (DFFR_X1)
            1.22   data arrival time
 
    5.00    5.00   clock aclk (rise edge)
    0.00    5.00   clock network delay (ideal)
    0.00    5.00   clock reconvergence pessimism
-           5.00 ^ _80411_/CK (DFFR_X1)
+           5.00 ^ _76424_/CK (DFFR_X1)
   -0.04    4.96   library setup time
            4.96   data required time
 ---------------------------------------------------------
            4.96   data required time
           -1.22   data arrival time
 ---------------------------------------------------------
-           3.74   slack (MET)
+           3.73   slack (MET)
 
 
-Startpoint: _83761_ (rising edge-triggered flip-flop clocked by aclk)
-Endpoint: _83851_ (rising edge-triggered flip-flop clocked by aclk)
+Startpoint: _83568_ (rising edge-triggered flip-flop clocked by aclk)
+Endpoint: _76425_ (rising edge-triggered flip-flop clocked by aclk)
 Path Group: aclk
 Path Type: max
 
@@ -61,148 +60,41 @@ Path Type: max
 ---------------------------------------------------------
    0.00    0.00   clock aclk (rise edge)
    0.00    0.00   clock network delay (ideal)
-   0.00    0.00 ^ _83761_/CK (DFFR_X1)
-   0.10    0.10 ^ _83761_/Q (DFFR_X1)
-   0.06    0.16 ^ _70153_/Z (XOR2_X1)
-   0.02    0.19 v _70154_/ZN (AOI21_X1)
-   0.04    0.23 ^ _70156_/ZN (OAI21_X1)
-   0.02    0.25 v _70158_/ZN (AOI21_X1)
-   0.04    0.29 ^ _70160_/ZN (OAI21_X1)
-   0.03    0.32 v _70162_/ZN (AOI21_X1)
-   0.04    0.36 ^ _70163_/ZN (OAI211_X1)
-   0.02    0.38 v _70164_/ZN (NAND3_X1)
-   0.04    0.42 v _70165_/ZN (AND3_X1)
-   0.08    0.50 v _70166_/ZN (OR3_X1)
-   0.03    0.53 ^ _70167_/ZN (NAND2_X1)
-   0.02    0.56 v _70170_/ZN (OAI211_X1)
-   0.05    0.60 ^ _70171_/ZN (AOI21_X1)
-   0.03    0.63 v _70172_/ZN (OAI21_X1)
-   0.02    0.65 ^ _70173_/ZN (NAND3_X1)
-   0.02    0.67 v _70174_/ZN (NAND2_X1)
-   0.04    0.72 ^ _70175_/ZN (OAI21_X1)
-   0.02    0.74 v _70176_/ZN (AOI21_X1)
-   0.09    0.82 v _70177_/ZN (OR3_X1)
-   0.03    0.85 ^ _70178_/ZN (NAND3_X1)
-   0.03    0.89 v _70179_/ZN (NAND4_X1)
-   0.06    0.95 ^ _70181_/ZN (OAI211_X1)
-   0.04    0.99 v _70182_/ZN (NAND4_X1)
-   0.06    1.05 ^ _70183_/ZN (NOR2_X1)
-   0.08    1.13 ^ _70184_/ZN (AND4_X1)
-   0.04    1.17 v _70185_/ZN (NAND4_X1)
-   0.04    1.21 v _70186_/ZN (XNOR2_X1)
-   0.00    1.21 v _83851_/D (DFFR_X1)
-           1.21   data arrival time
-
-   5.00    5.00   clock aclk (rise edge)
-   0.00    5.00   clock network delay (ideal)
-   0.00    5.00   clock reconvergence pessimism
-           5.00 ^ _83851_/CK (DFFR_X1)
-  -0.04    4.96   library setup time
-           4.96   data required time
----------------------------------------------------------
-           4.96   data required time
-          -1.21   data arrival time
----------------------------------------------------------
-           3.75   slack (MET)
-
-
-Startpoint: _80321_ (rising edge-triggered flip-flop clocked by aclk)
-Endpoint: _80410_ (rising edge-triggered flip-flop clocked by aclk)
-Path Group: aclk
-Path Type: max
-
-  Delay    Time   Description
----------------------------------------------------------
-   0.00    0.00   clock aclk (rise edge)
-   0.00    0.00   clock network delay (ideal)
-   0.00    0.00 ^ _80321_/CK (DFFR_X1)
-   0.10    0.10 ^ _80321_/Q (DFFR_X1)
-   0.06    0.16 ^ _63855_/Z (XOR2_X1)
-   0.02    0.19 v _63856_/ZN (AOI21_X1)
-   0.04    0.23 ^ _63858_/ZN (OAI21_X1)
-   0.02    0.25 v _63860_/ZN (AOI21_X1)
-   0.04    0.29 ^ _63862_/ZN (OAI21_X1)
-   0.03    0.32 v _63864_/ZN (AOI21_X1)
-   0.04    0.36 ^ _63865_/ZN (OAI211_X1)
-   0.02    0.38 v _63866_/ZN (NAND3_X1)
-   0.04    0.42 v _63867_/ZN (AND3_X1)
-   0.08    0.50 v _63868_/ZN (OR3_X1)
-   0.03    0.53 ^ _63869_/ZN (NAND2_X1)
-   0.02    0.56 v _63872_/ZN (OAI211_X1)
-   0.04    0.60 ^ _63873_/ZN (AOI21_X1)
-   0.02    0.62 v _63874_/ZN (AOI21_X1)
-   0.04    0.66 ^ _63875_/ZN (OAI21_X1)
-   0.02    0.69 v _63877_/ZN (AOI21_X1)
-   0.05    0.74 ^ _63878_/ZN (OAI21_X1)
-   0.03    0.77 v _63880_/ZN (OAI211_X1)
-   0.03    0.80 ^ _63881_/ZN (NAND3_X1)
-   0.03    0.83 v _63882_/ZN (OAI211_X1)
-   0.03    0.87 ^ _63883_/ZN (AOI21_X1)
-   0.02    0.89 v _63884_/ZN (AOI21_X1)
-   0.09    0.98 ^ _63886_/ZN (AOI211_X1)
-   0.08    1.06 ^ _63887_/ZN (AND4_X1)
-   0.08    1.14 ^ _63888_/ZN (AND4_X1)
-   0.03    1.17 v _63891_/ZN (NAND3_X1)
-   0.04    1.21 v _63892_/ZN (XNOR2_X1)
-   0.00    1.21 v _80410_/D (DFFR_X1)
-           1.21   data arrival time
-
-   5.00    5.00   clock aclk (rise edge)
-   0.00    5.00   clock network delay (ideal)
-   0.00    5.00   clock reconvergence pessimism
-           5.00 ^ _80410_/CK (DFFR_X1)
-  -0.04    4.96   library setup time
-           4.96   data required time
----------------------------------------------------------
-           4.96   data required time
-          -1.21   data arrival time
----------------------------------------------------------
-           3.75   slack (MET)
-
-
-Startpoint: _77317_ (rising edge-triggered flip-flop clocked by aclk)
-Endpoint: Component_NTTAxis_topEntity_coeffMemory_result_10/_61277_
-          (rising edge-triggered flip-flop clocked by aclk)
-Path Group: aclk
-Path Type: max
-
-  Delay    Time   Description
----------------------------------------------------------
-   0.00    0.00   clock aclk (rise edge)
-   0.00    0.00   clock network delay (ideal)
-   0.00    0.00 ^ _77317_/CK (DFFR_X1)
-   0.11    0.11 ^ _77317_/Q (DFFR_X1)
-   0.04    0.16 v _70982_/ZN (NAND2_X1)
-   0.05    0.21 ^ _72959_/ZN (NOR2_X1)
-   0.04    0.25 v _72960_/ZN (NAND3_X1)
-   0.09    0.34 ^ _72961_/ZN (NOR3_X1)
-   0.06    0.41 ^ _72962_/ZN (OR2_X1)
-   0.02    0.42 v _72963_/ZN (NAND2_X1)
-   0.03    0.45 ^ _72967_/ZN (OAI21_X1)
-   0.06    0.51 ^ _72973_/Z (XOR2_X1)
-   0.02    0.53 v _72974_/ZN (NAND2_X1)
-   0.02    0.55 ^ _72975_/ZN (NAND2_X1)
-   0.02    0.57 v _72983_/ZN (AOI21_X1)
-   0.05    0.62 v _72984_/ZN (OR2_X1)
-   0.02    0.64 ^ _72985_/ZN (NAND2_X1)
-   0.02    0.67 v _72986_/ZN (OAI21_X1)
-   0.04    0.70 v _72987_/ZN (AND2_X1)
-   0.04    0.75 v _73056_/Z (BUF_X1)
-   0.09    0.84 ^ _73072_/ZN (OAI33_X1)
-   0.07    0.91 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_47209_/Z (BUF_X1)
-   0.06    0.98 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_47210_/Z (BUF_X1)
-   0.06    1.04 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_47229_/Z (BUF_X1)
-   0.07    1.11 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_47236_/Z (BUF_X1)
-   0.02    1.13 v Component_NTTAxis_topEntity_coeffMemory_result_10/_47535_/ZN (AOI21_X1)
-   0.05    1.18 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_47536_/ZN (NOR3_X1)
-   0.02    1.20 v Component_NTTAxis_topEntity_coeffMemory_result_10/_47541_/ZN (OAI22_X1)
-   0.00    1.20 v Component_NTTAxis_topEntity_coeffMemory_result_10/_61277_/D (DFF_X1)
+   0.00    0.00 ^ _83568_/CK (DFFR_X1)
+   0.11    0.11 ^ _83568_/Q (DFFR_X1)
+   0.05    0.15 ^ _39508_/Z (BUF_X1)
+   0.05    0.21 ^ _39519_/Z (BUF_X1)
+   0.05    0.26 ^ _39837_/Z (BUF_X1)
+   0.03    0.29 v _41472_/ZN (NAND2_X1)
+   0.05    0.34 ^ _41475_/ZN (AOI21_X1)
+   0.02    0.37 v _41476_/ZN (AOI21_X1)
+   0.05    0.42 ^ _41480_/ZN (OAI22_X1)
+   0.02    0.44 v _41481_/ZN (NAND2_X1)
+   0.03    0.46 ^ _41482_/ZN (OAI21_X1)
+   0.02    0.49 v _41483_/ZN (AOI21_X1)
+   0.05    0.54 ^ _41485_/ZN (OAI22_X1)
+   0.02    0.56 v _41486_/ZN (AOI21_X1)
+   0.05    0.62 v _41487_/ZN (OR2_X1)
+   0.04    0.65 ^ _41488_/ZN (AOI21_X1)
+   0.02    0.68 v _41489_/ZN (OAI21_X1)
+   0.05    0.73 ^ _41490_/ZN (AOI21_X1)
+   0.03    0.76 v _41492_/ZN (AOI21_X1)
+   0.10    0.86 ^ _41493_/ZN (NOR4_X1)
+   0.03    0.89 v _41494_/ZN (OAI21_X1)
+   0.06    0.94 v _41495_/ZN (OR2_X1)
+   0.03    0.98 ^ _41498_/ZN (AOI21_X1)
+   0.03    1.00 v _41500_/ZN (AOI211_X1)
+   0.06    1.07 ^ _41501_/ZN (NOR3_X1)
+   0.03    1.09 v _41503_/ZN (AOI211_X1)
+   0.08    1.18 v _41505_/ZN (OR3_X1)
+   0.03    1.20 ^ _41506_/ZN (AOI21_X1)
+   0.00    1.20 ^ _76425_/D (DFFR_X1)
            1.20   data arrival time
 
    5.00    5.00   clock aclk (rise edge)
    0.00    5.00   clock network delay (ideal)
    0.00    5.00   clock reconvergence pessimism
-           5.00 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_61277_/CK (DFF_X1)
+           5.00 ^ _76425_/CK (DFFR_X1)
   -0.04    4.96   library setup time
            4.96   data required time
 ---------------------------------------------------------
@@ -212,9 +104,8 @@ Path Type: max
            3.76   slack (MET)
 
 
-Startpoint: _77317_ (rising edge-triggered flip-flop clocked by aclk)
-Endpoint: Component_NTTAxis_topEntity_coeffMemory_result_10/_59781_
-          (rising edge-triggered flip-flop clocked by aclk)
+Startpoint: _83707_ (rising edge-triggered flip-flop clocked by aclk)
+Endpoint: _78249_ (rising edge-triggered flip-flop clocked by aclk)
 Path Group: aclk
 Path Type: max
 
@@ -222,51 +113,54 @@ Path Type: max
 ---------------------------------------------------------
    0.00    0.00   clock aclk (rise edge)
    0.00    0.00   clock network delay (ideal)
-   0.00    0.00 ^ _77317_/CK (DFFR_X1)
-   0.11    0.11 ^ _77317_/Q (DFFR_X1)
-   0.04    0.16 v _70982_/ZN (NAND2_X1)
-   0.05    0.21 ^ _72959_/ZN (NOR2_X1)
-   0.04    0.25 v _72960_/ZN (NAND3_X1)
-   0.09    0.34 ^ _72961_/ZN (NOR3_X1)
-   0.06    0.41 ^ _72962_/ZN (OR2_X1)
-   0.02    0.42 v _72963_/ZN (NAND2_X1)
-   0.03    0.45 ^ _72967_/ZN (OAI21_X1)
-   0.06    0.51 ^ _72973_/Z (XOR2_X1)
-   0.02    0.53 v _72974_/ZN (NAND2_X1)
-   0.02    0.55 ^ _72975_/ZN (NAND2_X1)
-   0.02    0.57 v _72983_/ZN (AOI21_X1)
-   0.05    0.62 v _72984_/ZN (OR2_X1)
-   0.02    0.64 ^ _72985_/ZN (NAND2_X1)
-   0.02    0.67 v _72986_/ZN (OAI21_X1)
-   0.04    0.70 v _72987_/ZN (AND2_X1)
-   0.04    0.75 v _72988_/Z (BUF_X1)
-   0.09    0.84 ^ _73039_/ZN (OAI33_X1)
-   0.07    0.91 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_50917_/Z (BUF_X1)
-   0.06    0.98 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_50918_/Z (BUF_X1)
-   0.06    1.04 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_50962_/Z (BUF_X1)
-   0.07    1.11 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_50963_/Z (BUF_X1)
-   0.02    1.13 v Component_NTTAxis_topEntity_coeffMemory_result_10/_51260_/ZN (AOI21_X1)
-   0.05    1.18 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_51261_/ZN (NOR3_X1)
-   0.02    1.20 v Component_NTTAxis_topEntity_coeffMemory_result_10/_51266_/ZN (OAI22_X1)
-   0.00    1.20 v Component_NTTAxis_topEntity_coeffMemory_result_10/_59781_/D (DFF_X1)
-           1.20   data arrival time
+   0.00    0.00 ^ _83707_/CK (DFFR_X1)
+   0.10    0.10 ^ _83707_/Q (DFFR_X1)
+   0.05    0.15 ^ _44114_/Z (BUF_X1)
+   0.06    0.22 ^ _44115_/Z (BUF_X1)
+   0.03    0.24 v _45024_/ZN (NAND2_X1)
+   0.09    0.33 v _45030_/ZN (OR3_X1)
+   0.02    0.34 ^ _45034_/ZN (NAND3_X1)
+   0.02    0.36 v _45036_/ZN (OAI21_X1)
+   0.04    0.40 ^ _45039_/ZN (AOI21_X1)
+   0.02    0.43 v _45042_/ZN (OAI21_X1)
+   0.05    0.47 ^ _45043_/ZN (AOI21_X1)
+   0.03    0.50 v _45044_/ZN (OAI21_X1)
+   0.04    0.54 ^ _45046_/ZN (AOI21_X1)
+   0.02    0.57 v _45048_/ZN (OAI21_X1)
+   0.05    0.61 ^ _45049_/ZN (AOI21_X1)
+   0.03    0.64 v _45050_/ZN (OAI21_X1)
+   0.05    0.68 ^ _45051_/ZN (AOI21_X1)
+   0.03    0.72 v _45052_/ZN (OAI21_X1)
+   0.07    0.78 ^ _45053_/ZN (AOI211_X1)
+   0.02    0.80 v _45054_/ZN (NOR3_X1)
+   0.05    0.85 ^ _45055_/ZN (OAI21_X1)
+   0.02    0.87 v _45056_/ZN (AOI21_X1)
+   0.05    0.92 ^ _45058_/ZN (AOI21_X1)
+   0.02    0.94 v _45061_/ZN (OAI21_X1)
+   0.03    0.98 v _45062_/ZN (AND2_X1)
+   0.06    1.04 ^ _45064_/ZN (AOI21_X1)
+   0.02    1.06 v _45066_/ZN (AOI211_X1)
+   0.06    1.12 ^ _45068_/ZN (AOI21_X1)
+   0.02    1.14 v _45070_/ZN (AOI211_X1)
+   0.05    1.19 v _45071_/ZN (OR2_X1)
+   0.00    1.19 v _78249_/D (DFFR_X1)
+           1.19   data arrival time
 
    5.00    5.00   clock aclk (rise edge)
    0.00    5.00   clock network delay (ideal)
    0.00    5.00   clock reconvergence pessimism
-           5.00 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_59781_/CK (DFF_X1)
+           5.00 ^ _78249_/CK (DFFR_X1)
   -0.04    4.96   library setup time
            4.96   data required time
 ---------------------------------------------------------
            4.96   data required time
-          -1.20   data arrival time
+          -1.19   data arrival time
 ---------------------------------------------------------
-           3.76   slack (MET)
+           3.77   slack (MET)
 
 
-Startpoint: _77317_ (rising edge-triggered flip-flop clocked by aclk)
-Endpoint: Component_NTTAxis_topEntity_coeffMemory_result_10/_59785_
-          (rising edge-triggered flip-flop clocked by aclk)
+Startpoint: _83984_ (rising edge-triggered flip-flop clocked by aclk)
+Endpoint: _81663_ (rising edge-triggered flip-flop clocked by aclk)
 Path Group: aclk
 Path Type: max
 
@@ -274,51 +168,54 @@ Path Type: max
 ---------------------------------------------------------
    0.00    0.00   clock aclk (rise edge)
    0.00    0.00   clock network delay (ideal)
-   0.00    0.00 ^ _77317_/CK (DFFR_X1)
-   0.11    0.11 ^ _77317_/Q (DFFR_X1)
-   0.04    0.16 v _70982_/ZN (NAND2_X1)
-   0.05    0.21 ^ _72959_/ZN (NOR2_X1)
-   0.04    0.25 v _72960_/ZN (NAND3_X1)
-   0.09    0.34 ^ _72961_/ZN (NOR3_X1)
-   0.06    0.41 ^ _72962_/ZN (OR2_X1)
-   0.02    0.42 v _72963_/ZN (NAND2_X1)
-   0.03    0.45 ^ _72967_/ZN (OAI21_X1)
-   0.06    0.51 ^ _72973_/Z (XOR2_X1)
-   0.02    0.53 v _72974_/ZN (NAND2_X1)
-   0.02    0.55 ^ _72975_/ZN (NAND2_X1)
-   0.02    0.57 v _72983_/ZN (AOI21_X1)
-   0.05    0.62 v _72984_/ZN (OR2_X1)
-   0.02    0.64 ^ _72985_/ZN (NAND2_X1)
-   0.02    0.67 v _72986_/ZN (OAI21_X1)
-   0.04    0.70 v _72987_/ZN (AND2_X1)
-   0.04    0.75 v _72988_/Z (BUF_X1)
-   0.09    0.84 ^ _73039_/ZN (OAI33_X1)
-   0.07    0.91 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_50917_/Z (BUF_X1)
-   0.06    0.98 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_50918_/Z (BUF_X1)
-   0.06    1.04 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_50962_/Z (BUF_X1)
-   0.07    1.11 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_50963_/Z (BUF_X1)
-   0.02    1.13 v Component_NTTAxis_topEntity_coeffMemory_result_10/_51201_/ZN (AOI21_X1)
-   0.05    1.18 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_51202_/ZN (NOR3_X1)
-   0.02    1.20 v Component_NTTAxis_topEntity_coeffMemory_result_10/_51207_/ZN (OAI22_X1)
-   0.00    1.20 v Component_NTTAxis_topEntity_coeffMemory_result_10/_59785_/D (DFF_X1)
-           1.20   data arrival time
+   0.00    0.00 ^ _83984_/CK (DFFR_X1)
+   0.11    0.11 ^ _83984_/Q (DFFR_X1)
+   0.06    0.17 ^ _53273_/Z (BUF_X1)
+   0.06    0.24 ^ _53274_/Z (BUF_X1)
+   0.02    0.26 v _54496_/ZN (NAND2_X1)
+   0.09    0.35 v _54498_/ZN (OR3_X1)
+   0.04    0.39 ^ _54513_/ZN (AOI21_X1)
+   0.03    0.41 v _54514_/ZN (OAI21_X1)
+   0.04    0.45 ^ _54517_/ZN (AOI21_X1)
+   0.02    0.48 v _54520_/ZN (OAI21_X1)
+   0.05    0.52 ^ _54521_/ZN (AOI21_X1)
+   0.03    0.55 v _54522_/ZN (OAI21_X1)
+   0.04    0.59 ^ _54524_/ZN (AOI21_X1)
+   0.02    0.62 v _54526_/ZN (OAI21_X1)
+   0.05    0.66 ^ _54527_/ZN (AOI21_X1)
+   0.03    0.69 v _54528_/ZN (OAI21_X1)
+   0.05    0.73 ^ _54529_/ZN (AOI21_X1)
+   0.03    0.76 v _54530_/ZN (OAI21_X1)
+   0.05    0.81 ^ _54531_/ZN (AOI21_X1)
+   0.02    0.83 v _54534_/ZN (OAI21_X1)
+   0.04    0.87 ^ _54535_/ZN (AOI21_X1)
+   0.03    0.90 ^ _54539_/ZN (OR2_X1)
+   0.02    0.92 v _54540_/ZN (AOI21_X1)
+   0.04    0.97 ^ _54541_/ZN (OAI21_X1)
+   0.02    0.99 v _54542_/ZN (AOI21_X1)
+   0.04    1.03 ^ _54543_/ZN (OAI21_X1)
+   0.02    1.05 v _54544_/ZN (AOI21_X1)
+   0.06    1.12 ^ _54546_/ZN (AOI21_X1)
+   0.02    1.13 v _54548_/ZN (AOI211_X1)
+   0.05    1.18 v _54549_/ZN (OR2_X1)
+   0.00    1.18 v _81663_/D (DFFR_X1)
+           1.18   data arrival time
 
    5.00    5.00   clock aclk (rise edge)
    0.00    5.00   clock network delay (ideal)
    0.00    5.00   clock reconvergence pessimism
-           5.00 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_59785_/CK (DFF_X1)
+           5.00 ^ _81663_/CK (DFFR_X1)
   -0.04    4.96   library setup time
            4.96   data required time
 ---------------------------------------------------------
            4.96   data required time
-          -1.20   data arrival time
+          -1.18   data arrival time
 ---------------------------------------------------------
-           3.76   slack (MET)
+           3.78   slack (MET)
 
 
-Startpoint: _77317_ (rising edge-triggered flip-flop clocked by aclk)
-Endpoint: Component_NTTAxis_topEntity_coeffMemory_result_10/_59790_
-          (rising edge-triggered flip-flop clocked by aclk)
+Startpoint: _83846_ (rising edge-triggered flip-flop clocked by aclk)
+Endpoint: _79891_ (rising edge-triggered flip-flop clocked by aclk)
 Path Group: aclk
 Path Type: max
 
@@ -326,51 +223,54 @@ Path Type: max
 ---------------------------------------------------------
    0.00    0.00   clock aclk (rise edge)
    0.00    0.00   clock network delay (ideal)
-   0.00    0.00 ^ _77317_/CK (DFFR_X1)
-   0.11    0.11 ^ _77317_/Q (DFFR_X1)
-   0.04    0.16 v _70982_/ZN (NAND2_X1)
-   0.05    0.21 ^ _72959_/ZN (NOR2_X1)
-   0.04    0.25 v _72960_/ZN (NAND3_X1)
-   0.09    0.34 ^ _72961_/ZN (NOR3_X1)
-   0.06    0.41 ^ _72962_/ZN (OR2_X1)
-   0.02    0.42 v _72963_/ZN (NAND2_X1)
-   0.03    0.45 ^ _72967_/ZN (OAI21_X1)
-   0.06    0.51 ^ _72973_/Z (XOR2_X1)
-   0.02    0.53 v _72974_/ZN (NAND2_X1)
-   0.02    0.55 ^ _72975_/ZN (NAND2_X1)
-   0.02    0.57 v _72983_/ZN (AOI21_X1)
-   0.05    0.62 v _72984_/ZN (OR2_X1)
-   0.02    0.64 ^ _72985_/ZN (NAND2_X1)
-   0.02    0.67 v _72986_/ZN (OAI21_X1)
-   0.04    0.70 v _72987_/ZN (AND2_X1)
-   0.04    0.75 v _72988_/Z (BUF_X1)
-   0.09    0.84 ^ _73039_/ZN (OAI33_X1)
-   0.07    0.91 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_50917_/Z (BUF_X1)
-   0.06    0.98 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_50918_/Z (BUF_X1)
-   0.06    1.04 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_50962_/Z (BUF_X1)
-   0.07    1.11 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_50963_/Z (BUF_X1)
-   0.02    1.13 v Component_NTTAxis_topEntity_coeffMemory_result_10/_51123_/ZN (AOI21_X1)
-   0.05    1.18 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_51124_/ZN (NOR3_X1)
-   0.02    1.20 v Component_NTTAxis_topEntity_coeffMemory_result_10/_51130_/ZN (OAI22_X1)
-   0.00    1.20 v Component_NTTAxis_topEntity_coeffMemory_result_10/_59790_/D (DFF_X1)
-           1.20   data arrival time
+   0.00    0.00 ^ _83846_/CK (DFFR_X1)
+   0.11    0.11 ^ _83846_/Q (DFFR_X1)
+   0.06    0.17 ^ _48669_/Z (BUF_X1)
+   0.06    0.24 ^ _48985_/Z (BUF_X1)
+   0.02    0.26 v _50487_/ZN (NAND2_X1)
+   0.09    0.35 v _50489_/ZN (OR3_X1)
+   0.04    0.39 ^ _50504_/ZN (AOI21_X1)
+   0.03    0.41 v _50505_/ZN (OAI21_X1)
+   0.04    0.45 ^ _50508_/ZN (AOI21_X1)
+   0.02    0.48 v _50511_/ZN (OAI21_X1)
+   0.05    0.52 ^ _50512_/ZN (AOI21_X1)
+   0.03    0.55 v _50513_/ZN (OAI21_X1)
+   0.04    0.59 ^ _50515_/ZN (AOI21_X1)
+   0.02    0.62 v _50517_/ZN (OAI21_X1)
+   0.05    0.66 ^ _50518_/ZN (AOI21_X1)
+   0.03    0.69 v _50519_/ZN (OAI21_X1)
+   0.05    0.73 ^ _50520_/ZN (AOI21_X1)
+   0.03    0.76 v _50521_/ZN (OAI21_X1)
+   0.05    0.81 ^ _50522_/ZN (AOI21_X1)
+   0.02    0.83 v _50525_/ZN (OAI21_X1)
+   0.04    0.87 ^ _50526_/ZN (AOI21_X1)
+   0.03    0.90 ^ _50530_/ZN (OR2_X1)
+   0.02    0.92 v _50531_/ZN (AOI21_X1)
+   0.04    0.97 ^ _50532_/ZN (OAI21_X1)
+   0.02    0.99 v _50533_/ZN (AOI21_X1)
+   0.04    1.03 ^ _50534_/ZN (OAI21_X1)
+   0.02    1.05 v _50535_/ZN (AOI21_X1)
+   0.06    1.12 ^ _50537_/ZN (AOI21_X1)
+   0.02    1.13 v _50539_/ZN (AOI211_X1)
+   0.05    1.18 v _50540_/ZN (OR2_X1)
+   0.00    1.18 v _79891_/D (DFFR_X1)
+           1.18   data arrival time
 
    5.00    5.00   clock aclk (rise edge)
    0.00    5.00   clock network delay (ideal)
    0.00    5.00   clock reconvergence pessimism
-           5.00 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_59790_/CK (DFF_X1)
+           5.00 ^ _79891_/CK (DFFR_X1)
   -0.04    4.96   library setup time
            4.96   data required time
 ---------------------------------------------------------
            4.96   data required time
-          -1.20   data arrival time
+          -1.18   data arrival time
 ---------------------------------------------------------
-           3.76   slack (MET)
+           3.78   slack (MET)
 
 
-Startpoint: _77317_ (rising edge-triggered flip-flop clocked by aclk)
-Endpoint: Component_NTTAxis_topEntity_coeffMemory_result_10/_59791_
-          (rising edge-triggered flip-flop clocked by aclk)
+Startpoint: _83846_ (rising edge-triggered flip-flop clocked by aclk)
+Endpoint: _79917_ (rising edge-triggered flip-flop clocked by aclk)
 Path Group: aclk
 Path Type: max
 
@@ -378,51 +278,54 @@ Path Type: max
 ---------------------------------------------------------
    0.00    0.00   clock aclk (rise edge)
    0.00    0.00   clock network delay (ideal)
-   0.00    0.00 ^ _77317_/CK (DFFR_X1)
-   0.11    0.11 ^ _77317_/Q (DFFR_X1)
-   0.04    0.16 v _70982_/ZN (NAND2_X1)
-   0.05    0.21 ^ _72959_/ZN (NOR2_X1)
-   0.04    0.25 v _72960_/ZN (NAND3_X1)
-   0.09    0.34 ^ _72961_/ZN (NOR3_X1)
-   0.06    0.41 ^ _72962_/ZN (OR2_X1)
-   0.02    0.42 v _72963_/ZN (NAND2_X1)
-   0.03    0.45 ^ _72967_/ZN (OAI21_X1)
-   0.06    0.51 ^ _72973_/Z (XOR2_X1)
-   0.02    0.53 v _72974_/ZN (NAND2_X1)
-   0.02    0.55 ^ _72975_/ZN (NAND2_X1)
-   0.02    0.57 v _72983_/ZN (AOI21_X1)
-   0.05    0.62 v _72984_/ZN (OR2_X1)
-   0.02    0.64 ^ _72985_/ZN (NAND2_X1)
-   0.02    0.67 v _72986_/ZN (OAI21_X1)
-   0.04    0.70 v _72987_/ZN (AND2_X1)
-   0.04    0.75 v _72988_/Z (BUF_X1)
-   0.09    0.84 ^ _73039_/ZN (OAI33_X1)
-   0.07    0.91 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_50917_/Z (BUF_X1)
-   0.06    0.98 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_50918_/Z (BUF_X1)
-   0.06    1.04 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_50962_/Z (BUF_X1)
-   0.07    1.11 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_50963_/Z (BUF_X1)
-   0.02    1.13 v Component_NTTAxis_topEntity_coeffMemory_result_10/_51101_/ZN (AOI21_X1)
-   0.05    1.18 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_51102_/ZN (NOR3_X1)
-   0.02    1.20 v Component_NTTAxis_topEntity_coeffMemory_result_10/_51108_/ZN (OAI22_X1)
-   0.00    1.20 v Component_NTTAxis_topEntity_coeffMemory_result_10/_59791_/D (DFF_X1)
-           1.20   data arrival time
+   0.00    0.00 ^ _83846_/CK (DFFR_X1)
+   0.11    0.11 ^ _83846_/Q (DFFR_X1)
+   0.06    0.17 ^ _48669_/Z (BUF_X1)
+   0.06    0.24 ^ _48985_/Z (BUF_X1)
+   0.02    0.26 v _50192_/ZN (NAND2_X1)
+   0.09    0.35 v _50194_/ZN (OR3_X1)
+   0.04    0.39 ^ _50209_/ZN (AOI21_X1)
+   0.03    0.41 v _50210_/ZN (OAI21_X1)
+   0.04    0.45 ^ _50213_/ZN (AOI21_X1)
+   0.02    0.48 v _50216_/ZN (OAI21_X1)
+   0.05    0.52 ^ _50217_/ZN (AOI21_X1)
+   0.03    0.55 v _50218_/ZN (OAI21_X1)
+   0.04    0.59 ^ _50220_/ZN (AOI21_X1)
+   0.02    0.62 v _50222_/ZN (OAI21_X1)
+   0.05    0.66 ^ _50223_/ZN (AOI21_X1)
+   0.03    0.69 v _50224_/ZN (OAI21_X1)
+   0.05    0.73 ^ _50225_/ZN (AOI21_X1)
+   0.03    0.76 v _50226_/ZN (OAI21_X1)
+   0.05    0.81 ^ _50227_/ZN (AOI21_X1)
+   0.02    0.83 v _50230_/ZN (OAI21_X1)
+   0.04    0.87 ^ _50231_/ZN (AOI21_X1)
+   0.03    0.90 ^ _50235_/ZN (OR2_X1)
+   0.02    0.92 v _50236_/ZN (AOI21_X1)
+   0.04    0.97 ^ _50237_/ZN (OAI21_X1)
+   0.02    0.99 v _50238_/ZN (AOI21_X1)
+   0.04    1.03 ^ _50239_/ZN (OAI21_X1)
+   0.02    1.05 v _50240_/ZN (AOI21_X1)
+   0.06    1.12 ^ _50242_/ZN (AOI21_X1)
+   0.02    1.13 v _50244_/ZN (AOI211_X1)
+   0.05    1.18 v _50245_/ZN (OR2_X1)
+   0.00    1.18 v _79917_/D (DFFR_X1)
+           1.18   data arrival time
 
    5.00    5.00   clock aclk (rise edge)
    0.00    5.00   clock network delay (ideal)
    0.00    5.00   clock reconvergence pessimism
-           5.00 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_59791_/CK (DFF_X1)
+           5.00 ^ _79917_/CK (DFFR_X1)
   -0.04    4.96   library setup time
            4.96   data required time
 ---------------------------------------------------------
            4.96   data required time
-          -1.20   data arrival time
+          -1.18   data arrival time
 ---------------------------------------------------------
-           3.76   slack (MET)
+           3.78   slack (MET)
 
 
-Startpoint: _77317_ (rising edge-triggered flip-flop clocked by aclk)
-Endpoint: Component_NTTAxis_topEntity_coeffMemory_result_10/_59796_
-          (rising edge-triggered flip-flop clocked by aclk)
+Startpoint: _83846_ (rising edge-triggered flip-flop clocked by aclk)
+Endpoint: _79968_ (rising edge-triggered flip-flop clocked by aclk)
 Path Group: aclk
 Path Type: max
 
@@ -430,51 +333,54 @@ Path Type: max
 ---------------------------------------------------------
    0.00    0.00   clock aclk (rise edge)
    0.00    0.00   clock network delay (ideal)
-   0.00    0.00 ^ _77317_/CK (DFFR_X1)
-   0.11    0.11 ^ _77317_/Q (DFFR_X1)
-   0.04    0.16 v _70982_/ZN (NAND2_X1)
-   0.05    0.21 ^ _72959_/ZN (NOR2_X1)
-   0.04    0.25 v _72960_/ZN (NAND3_X1)
-   0.09    0.34 ^ _72961_/ZN (NOR3_X1)
-   0.06    0.41 ^ _72962_/ZN (OR2_X1)
-   0.02    0.42 v _72963_/ZN (NAND2_X1)
-   0.03    0.45 ^ _72967_/ZN (OAI21_X1)
-   0.06    0.51 ^ _72973_/Z (XOR2_X1)
-   0.02    0.53 v _72974_/ZN (NAND2_X1)
-   0.02    0.55 ^ _72975_/ZN (NAND2_X1)
-   0.02    0.57 v _72983_/ZN (AOI21_X1)
-   0.05    0.62 v _72984_/ZN (OR2_X1)
-   0.02    0.64 ^ _72985_/ZN (NAND2_X1)
-   0.02    0.67 v _72986_/ZN (OAI21_X1)
-   0.04    0.70 v _72987_/ZN (AND2_X1)
-   0.04    0.75 v _72988_/Z (BUF_X1)
-   0.09    0.84 ^ _73039_/ZN (OAI33_X1)
-   0.07    0.91 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_50917_/Z (BUF_X1)
-   0.06    0.98 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_50918_/Z (BUF_X1)
-   0.06    1.04 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_50962_/Z (BUF_X1)
-   0.07    1.11 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_50963_/Z (BUF_X1)
-   0.02    1.13 v Component_NTTAxis_topEntity_coeffMemory_result_10/_51021_/ZN (AOI21_X1)
-   0.05    1.18 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_51022_/ZN (NOR3_X1)
-   0.02    1.20 v Component_NTTAxis_topEntity_coeffMemory_result_10/_51027_/ZN (OAI22_X1)
-   0.00    1.20 v Component_NTTAxis_topEntity_coeffMemory_result_10/_59796_/D (DFF_X1)
-           1.20   data arrival time
+   0.00    0.00 ^ _83846_/CK (DFFR_X1)
+   0.11    0.11 ^ _83846_/Q (DFFR_X1)
+   0.06    0.17 ^ _48669_/Z (BUF_X1)
+   0.06    0.24 ^ _48985_/Z (BUF_X1)
+   0.02    0.26 v _49595_/ZN (NAND2_X1)
+   0.09    0.35 v _49597_/ZN (OR3_X1)
+   0.02    0.37 ^ _49614_/ZN (NAND2_X1)
+   0.04    0.42 ^ _49615_/ZN (XNOR2_X1)
+   0.02    0.44 v _49616_/ZN (AOI21_X1)
+   0.05    0.49 ^ _49617_/ZN (OAI21_X1)
+   0.02    0.51 v _49618_/ZN (AOI21_X1)
+   0.05    0.56 ^ _49619_/ZN (OAI21_X1)
+   0.02    0.58 v _49621_/ZN (AOI21_X1)
+   0.05    0.63 ^ _49622_/ZN (OAI21_X1)
+   0.02    0.66 v _49623_/ZN (AOI211_X1)
+   0.10    0.76 ^ _49624_/ZN (OAI33_X1)
+   0.03    0.78 v _49625_/ZN (NAND2_X1)
+   0.03    0.82 ^ _49626_/ZN (AOI21_X1)
+   0.02    0.84 v _49628_/ZN (AOI21_X1)
+   0.05    0.89 ^ _49630_/ZN (AOI211_X1)
+   0.03    0.92 v _49631_/ZN (OAI21_X1)
+   0.04    0.96 ^ _49632_/ZN (AOI21_X1)
+   0.02    0.98 v _49634_/ZN (AOI21_X1)
+   0.02    1.01 ^ _49635_/ZN (NAND2_X1)
+   0.02    1.03 v _49636_/ZN (NAND3_X1)
+   0.02    1.05 ^ _49637_/ZN (NAND2_X1)
+   0.02    1.07 v _49639_/ZN (OAI21_X1)
+   0.05    1.11 ^ _49640_/ZN (OAI21_X1)
+   0.02    1.14 v _49642_/ZN (OAI21_X1)
+   0.04    1.18 v _49645_/ZN (XNOR2_X1)
+   0.00    1.18 v _79968_/D (DFFR_X1)
+           1.18   data arrival time
 
    5.00    5.00   clock aclk (rise edge)
    0.00    5.00   clock network delay (ideal)
    0.00    5.00   clock reconvergence pessimism
-           5.00 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_59796_/CK (DFF_X1)
+           5.00 ^ _79968_/CK (DFFR_X1)
   -0.04    4.96   library setup time
            4.96   data required time
 ---------------------------------------------------------
            4.96   data required time
-          -1.20   data arrival time
+          -1.18   data arrival time
 ---------------------------------------------------------
-           3.76   slack (MET)
+           3.78   slack (MET)
 
 
-Startpoint: _77317_ (rising edge-triggered flip-flop clocked by aclk)
-Endpoint: Component_NTTAxis_topEntity_coeffMemory_result_10/_59797_
-          (rising edge-triggered flip-flop clocked by aclk)
+Startpoint: _83707_ (rising edge-triggered flip-flop clocked by aclk)
+Endpoint: _78248_ (rising edge-triggered flip-flop clocked by aclk)
 Path Group: aclk
 Path Type: max
 
@@ -482,45 +388,160 @@ Path Type: max
 ---------------------------------------------------------
    0.00    0.00   clock aclk (rise edge)
    0.00    0.00   clock network delay (ideal)
-   0.00    0.00 ^ _77317_/CK (DFFR_X1)
-   0.11    0.11 ^ _77317_/Q (DFFR_X1)
-   0.04    0.16 v _70982_/ZN (NAND2_X1)
-   0.05    0.21 ^ _72959_/ZN (NOR2_X1)
-   0.04    0.25 v _72960_/ZN (NAND3_X1)
-   0.09    0.34 ^ _72961_/ZN (NOR3_X1)
-   0.06    0.41 ^ _72962_/ZN (OR2_X1)
-   0.02    0.42 v _72963_/ZN (NAND2_X1)
-   0.03    0.45 ^ _72967_/ZN (OAI21_X1)
-   0.06    0.51 ^ _72973_/Z (XOR2_X1)
-   0.02    0.53 v _72974_/ZN (NAND2_X1)
-   0.02    0.55 ^ _72975_/ZN (NAND2_X1)
-   0.02    0.57 v _72983_/ZN (AOI21_X1)
-   0.05    0.62 v _72984_/ZN (OR2_X1)
-   0.02    0.64 ^ _72985_/ZN (NAND2_X1)
-   0.02    0.67 v _72986_/ZN (OAI21_X1)
-   0.04    0.70 v _72987_/ZN (AND2_X1)
-   0.04    0.75 v _72988_/Z (BUF_X1)
-   0.09    0.84 ^ _73039_/ZN (OAI33_X1)
-   0.07    0.91 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_50917_/Z (BUF_X1)
-   0.06    0.98 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_50918_/Z (BUF_X1)
-   0.06    1.04 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_50962_/Z (BUF_X1)
-   0.07    1.11 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_50963_/Z (BUF_X1)
-   0.02    1.13 v Component_NTTAxis_topEntity_coeffMemory_result_10/_51004_/ZN (AOI21_X1)
-   0.05    1.18 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_51005_/ZN (NOR3_X1)
-   0.02    1.20 v Component_NTTAxis_topEntity_coeffMemory_result_10/_51010_/ZN (OAI22_X1)
-   0.00    1.20 v Component_NTTAxis_topEntity_coeffMemory_result_10/_59797_/D (DFF_X1)
-           1.20   data arrival time
+   0.00    0.00 ^ _83707_/CK (DFFR_X1)
+   0.10    0.10 ^ _83707_/Q (DFFR_X1)
+   0.05    0.15 ^ _44114_/Z (BUF_X1)
+   0.06    0.22 ^ _44115_/Z (BUF_X1)
+   0.03    0.24 v _45024_/ZN (NAND2_X1)
+   0.09    0.33 v _45030_/ZN (OR3_X1)
+   0.02    0.34 ^ _45034_/ZN (NAND3_X1)
+   0.02    0.36 v _45036_/ZN (OAI21_X1)
+   0.04    0.40 ^ _45039_/ZN (AOI21_X1)
+   0.02    0.43 v _45042_/ZN (OAI21_X1)
+   0.05    0.47 ^ _45043_/ZN (AOI21_X1)
+   0.03    0.50 v _45044_/ZN (OAI21_X1)
+   0.04    0.54 ^ _45046_/ZN (AOI21_X1)
+   0.02    0.57 v _45048_/ZN (OAI21_X1)
+   0.05    0.61 ^ _45049_/ZN (AOI21_X1)
+   0.03    0.64 v _45050_/ZN (OAI21_X1)
+   0.05    0.68 ^ _45051_/ZN (AOI21_X1)
+   0.03    0.72 v _45052_/ZN (OAI21_X1)
+   0.07    0.78 ^ _45053_/ZN (AOI211_X1)
+   0.02    0.80 v _45054_/ZN (NOR3_X1)
+   0.05    0.85 ^ _45055_/ZN (OAI21_X1)
+   0.02    0.87 v _45056_/ZN (AOI21_X1)
+   0.05    0.92 ^ _45058_/ZN (AOI21_X1)
+   0.02    0.94 v _45061_/ZN (OAI21_X1)
+   0.03    0.98 v _45062_/ZN (AND2_X1)
+   0.06    1.04 ^ _45064_/ZN (AOI21_X1)
+   0.02    1.06 v _45066_/ZN (AOI211_X1)
+   0.06    1.12 ^ _45068_/ZN (AOI21_X1)
+   0.02    1.14 v _45072_/ZN (AOI21_X1)
+   0.04    1.18 v _45073_/ZN (XNOR2_X1)
+   0.00    1.18 v _78248_/D (DFFR_X1)
+           1.18   data arrival time
 
    5.00    5.00   clock aclk (rise edge)
    0.00    5.00   clock network delay (ideal)
    0.00    5.00   clock reconvergence pessimism
-           5.00 ^ Component_NTTAxis_topEntity_coeffMemory_result_10/_59797_/CK (DFF_X1)
+           5.00 ^ _78248_/CK (DFFR_X1)
   -0.04    4.96   library setup time
            4.96   data required time
 ---------------------------------------------------------
            4.96   data required time
-          -1.20   data arrival time
+          -1.18   data arrival time
 ---------------------------------------------------------
-           3.76   slack (MET)
+           3.78   slack (MET)
+
+
+Startpoint: _83707_ (rising edge-triggered flip-flop clocked by aclk)
+Endpoint: _78301_ (rising edge-triggered flip-flop clocked by aclk)
+Path Group: aclk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock aclk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ _83707_/CK (DFFR_X1)
+   0.10    0.10 ^ _83707_/Q (DFFR_X1)
+   0.05    0.15 ^ _44114_/Z (BUF_X1)
+   0.06    0.22 ^ _44115_/Z (BUF_X1)
+   0.06    0.28 ^ _44118_/Z (BUF_X1)
+   0.03    0.30 v _44438_/ZN (NAND2_X1)
+   0.08    0.39 v _44444_/ZN (OR3_X1)
+   0.02    0.41 ^ _44448_/ZN (NAND3_X1)
+   0.02    0.43 v _44450_/ZN (OAI21_X1)
+   0.04    0.47 ^ _44453_/ZN (AOI21_X1)
+   0.02    0.49 v _44456_/ZN (OAI21_X1)
+   0.05    0.54 ^ _44457_/ZN (AOI21_X1)
+   0.03    0.56 v _44458_/ZN (OAI21_X1)
+   0.04    0.60 ^ _44460_/ZN (AOI21_X1)
+   0.02    0.63 v _44462_/ZN (OAI21_X1)
+   0.05    0.67 ^ _44463_/ZN (AOI21_X1)
+   0.03    0.70 v _44464_/ZN (OAI21_X1)
+   0.05    0.75 ^ _44465_/ZN (AOI21_X1)
+   0.03    0.78 v _44466_/ZN (OAI21_X1)
+   0.05    0.82 ^ _44467_/ZN (AOI21_X1)
+   0.02    0.85 v _44470_/ZN (OAI21_X1)
+   0.04    0.89 ^ _44471_/ZN (AOI21_X1)
+   0.03    0.92 ^ _44475_/ZN (OR2_X1)
+   0.02    0.94 v _44476_/ZN (AOI21_X1)
+   0.04    0.98 ^ _44477_/ZN (OAI21_X1)
+   0.02    1.00 v _44478_/ZN (AOI21_X1)
+   0.04    1.05 ^ _44479_/ZN (OAI21_X1)
+   0.03    1.07 v _44480_/ZN (AOI21_X1)
+   0.04    1.11 ^ _44481_/ZN (OAI21_X1)
+   0.02    1.13 v _44482_/ZN (AOI21_X1)
+   0.05    1.18 v _44483_/ZN (OR2_X1)
+   0.00    1.18 v _78301_/D (DFFR_X1)
+           1.18   data arrival time
+
+   5.00    5.00   clock aclk (rise edge)
+   0.00    5.00   clock network delay (ideal)
+   0.00    5.00   clock reconvergence pessimism
+           5.00 ^ _78301_/CK (DFFR_X1)
+  -0.04    4.96   library setup time
+           4.96   data required time
+---------------------------------------------------------
+           4.96   data required time
+          -1.18   data arrival time
+---------------------------------------------------------
+           3.78   slack (MET)
+
+
+Startpoint: _83984_ (rising edge-triggered flip-flop clocked by aclk)
+Endpoint: _81662_ (rising edge-triggered flip-flop clocked by aclk)
+Path Group: aclk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock aclk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ _83984_/CK (DFFR_X1)
+   0.11    0.11 ^ _83984_/Q (DFFR_X1)
+   0.06    0.17 ^ _53273_/Z (BUF_X1)
+   0.06    0.24 ^ _53274_/Z (BUF_X1)
+   0.02    0.26 v _54496_/ZN (NAND2_X1)
+   0.09    0.35 v _54498_/ZN (OR3_X1)
+   0.04    0.39 ^ _54513_/ZN (AOI21_X1)
+   0.03    0.41 v _54514_/ZN (OAI21_X1)
+   0.04    0.45 ^ _54517_/ZN (AOI21_X1)
+   0.02    0.48 v _54520_/ZN (OAI21_X1)
+   0.05    0.52 ^ _54521_/ZN (AOI21_X1)
+   0.03    0.55 v _54522_/ZN (OAI21_X1)
+   0.04    0.59 ^ _54524_/ZN (AOI21_X1)
+   0.02    0.62 v _54526_/ZN (OAI21_X1)
+   0.05    0.66 ^ _54527_/ZN (AOI21_X1)
+   0.03    0.69 v _54528_/ZN (OAI21_X1)
+   0.05    0.73 ^ _54529_/ZN (AOI21_X1)
+   0.03    0.76 v _54530_/ZN (OAI21_X1)
+   0.05    0.81 ^ _54531_/ZN (AOI21_X1)
+   0.02    0.83 v _54534_/ZN (OAI21_X1)
+   0.04    0.87 ^ _54535_/ZN (AOI21_X1)
+   0.03    0.90 ^ _54539_/ZN (OR2_X1)
+   0.02    0.92 v _54540_/ZN (AOI21_X1)
+   0.04    0.97 ^ _54541_/ZN (OAI21_X1)
+   0.02    0.99 v _54542_/ZN (AOI21_X1)
+   0.04    1.03 ^ _54543_/ZN (OAI21_X1)
+   0.02    1.05 v _54544_/ZN (AOI21_X1)
+   0.06    1.12 ^ _54546_/ZN (AOI21_X1)
+   0.02    1.14 v _54550_/ZN (AOI21_X1)
+   0.04    1.18 v _54551_/ZN (XNOR2_X1)
+   0.00    1.18 v _81662_/D (DFFR_X1)
+           1.18   data arrival time
+
+   5.00    5.00   clock aclk (rise edge)
+   0.00    5.00   clock network delay (ideal)
+   0.00    5.00   clock reconvergence pessimism
+           5.00 ^ _81662_/CK (DFFR_X1)
+  -0.04    4.96   library setup time
+           4.96   data required time
+---------------------------------------------------------
+           4.96   data required time
+          -1.18   data arrival time
+---------------------------------------------------------
+           3.78   slack (MET)
 
 

@@ -37,7 +37,7 @@
         },
         {
             "name": "NTT256Axis_types.sv",
-            "sha256": "2e79b49b6b4a50ec4b7e611b927c235d0982874e287e0fb25790d4ad763cad54"
+            "sha256": "dc6e2f732d8d7f60fe4344a0f80062211e4f00cc55ada48190e30a4cc4296fe6"
         },
         {
             "name": "Component_NTTAxis_topEntity_twiddleMemory.sv",
@@ -49,14 +49,14 @@
         },
         {
             "name": "NTT256Axis.sv",
-            "sha256": "77b64c3f92d2906eb9bd637faefab0b37cb28a1cce15238e6609d0141dec6144"
+            "sha256": "63ea116d3e5511e60a08d0910acd4141f41b0e61bbc8418f7f5fba284497f9d8"
         }
     ],
     "flags": [
         20,
         20
     ],
-    "hash": "2674732d4438cfe682b6b7b2b69d3b3355bff3b889698242a232ec21e098916d",
+    "hash": "43c494f5b8c18cbe15ae5609b45fde0fa68968d86869f466c5a45a626f8d9186",
     "top_component": {
         "name": "NTT256Axis",
         "ports_flat": [
@@ -79,8 +79,8 @@
                 "direction": "in",
                 "is_clock": false,
                 "name": "s_axis_tdata",
-                "type_name": "logic [31:0]",
-                "width": 32
+                "type_name": "logic [255:0]",
+                "width": 256
             },
             {
                 "direction": "in",
@@ -114,8 +114,8 @@
                 "direction": "out",
                 "is_clock": false,
                 "name": "m_axis_tdata",
-                "type_name": "logic [31:0]",
-                "width": 32
+                "type_name": "logic [255:0]",
+                "width": 256
             },
             {
                 "direction": "out",

@@ -3,4 +3,4 @@ Design Type:     Sequential (With Registers)
 Critical Path:   1.22 ns
 WNS (max):       0.000 ns
 TNS (max):       0.000 ns
-Worst Slack:     3.74 ns
+Worst Slack:     3.73 ns

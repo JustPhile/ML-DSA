@@ -1,3 +1,4 @@
+{-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE DataKinds #-}
 {-# LANGUAGE ImportQualifiedPost #-}
 
@@ -173,10 +174,17 @@ spec =
     describe "NTTAxis" P.$ do
       it "recovers framing, holds stalled beats and transforms two frames" P.$ do
 
-        let frame xs =
+        let lanes = natToNum @Axis.AxisLanes :: P.Int
+            count = natToNum @Axis.AxisBeats :: P.Int
+            -- Use integer arithmetic independent of the DUT Vec ordering.
+            encode [] = []
+            encode xs =
+              P.sum (P.zipWith (P.*) (P.take lanes xs) (P.iterate (P.* 4294967296) 1))
+                : encode (P.drop lanes xs)
+            frame xs =
               P.zipWith
-                (\x i -> (True, P.fromInteger x, i == (255 :: P.Int)))
-                xs
+                (\x i -> (True, P.fromInteger x, i == count P.- 1))
+                (encode xs)
                 [0 ..]
 
             gap =
@@ -184,7 +192,7 @@ spec =
 
             malformed =
               [(True, 7, True)]
-                P.++ P.replicate 257 (True, 5, False)
+                P.++ P.replicate (count P.+ 1) (True, 5, False)
                 P.++ [(True, 9, True)]
 
             first =
@@ -205,10 +213,14 @@ spec =
                 P.++ second
                 P.++ P.repeat gap
 
+            middle = count `P.div` 2 P.- 1
+            midStall = 2200 P.+ middle
+            lastStall = 2200 P.+ count P.- 1 P.+ 2
             readyAt i =
+              -- Stall at the bank-cluster boundary (127 -> 128) and on TLAST.
               i >= 2200
-                && (i < 2327 || i >= 2329)
-                && (i < 2457 || i >= 2460)
+                && (i < midStall || i >= midStall P.+ 2)
+                && (i < lastStall || i >= lastStall P.+ 3)
 
             (validIn, dataIn, lastIn) =
               P.unzip3 schedule
@@ -236,8 +248,8 @@ spec =
 
             expected xs =
               P.zip
-                (runReference xs)
-                (P.replicate 255 False P.++ [True])
+                (encode (runReference xs))
+                (P.replicate (count P.- 1) False P.++ [True])
 
             firstOutput =
               P.dropWhile
@@ -268,10 +280,7 @@ spec =
             (P.replicate
               (2200 P.- P.fst (P.head firstOutput))
               (P.head (expected rampPoly))
-
-              P.++ P.replicate 2
-                (expected rampPoly P.!! 127)
-
+              P.++ P.replicate 2 (expected rampPoly P.!! middle)
               P.++ P.replicate 3
                 (P.last (expected rampPoly)))
 

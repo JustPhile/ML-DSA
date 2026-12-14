@@ -7,29 +7,36 @@ module NTT256Axis
     ( // Inputs
       input wire logic aclk  // clock
     , input wire logic aresetn
-    , input wire logic [31:0] s_axis_tdata
+    , input wire logic [255:0] s_axis_tdata
     , input wire logic s_axis_tvalid
     , input wire logic s_axis_tlast
     , input wire logic m_axis_tready
 
       // Outputs
     , output logic s_axis_tready
-    , output logic [31:0] m_axis_tdata
+    , output logic [255:0] m_axis_tdata
     , output logic m_axis_tvalid
     , output logic m_axis_tlast
     );
+  NTT256Axis_types::array_of_4_array_of_8_logic_vector_23 c$app_arg;
+  logic signed [63:0] c$addr_app_arg;
+  logic signed [63:0] c$case_alt;
+  logic signed [63:0] c$case_alt_0;
+  logic signed [63:0] c$app_arg_0;
+  logic signed [63:0] c$app_arg_1;
+  NTT256Axis_types::array_of_8_logic_vector_32 c$app_arg_2;
+  NTT256Axis_types::array_of_8_logic_vector_32 c$app_arg_3;
+  NTT256Axis_types::array_of_8_logic_vector_32 c$app_arg_4;
+  logic [7:0] logicalIndex;
   logic [7:0] indexWide;
   logic secondHalf;
   logic [7:0] withinHalf;
-  logic signed [63:0] c$app_arg;
-  logic signed [63:0] c$app_arg_0;
-  logic signed [63:0] c$app_arg_1;
-  logic [2:0] c$app_arg_2;
+  logic signed [63:0] c$app_arg_5;
+  logic signed [63:0] c$app_arg_6;
+  logic signed [63:0] c$app_arg_7;
+  logic [2:0] c$app_arg_8;
   logic signed [63:0] c$indexWide_app_arg;
-  logic signed [63:0] c$case_alt;
-  logic signed [63:0] c$case_alt_0;
-  logic signed [63:0] c$app_arg_3;
-  NTT256Axis_types::State state = {3'd0,8'd0,3'd0,4'd0,6'd0};
+  NTT256Axis_types::State state = {3'd0,5'd0,3'd0,4'd0,6'd0};
   NTT256Axis_types::State c$case_alt_1;
   NTT256Axis_types::State c$case_alt_2;
   NTT256Axis_types::State c$case_alt_3;
@@ -42,7 +49,7 @@ module NTT256Axis
   NTT256Axis_types::State c$case_alt_8;
   logic c$case_scrut;
   NTT256Axis_types::State c$case_alt_9;
-  logic [7:0] c$app_arg_4;
+  logic [4:0] c$app_arg_9;
   logic \final ;
   logic [5:0] c$case_alt_10;
   logic [5:0] result_2;
@@ -582,17 +589,24 @@ module NTT256Axis
   logic rst;
   logic signed [63:0] c$case_scrut_0;
   logic c$case_alt_11;
+  logic signed [63:0] c$addr_app_arg_0;
   logic signed [63:0] c$case_alt_12;
   logic signed [63:0] c$case_alt_13;
-  logic signed [63:0] c$app_arg_5;
+  logic signed [63:0] c$app_arg_10;
+  logic signed [63:0] c$app_arg_11;
+  NTT256Axis_types::array_of_8_logic_vector_32 c$app_arg_12;
+  NTT256Axis_types::array_of_8_logic_vector_32 c$app_arg_13;
+  NTT256Axis_types::array_of_8_logic_vector_28 c$app_arg_14;
+  NTT256Axis_types::array_of_4_array_of_8_logic_vector_28 c$app_arg_15;
   NTT256Axis_types::array_of_32_logic_vector_28 result_13;
+  logic [7:0] logicalIndex_0;
   logic [7:0] indexWide_0;
   logic secondHalf_0;
   logic [7:0] withinHalf_0;
-  logic signed [63:0] c$app_arg_6;
-  logic signed [63:0] c$app_arg_7;
-  logic signed [63:0] c$app_arg_8;
-  logic [2:0] c$app_arg_9;
+  logic signed [63:0] c$app_arg_16;
+  logic signed [63:0] c$app_arg_17;
+  logic signed [63:0] c$app_arg_18;
+  logic [2:0] c$app_arg_19;
   logic signed [63:0] c$indexWide_app_arg_0;
   logic [896:0] result_14;
   logic accepted;
@@ -601,38 +615,39 @@ module NTT256Axis
   logic c$inReady_case_alt_0;
   NTT256Axis_types::array_of_32_logic_vector_4 result_15;
   logic [5:0] value;
-  logic signed [63:0] c$app_arg_10;
-  logic signed [63:0] c$app_arg_11;
+  logic signed [63:0] c$app_arg_20;
+  logic signed [63:0] c$app_arg_21;
   logic [3:0] result_16;
-  logic signed [63:0] c$app_arg_12;
+  logic signed [63:0] c$app_arg_22;
   logic signed [63:0] c$case_alt_14;
   logic [7:0] indexWide_1;
   logic secondHalf_1;
   logic [7:0] withinHalf_1;
-  logic signed [63:0] c$app_arg_13;
-  logic signed [63:0] c$app_arg_14;
-  logic signed [63:0] c$app_arg_15;
-  logic [2:0] c$app_arg_16;
+  logic signed [63:0] c$app_arg_23;
+  logic signed [63:0] c$app_arg_24;
+  logic signed [63:0] c$app_arg_25;
+  logic [2:0] c$app_arg_26;
   logic signed [63:0] c$indexWide_app_arg_1;
-  logic [7:0] c$app_arg_17;
+  logic signed [63:0] c$app_arg_27;
+  logic [4:0] i;
   logic c$case_alt_15;
   logic c$case_alt_16;
   logic signed [63:0] c$case_scrut_1;
   logic [7:0] issueWide;
   logic [5:0] value_0;
-  logic signed [63:0] c$app_arg_18;
-  logic signed [63:0] c$app_arg_19;
+  logic signed [63:0] c$app_arg_28;
+  logic signed [63:0] c$app_arg_29;
   logic [3:0] result_17;
-  logic signed [63:0] c$app_arg_20;
-  logic signed [63:0] c$app_arg_21;
+  logic signed [63:0] c$app_arg_30;
+  logic signed [63:0] c$app_arg_31;
   logic [5:0] c$case_alt_17;
   logic [5:0] result_18;
   logic [5:0] value_1;
-  logic signed [63:0] c$app_arg_22;
-  logic signed [63:0] c$app_arg_23;
+  logic signed [63:0] c$app_arg_32;
+  logic signed [63:0] c$app_arg_33;
   logic [3:0] result_19;
-  logic signed [63:0] c$app_arg_24;
-  logic signed [63:0] c$app_arg_25;
+  logic signed [63:0] c$app_arg_34;
+  logic signed [63:0] c$app_arg_35;
   logic signed [63:0] c$issueWide_app_arg;
   logic c$commands_case_alt;
   logic signed [63:0] c$commands_case_scrut;
@@ -640,58 +655,137 @@ module NTT256Axis
   logic outValid;
   logic c$outValid_case_alt;
   logic [4:0] c$i_0;
-  logic [7:0] c$i_5;
-  logic [7:0] c$i_7;
+  logic [1:0] c$i_1;
+  logic [2:0] c$i_2;
+  logic [7:0] c$i_4;
+  logic [4:0] c$i_6;
+  logic [1:0] c$i_7;
+  NTT256Axis_types::array_of_8_logic_vector_23 c$vec;
+  NTT256Axis_types::array_of_8_logic_vector_32 c$vec_0;
+  logic [7:0] c$i_13;
+  logic [7:0] c$i_15;
   logic [7:0] c$bv;
   logic [0:0] c$bv_0;
-  logic [2:0] c$i_9;
-  logic [7:0] c$i_12;
-  logic [1:0] c$i_13;
-  logic [2:0] c$i_14;
-  logic [7:0] c$i_16;
+  logic [2:0] c$i_17;
   logic [2:0] c$case_alt_selection_1;
-  logic [3:0] c$i_827;
-  NTT256Axis_types::array_of_8_signed_64 c$vec;
-  NTT256Axis_types::array_of_8_Tuple3 c$vec_0;
-  NTT256Axis_types::array_of_32_logic_vector_28 c$vec_1;
+  logic [3:0] c$i_830;
+  NTT256Axis_types::array_of_8_signed_64 c$vec_1;
+  NTT256Axis_types::array_of_8_Tuple3 c$vec_2;
+  NTT256Axis_types::array_of_32_logic_vector_28 c$vec_3;
   logic [7:0] c$bv_41;
   logic [2:0] c$dtt_rhs_4;
-  logic [1:0] c$i_1140;
-  logic [2:0] c$i_1141;
-  logic [7:0] c$i_1143;
-  logic [4:0] c$i_1144;
-  logic [31:0] c$bv_42;
-  logic [7:0] c$i_1148;
-  logic [7:0] c$i_1150;
+  logic [4:0] c$i_1143;
+  logic [1:0] c$i_1144;
+  logic [2:0] c$i_1145;
+  logic [7:0] c$i_1147;
+  logic [4:0] c$i_1149;
+  NTT256Axis_types::array_of_8_logic_vector_32 c$vec_4;
+  logic [1:0] c$i_1150;
+  logic [7:0] c$i_1155;
+  logic [7:0] c$i_1157;
   logic [7:0] c$bv_43;
   logic [0:0] c$bv_44;
-  logic [2:0] c$i_1152;
-  logic [7:0] c$i_1155;
-  logic [5:0] c$i_1157;
   logic [2:0] c$i_1159;
-  logic [3:0] c$i_1160;
-  logic [7:0] c$i_1164;
-  logic [7:0] c$i_1166;
+  logic [5:0] c$i_1163;
+  logic [2:0] c$i_1165;
+  logic [3:0] c$i_1166;
+  logic [7:0] c$i_1170;
+  logic [7:0] c$i_1172;
   logic [7:0] c$bv_45;
   logic [0:0] c$bv_46;
-  logic [2:0] c$i_1168;
-  logic [2:0] c$dtt_rhs_7;
-  logic [5:0] c$i_1174;
-  logic [2:0] c$i_1176;
+  logic [2:0] c$i_1174;
   logic [7:0] c$i_1178;
-  logic [5:0] c$i_1185;
-  logic [2:0] c$i_1187;
-  logic [7:0] c$i_1188;
-  logic [3:0] c$i_1189;
+  logic [2:0] c$dtt_rhs_7;
+  logic [5:0] c$i_1182;
+  logic [2:0] c$i_1184;
+  logic [7:0] c$i_1186;
+  logic [5:0] c$i_1193;
+  logic [2:0] c$i_1195;
+  logic [7:0] c$i_1196;
+  logic [3:0] c$i_1197;
   logic [2:0] c$dtt_rhs_10;
   NTT256Axis_types::Tuple4 result;
 
-  assign c$i_0 = ($unsigned(c$app_arg_3[0+:5]));
-
   assign result = {inReady
-                  ,{9'b000000000,(((result_10[($unsigned({{(64-5) {1'b0}},c$i_0}))])))}
+                  ,{NTT256Axis_types::array_of_8_logic_vector_32_to_lv(c$app_arg_4)}
                   ,outValid
-                  ,outValid & (state.State_sel1 == 8'd255)};
+                  ,outValid & (state.State_sel1 == 5'd31)};
+
+  // unconcat begin
+  genvar n;
+  generate
+    for (n = 0; n < $size(c$app_arg); n = n + 1) begin : unconcat
+      assign c$app_arg[n] = {NTT256Axis_types::array_of_8_logic_vector_23_to_lv(result_10[(n * 8) : ((n * 8) + 8 - 1)])};
+    end
+  endgenerate
+  // unconcat end
+
+  assign c$i_0 = state.State_sel1;
+
+  assign c$addr_app_arg = $unsigned({{(64-5) {1'b0}},c$i_0});
+
+  assign c$i_1 = ($unsigned(c$app_arg_7[0+:2]));
+
+  assign c$case_alt = $unsigned({{(64-2) {1'b0}},c$i_1});
+
+  assign c$i_2 = ($unsigned(c$app_arg_6[0+:3]));
+
+  assign c$case_alt_0 = $unsigned({{(64-3) {1'b0}},c$i_2});
+
+  assign c$i_4 = ((($unsigned(c$case_alt[0+:8])) * 8'd8) + ($unsigned(c$case_alt_0[0+:8])));
+
+  assign c$app_arg_0 = $unsigned({{(64-8) {1'b0}},c$i_4});
+
+  assign c$i_6 = (($unsigned(c$app_arg_0[0+:5])) / 5'd8);
+
+  assign c$app_arg_1 = $unsigned({{(64-5) {1'b0}},c$i_6});
+
+  assign c$i_7 = ($unsigned(c$app_arg_1[0+:2]));
+
+  assign c$vec = (NTT256Axis_types::array_of_8_logic_vector_23_from_lv(c$app_arg[($unsigned({{(64-2) {1'b0}},c$i_7}))]));
+
+  // map begin
+  genvar n_0;
+  generate
+  for (n_0=0; n_0 < $size(c$app_arg_2); n_0 = n_0 + 1) begin : map
+    logic [22:0] map_in;
+    assign map_in = c$vec[n_0];
+    logic [31:0] map_out;
+    assign map_out = {9'b000000000,((map_in))};
+
+
+    assign c$app_arg_2[n_0] = map_out;
+  end
+  endgenerate
+  // map end
+
+  // reverse begin
+  genvar n_1;
+  generate
+    for (n_1 = 0; n_1 < $size(c$app_arg_2); n_1 = n_1 + 1) begin : reverse
+      assign c$app_arg_3[$high(c$app_arg_2) - n_1] = c$app_arg_2[n_1];
+    end
+  endgenerate
+  // reverse end
+
+  assign c$vec_0 = (c$app_arg_3);
+
+  // map begin
+  genvar n_2;
+  generate
+  for (n_2=0; n_2 < $size(c$app_arg_4); n_2 = n_2 + 1) begin : map_0
+    logic [31:0] map_in_0;
+    assign map_in_0 = c$vec_0[n_2];
+    logic [31:0] map_out_0;
+    assign map_out_0 = map_in_0;
+
+
+    assign c$app_arg_4[n_2] = map_out_0;
+  end
+  endgenerate
+  // map end
+
+  assign logicalIndex = ($unsigned(c$addr_app_arg[0+:8])) * 8'd8;
 
   assign indexWide = $unsigned(c$indexWide_app_arg[0+:8]);
 
@@ -699,44 +793,30 @@ module NTT256Axis
 
   assign withinHalf = secondHalf ? (indexWide - 8'd128) : indexWide;
 
-  assign c$i_5 = (withinHalf / 8'd16);
+  assign c$i_13 = (withinHalf / 8'd16);
 
-  assign c$app_arg = $unsigned({{(64-8) {1'b0}},c$i_5});
+  assign c$app_arg_5 = $unsigned({{(64-8) {1'b0}},c$i_13});
 
-  assign c$i_7 = (withinHalf % 8'd8);
+  assign c$i_15 = (withinHalf % 8'd8);
 
-  assign c$app_arg_0 = $unsigned({{(64-8) {1'b0}},c$i_7});
+  assign c$app_arg_6 = $unsigned({{(64-8) {1'b0}},c$i_15});
 
   assign c$bv = (withinHalf / 8'd8);
 
   assign c$bv_0 = (c$bv[0+:1]);
 
-  assign c$i_9 = (c$app_arg_2 + ({{(3-1) {1'b0}},(c$bv[0+:1])}));
+  assign c$i_17 = (c$app_arg_8 + ({{(3-1) {1'b0}},(c$bv[0+:1])}));
 
-  assign c$app_arg_1 = $unsigned({{(64-3) {1'b0}},c$i_9});
+  assign c$app_arg_7 = $unsigned({{(64-3) {1'b0}},c$i_17});
 
-  assign c$app_arg_2 = secondHalf ? 3'd2 : 3'd0;
+  assign c$app_arg_8 = secondHalf ? 3'd2 : 3'd0;
 
-  assign c$i_12 = state.State_sel1;
-
-  assign c$indexWide_app_arg = $unsigned({{(64-8) {1'b0}},c$i_12});
-
-  assign c$i_13 = ($unsigned(c$app_arg_1[0+:2]));
-
-  assign c$case_alt = $unsigned({{(64-2) {1'b0}},c$i_13});
-
-  assign c$i_14 = ($unsigned(c$app_arg_0[0+:3]));
-
-  assign c$case_alt_0 = $unsigned({{(64-3) {1'b0}},c$i_14});
-
-  assign c$i_16 = ((($unsigned(c$case_alt[0+:8])) * 8'd8) + ($unsigned(c$case_alt_0[0+:8])));
-
-  assign c$app_arg_3 = $unsigned({{(64-8) {1'b0}},c$i_16});
+  assign c$indexWide_app_arg = $unsigned({{(64-8) {1'b0}},logicalIndex});
 
   // register begin
   always_ff @(posedge aclk or  posedge  rst) begin : state_register
     if ( rst) begin
-      state <= {3'd0,8'd0,3'd0,4'd0,6'd0};
+      state <= {3'd0,5'd0,3'd0,4'd0,6'd0};
     end else   begin
       state <= c$case_alt_1;
     end
@@ -761,7 +841,7 @@ module NTT256Axis
   end
 
   assign c$case_alt_2 = (sent & \final ) ? {3'd0
-                                           ,8'd0
+                                           ,5'd0
                                            ,3'd0
                                            ,4'd0
                                            ,6'd0} : c$case_alt_5;
@@ -777,13 +857,13 @@ module NTT256Axis
                                                                            ,state.State_sel4};
 
   assign c$case_alt_4 = c$case_scrut ? {3'd0
-                                       ,8'd0
+                                       ,5'd0
                                        ,3'd0
                                        ,4'd0
                                        ,6'd0} : state;
 
   assign c$case_alt_5 = sent ? {3'd5
-                               ,c$app_arg_4
+                               ,c$app_arg_9
                                ,state.State_sel2
                                ,state.State_sel3
                                ,state.State_sel4} : state;
@@ -801,19 +881,19 @@ module NTT256Axis
                                                                                                         ,result_2} : state;
 
   assign result_1 = (accepted & (s_axis_tlast & \final )) ? {3'd2
-                                                            ,8'd0
+                                                            ,5'd0
                                                             ,3'd0
                                                             ,4'd0
                                                             ,6'd0} : c$case_alt_7;
 
   assign c$case_alt_7 = c$case_scrut ? {3'd0
-                                       ,8'd0
+                                       ,5'd0
                                        ,3'd0
                                        ,4'd0
                                        ,6'd0} : c$case_alt_8;
 
   assign c$case_alt_8 = (accepted & \final ) ? {3'd1
-                                               ,8'd0
+                                               ,5'd0
                                                ,3'd0
                                                ,4'd0
                                                ,6'd0} : c$case_alt_9;
@@ -821,14 +901,14 @@ module NTT256Axis
   assign c$case_scrut = accepted & s_axis_tlast;
 
   assign c$case_alt_9 = accepted ? {3'd0
-                                   ,c$app_arg_4
+                                   ,c$app_arg_9
                                    ,state.State_sel2
                                    ,state.State_sel3
                                    ,state.State_sel4} : state;
 
-  assign c$app_arg_4 = state.State_sel1 + 8'd1;
+  assign c$app_arg_9 = state.State_sel1 + 5'd1;
 
-  assign \final  = state.State_sel1 == 8'd255;
+  assign \final  = state.State_sel1 == 5'd31;
 
   assign c$case_alt_10 = (state.State_sel4 == 6'd8) ? 6'd4 : 6'd0;
 
@@ -1362,36 +1442,36 @@ module NTT256Axis
   end
   // register end
 
-  assign c$i_827 = state.State_sel3;
+  assign c$i_830 = state.State_sel3;
 
-  assign c$inputBase_case_alt = $unsigned({{(64-4) {1'b0}},c$i_827});
+  assign c$inputBase_case_alt = $unsigned({{(64-4) {1'b0}},c$i_830});
 
-  assign c$vec = ('{8 {64'sd0}});
+  assign c$vec_1 = ('{8 {64'sd0}});
 
   // imap begin
-  genvar n;
+  genvar n_3;
   generate
-  for (n=0; n < $size(result_3); n = n + 1) begin : imap
-    logic [2:0] i;
-    assign i = n;
+  for (n_3=0; n_3 < $size(result_3); n_3 = n_3 + 1) begin : imap
+    logic [2:0] i_0;
+    assign i_0 = n_3;
     logic signed [63:0] imap_in;
-    assign imap_in = $signed(c$vec[n]);
+    assign imap_in = $signed(c$vec_1[n_3]);
     logic [7:0] imap_out;
     logic [7:0] c$case_alt_18;
     logic [7:0] result_21;
     logic [7:0] c$case_alt_19;
-    logic signed [63:0] c$app_arg_26;
+    logic signed [63:0] c$app_arg_36;
     logic [7:0] c$case_alt_20;
-    logic signed [63:0] c$app_arg_27;
+    logic signed [63:0] c$app_arg_37;
     logic [7:0] c$case_alt_21;
-    logic signed [63:0] c$app_arg_28;
+    logic signed [63:0] c$app_arg_38;
     logic [7:0] c$case_alt_22;
-    logic signed [63:0] c$app_arg_29;
+    logic signed [63:0] c$app_arg_39;
     logic [7:0] c$case_alt_23;
-    logic signed [63:0] c$app_arg_30;
+    logic signed [63:0] c$app_arg_40;
     logic [7:0] c$case_alt_24;
-    logic signed [63:0] c$app_arg_31;
-    logic signed [63:0] c$app_arg_32;
+    logic signed [63:0] c$app_arg_41;
+    logic signed [63:0] c$app_arg_42;
     logic [7:0] result_22;
     logic [7:0] \c$rem#_out_app_arg ;
     logic signed [63:0] \c$rem#_out_app_arg_0 ;
@@ -1405,64 +1485,64 @@ module NTT256Axis
     logic \c$rem#_arg2_case_scrut_1 ;
     logic \c$rem#_arg2_case_scrut_2 ;
     logic \c$rem#_arg2_case_scrut_3 ;
-    logic [7:0] c$i_831;
-    logic [7:0] c$i_833;
-    logic [7:0] c$i_835;
-    logic [7:0] c$i_837;
+    logic [7:0] c$i_834;
+    logic [7:0] c$i_836;
+    logic [7:0] c$i_838;
     logic [7:0] c$i_840;
     logic [7:0] c$i_843;
-    logic [7:0] c$i_845;
+    logic [7:0] c$i_846;
+    logic [7:0] c$i_848;
     assign imap_out = c$case_alt_18;
 
     assign c$case_alt_18 = (state.State_sel2 == 3'd0) ? 8'd1 : result_21;
 
-    assign result_21 = \c$rem#_arg2_case_scrut_3  ? ($unsigned(c$app_arg_26[0+:8])) : c$case_alt_19;
+    assign result_21 = \c$rem#_arg2_case_scrut_3  ? ($unsigned(c$app_arg_36[0+:8])) : c$case_alt_19;
 
-    assign c$case_alt_19 = \c$rem#_arg2_case_scrut_2  ? ($unsigned(c$app_arg_27[0+:8])) : c$case_alt_20;
+    assign c$case_alt_19 = \c$rem#_arg2_case_scrut_2  ? ($unsigned(c$app_arg_37[0+:8])) : c$case_alt_20;
 
-    assign c$i_831 = (8'd2 + result_22);
+    assign c$i_834 = (8'd2 + result_22);
 
-    assign c$app_arg_26 = $unsigned({{(64-8) {1'b0}},c$i_831});
+    assign c$app_arg_36 = $unsigned({{(64-8) {1'b0}},c$i_834});
 
-    assign c$case_alt_20 = \c$rem#_arg2_case_scrut_1  ? ($unsigned(c$app_arg_28[0+:8])) : c$case_alt_21;
+    assign c$case_alt_20 = \c$rem#_arg2_case_scrut_1  ? ($unsigned(c$app_arg_38[0+:8])) : c$case_alt_21;
 
-    assign c$i_833 = (8'd4 + result_22);
+    assign c$i_836 = (8'd4 + result_22);
 
-    assign c$app_arg_27 = $unsigned({{(64-8) {1'b0}},c$i_833});
+    assign c$app_arg_37 = $unsigned({{(64-8) {1'b0}},c$i_836});
 
-    assign c$case_alt_21 = \c$rem#_arg2_case_scrut_0  ? ($unsigned(c$app_arg_29[0+:8])) : c$case_alt_22;
+    assign c$case_alt_21 = \c$rem#_arg2_case_scrut_0  ? ($unsigned(c$app_arg_39[0+:8])) : c$case_alt_22;
 
-    assign c$i_835 = (8'd8 + result_22);
+    assign c$i_838 = (8'd8 + result_22);
 
-    assign c$app_arg_28 = $unsigned({{(64-8) {1'b0}},c$i_835});
+    assign c$app_arg_38 = $unsigned({{(64-8) {1'b0}},c$i_838});
 
-    assign c$case_alt_22 = \c$rem#_arg2_case_scrut  ? ($unsigned(c$app_arg_30[0+:8])) : c$case_alt_23;
+    assign c$case_alt_22 = \c$rem#_arg2_case_scrut  ? ($unsigned(c$app_arg_40[0+:8])) : c$case_alt_23;
 
-    assign c$i_837 = (8'd16 + result_22);
+    assign c$i_840 = (8'd16 + result_22);
 
-    assign c$app_arg_29 = $unsigned({{(64-8) {1'b0}},c$i_837});
+    assign c$app_arg_39 = $unsigned({{(64-8) {1'b0}},c$i_840});
 
-    assign c$case_alt_23 = (state.State_sel2 == 3'd6) ? ($unsigned(c$app_arg_31[0+:8])) : c$case_alt_24;
+    assign c$case_alt_23 = (state.State_sel2 == 3'd6) ? ($unsigned(c$app_arg_41[0+:8])) : c$case_alt_24;
 
-    assign c$i_840 = (8'd32 + result_22);
+    assign c$i_843 = (8'd32 + result_22);
 
-    assign c$app_arg_30 = $unsigned({{(64-8) {1'b0}},c$i_840});
+    assign c$app_arg_40 = $unsigned({{(64-8) {1'b0}},c$i_843});
 
-    assign c$case_alt_24 = (state.State_sel2 == 3'd7) ? ($unsigned(c$app_arg_32[0+:8])) : ({8 {1'bx}});
+    assign c$case_alt_24 = (state.State_sel2 == 3'd7) ? ($unsigned(c$app_arg_42[0+:8])) : ({8 {1'bx}});
 
-    assign c$i_843 = (8'd64 + result_22);
+    assign c$i_846 = (8'd64 + result_22);
 
-    assign c$app_arg_31 = $unsigned({{(64-8) {1'b0}},c$i_843});
+    assign c$app_arg_41 = $unsigned({{(64-8) {1'b0}},c$i_846});
 
-    assign c$i_845 = (8'd128 + \c$rem#_out_app_arg );
+    assign c$i_848 = (8'd128 + \c$rem#_out_app_arg );
 
-    assign c$app_arg_32 = $unsigned({{(64-8) {1'b0}},c$i_845});
+    assign c$app_arg_42 = $unsigned({{(64-8) {1'b0}},c$i_848});
 
     assign result_22 = \c$rem#_out_app_arg  % \c$rem#_arg2 ;
 
     assign \c$rem#_out_app_arg  = inputBase + ($unsigned(\c$rem#_out_app_arg_0 [0+:8]));
 
-    assign \c$rem#_out_app_arg_0  = $unsigned({{(64-3) {1'b0}},i});
+    assign \c$rem#_out_app_arg_0  = $unsigned({{(64-3) {1'b0}},i_0});
 
     assign \c$rem#_arg2  = \c$rem#_arg2_case_scrut_3  ? 8'd2 : \c$rem#_arg2_case_alt ;
 
@@ -1485,7 +1565,7 @@ module NTT256Axis
     assign \c$rem#_arg2_case_scrut_3  = state.State_sel2 == 3'd1;
 
 
-    assign result_3[n] = imap_out;
+    assign result_3[n_3] = imap_out;
   end
   endgenerate
   // imap end
@@ -1505,30 +1585,30 @@ module NTT256Axis
   assign c$zipWith_arg5_0 = readControlReg.CoeffControl_sel4 ? (NTT256Axis_types::array_of_8_logic_vector_23_from_lv(ramBanks[(64'sd1)])) : (NTT256Axis_types::array_of_8_logic_vector_23_from_lv(ramBanks[(64'sd0)]));
 
   // zipWith begin
-  genvar n_0;
+  genvar n_4;
   generate
-  for (n_0 = 0; n_0 < $size(result_6); n_0 = n_0 + 1) begin : zipWith
+  for (n_4 = 0; n_4 < $size(result_6); n_4 = n_4 + 1) begin : zipWith
     logic [22:0] zipWith_in1;
-    assign zipWith_in1 = c$zipWith_arg5[n_0];
+    assign zipWith_in1 = c$zipWith_arg5[n_4];
     logic [22:0] zipWith_in2;
-    assign zipWith_in2 = result_5[n_0];
+    assign zipWith_in2 = result_5[n_4];
     NTT256Axis_types::Tuple2_0 zipWith_out;
     assign zipWith_out = {zipWith_in1,zipWith_in2};
 
 
-    assign result_6[n_0] = zipWith_out;
+    assign result_6[n_4] = zipWith_out;
   end
   endgenerate
   // zipWith end
 
   // zipWith begin
-  genvar n_1;
+  genvar n_5;
   generate
-  for (n_1 = 0; n_1 < $size(result_7); n_1 = n_1 + 1) begin : zipWith_0
+  for (n_5 = 0; n_5 < $size(result_7); n_5 = n_5 + 1) begin : zipWith_0
     logic [22:0] zipWith_in1_0;
-    assign zipWith_in1_0 = c$zipWith_arg5_0[n_1];
+    assign zipWith_in1_0 = c$zipWith_arg5_0[n_5];
     NTT256Axis_types::Tuple2_0 zipWith_in2_0;
-    assign zipWith_in2_0 = result_6[n_1];
+    assign zipWith_in2_0 = result_6[n_5];
     NTT256Axis_types::Tuple3 zipWith_out_0;
     logic [22:0] b1;
     logic [22:0] c1;
@@ -1542,16 +1622,16 @@ module NTT256Axis
     assign c$case_alt_25 = {zipWith_in1_0,b1,c1};
 
 
-    assign result_7[n_1] = zipWith_out_0;
+    assign result_7[n_5] = zipWith_out_0;
   end
   endgenerate
   // zipWith end
 
   // unconcat begin
-  genvar n_2;
+  genvar n_6;
   generate
-    for (n_2 = 0; n_2 < $size(ramBanks); n_2 = n_2 + 1) begin : unconcat
-      assign ramBanks[n_2] = {NTT256Axis_types::array_of_8_logic_vector_23_to_lv(result_10[(n_2 * 8) : ((n_2 * 8) + 8 - 1)])};
+    for (n_6 = 0; n_6 < $size(ramBanks); n_6 = n_6 + 1) begin : unconcat_0
+      assign ramBanks[n_6] = {NTT256Axis_types::array_of_8_logic_vector_23_to_lv(result_10[(n_6 * 8) : ((n_6 * 8) + 8 - 1)])};
     end
   endgenerate
   // unconcat end
@@ -1575,18 +1655,18 @@ module NTT256Axis
   end
   // register end
 
-  assign c$vec_0 = (c$x_app_arg);
+  assign c$vec_2 = (c$x_app_arg);
 
   // map begin
-  genvar n_3;
+  genvar n_7;
   generate
-  for (n_3=0; n_3 < $size(c$ds1_app_arg); n_3 = n_3 + 1) begin : map
-    NTT256Axis_types::Tuple3 map_in;
-    assign map_in = c$vec_0[n_3];
-    NTT256Axis_types::Tuple2_0 map_out;
+  for (n_7=0; n_7 < $size(c$ds1_app_arg); n_7 = n_7 + 1) begin : map_1
+    NTT256Axis_types::Tuple3 map_in_1;
+    assign map_in_1 = c$vec_2[n_7];
+    NTT256Axis_types::Tuple2_0 map_out_1;
     NTT256Axis_types::Tuple2_0 result_24 = {23'd0,23'd0};
-    logic [22:0] c$app_arg_33;
-    logic [22:0] c$app_arg_34;
+    logic [22:0] c$app_arg_43;
+    logic [22:0] c$app_arg_44;
     logic [23:0] difference;
     logic [23:0] result_25;
     logic [23:0] reduced;
@@ -1601,12 +1681,12 @@ module NTT256Axis
     NTT256Axis_types::Mont3 c$ds_app_arg_1 = {23'd0,25'd0};
     NTT256Axis_types::Mont3Low packet = {23'd0,25'd0,2'd0};
     NTT256Axis_types::Mont2 c$packet_app_arg = {23'd0,22'd0,24'd0,26'd0,24'd0};
-    logic [23:0] c$app_arg_35;
+    logic [23:0] c$app_arg_45;
     logic [23:0] m;
     logic [45:0] x;
     NTT256Axis_types::Mont1 c$packet_app_arg_0 = {23'd0,46'd0,24'd0};
     logic [22:0] a_0;
-    logic [23:0] c$app_arg_36;
+    logic [23:0] c$app_arg_46;
     logic [45:0] x_0;
     NTT256Axis_types::Tuple2_2 ds_1 = {23'd0,46'd0};
     NTT256Axis_types::MulPartial3 c$ds_app_arg_2 = {23'd0,35'd0,34'd0};
@@ -1615,14 +1695,14 @@ module NTT256Axis
     logic [22:0] a_1;
     logic [22:0] b;
     logic [22:0] zeta;
-    logic [24:0] c$app_arg_37;
-    logic [25:0] c$app_arg_38;
-    logic [25:0] c$app_arg_39;
-    logic [25:0] c$app_arg_40;
-    logic [25:0] c$app_arg_41;
-    logic [25:0] c$app_arg_42;
-    logic [25:0] c$app_arg_43;
-    logic [25:0] c$app_arg_44;
+    logic [24:0] c$app_arg_47;
+    logic [25:0] c$app_arg_48;
+    logic [25:0] c$app_arg_49;
+    logic [25:0] c$app_arg_50;
+    logic [25:0] c$app_arg_51;
+    logic [25:0] c$app_arg_52;
+    logic [25:0] c$app_arg_53;
+    logic [25:0] c$app_arg_54;
     NTT256Axis_types::Tuple2_0 result_23;
     logic [23:0] c$bv_1;
     logic [23:0] c$bv_2;
@@ -1663,23 +1743,23 @@ module NTT256Axis
     logic [22:0] c$bv_37;
     logic [22:0] c$bv_38;
     logic [22:0] c$bv_39;
-    assign map_out = result_23;
+    assign map_out_1 = result_23;
 
     // register begin
     always_ff @(posedge aclk or  posedge  rst) begin : result_24_register
       if ( rst) begin
         result_24 <= {23'd0,23'd0};
       end else   begin
-        result_24 <= {result_25[0+:23],c$app_arg_33};
+        result_24 <= {result_25[0+:23],c$app_arg_43};
       end
     end
     // register end
 
     assign c$bv_1 = ((difference));
 
-    assign c$app_arg_33 = ((c$bv_1[(64'sd23)]) == (1'b1)) ? (c$app_arg_34 + 23'd8380417) : c$app_arg_34;
+    assign c$app_arg_43 = ((c$bv_1[(64'sd23)]) == (1'b1)) ? (c$app_arg_44 + 23'd8380417) : c$app_arg_44;
 
-    assign c$app_arg_34 = difference[0+:23];
+    assign c$app_arg_44 = difference[0+:23];
 
     assign difference = ds.Tuple2_1_sel1;
 
@@ -1776,7 +1856,7 @@ module NTT256Axis
         c$packet_app_arg <= {c$packet_app_arg_0.Mont1_sel0
     ,c$bv_8[0+:22]
     ,({{(24-23) {1'b0}},(c$bv_9[0+:23])}) - ({{(24-13) {1'b0}},(c$bv_11[0+:13])})
-    ,(({{(26-24) {1'b0}},(x[0+:24])}) + ({{(26-24) {1'b0}},m})) + ({{(26-24) {1'b0}},c$app_arg_35})
+    ,(({{(26-24) {1'b0}},(x[0+:24])}) + ({{(26-24) {1'b0}},m})) + ({{(26-24) {1'b0}},c$app_arg_45})
     ,({{(24-11) {1'b0}},(m[0+:11])}) << (64'sd13)};
       end
     end
@@ -1784,7 +1864,7 @@ module NTT256Axis
 
     assign c$bv_15 = ((m));
 
-    assign c$app_arg_35 = ((c$bv_15[(64'sd0)]) == (1'b1)) ? 24'd8388608 : 24'd0;
+    assign c$app_arg_45 = ((c$bv_15[(64'sd0)]) == (1'b1)) ? 24'd8388608 : 24'd0;
 
     assign m = c$packet_app_arg_0.Mont1_sel2;
 
@@ -1801,7 +1881,7 @@ module NTT256Axis
       end else   begin
         c$packet_app_arg_0 <= {a_0
     ,x_0
-    ,(c$app_arg_36 - (({{(24-11) {1'b0}},(c$bv_16[0+:11])}) << (64'sd13))) - (x_0[0+:24])};
+    ,(c$app_arg_46 - (({{(24-11) {1'b0}},(c$bv_16[0+:11])}) << (64'sd13))) - (x_0[0+:24])};
       end
     end
     // register end
@@ -1810,7 +1890,7 @@ module NTT256Axis
 
     assign c$bv_18 = (((x_0[0+:24])));
 
-    assign c$app_arg_36 = ((c$bv_18[(64'sd0)]) == (1'b1)) ? 24'd8388608 : 24'd0;
+    assign c$app_arg_46 = ((c$bv_18[(64'sd0)]) == (1'b1)) ? 24'd8388608 : 24'd0;
 
     assign x_0 = ds_1.Tuple2_2_sel1;
 
@@ -1885,58 +1965,58 @@ module NTT256Axis
         c$ds_app_arg_4 <= {23'd0,26'd0,26'd0,26'd0,26'd0,26'd0,26'd0,26'd0,25'd0};
       end else   begin
         c$ds_app_arg_4 <= {a_1
-    ,c$app_arg_44
-    ,c$app_arg_43
-    ,c$app_arg_42
-    ,c$app_arg_41
-    ,c$app_arg_40
-    ,c$app_arg_39
-    ,c$app_arg_38
-    ,c$app_arg_37};
+    ,c$app_arg_54
+    ,c$app_arg_53
+    ,c$app_arg_52
+    ,c$app_arg_51
+    ,c$app_arg_50
+    ,c$app_arg_49
+    ,c$app_arg_48
+    ,c$app_arg_47};
       end
     end
     // register end
 
-    assign a_1 = map_in.Tuple3_sel0;
+    assign a_1 = map_in_1.Tuple3_sel0;
 
-    assign b = map_in.Tuple3_sel1;
+    assign b = map_in_1.Tuple3_sel1;
 
-    assign zeta = map_in.Tuple3_sel2;
+    assign zeta = map_in_1.Tuple3_sel2;
 
     assign c$bv_33 = (b >> (64'sd21));
 
-    assign c$app_arg_37 = zeta * (c$bv_33[0+:2]);
+    assign c$app_arg_47 = zeta * (c$bv_33[0+:2]);
 
     assign c$bv_34 = (b >> (64'sd18));
 
-    assign c$app_arg_38 = zeta * (c$bv_34[0+:3]);
+    assign c$app_arg_48 = zeta * (c$bv_34[0+:3]);
 
     assign c$bv_35 = (b >> (64'sd15));
 
-    assign c$app_arg_39 = zeta * (c$bv_35[0+:3]);
+    assign c$app_arg_49 = zeta * (c$bv_35[0+:3]);
 
     assign c$bv_36 = (b >> (64'sd12));
 
-    assign c$app_arg_40 = zeta * (c$bv_36[0+:3]);
+    assign c$app_arg_50 = zeta * (c$bv_36[0+:3]);
 
     assign c$bv_37 = (b >> (64'sd9));
 
-    assign c$app_arg_41 = zeta * (c$bv_37[0+:3]);
+    assign c$app_arg_51 = zeta * (c$bv_37[0+:3]);
 
     assign c$bv_38 = (b >> (64'sd6));
 
-    assign c$app_arg_42 = zeta * (c$bv_38[0+:3]);
+    assign c$app_arg_52 = zeta * (c$bv_38[0+:3]);
 
     assign c$bv_39 = (b >> (64'sd3));
 
-    assign c$app_arg_43 = zeta * (c$bv_39[0+:3]);
+    assign c$app_arg_53 = zeta * (c$bv_39[0+:3]);
 
-    assign c$app_arg_44 = zeta * (b[0+:3]);
+    assign c$app_arg_54 = zeta * (b[0+:3]);
 
     assign result_23 = result_24;
 
 
-    assign c$ds1_app_arg[n_3] = map_out;
+    assign c$ds1_app_arg[n_7] = map_out_1;
   end
   endgenerate
   // map end
@@ -1952,20 +2032,20 @@ module NTT256Axis
 
   assign load = NTT256Axis_types::array_of_32_logic_vector_28_from_lv(result_14[895:0]);
 
-  assign c$vec_1 = ('{32 {{1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}}});
+  assign c$vec_3 = ('{32 {{1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}}});
 
   // imap begin
-  genvar n_4;
+  genvar n_8;
   generate
-  for (n_4=0; n_4 < $size(result_11); n_4 = n_4 + 1) begin : imap_0
-    logic [4:0] i_0;
-    assign i_0 = n_4;
+  for (n_8=0; n_8 < $size(result_11); n_8 = n_8 + 1) begin : imap_0
+    logic [4:0] i_1;
+    assign i_1 = n_8;
     logic [27:0] imap_in_0;
-    assign imap_in_0 = c$vec_1[n_4];
+    assign imap_in_0 = c$vec_3[n_8];
     logic [27:0] imap_out_0;
     logic signed [63:0] c$ramNumber_app_arg;
     logic signed [63:0] c$ds9_app_arg;
-    logic [22:0] c$app_arg_45;
+    logic [22:0] c$app_arg_55;
     logic [27:0] result_26;
     logic signed [63:0] \a# ;
     logic signed [63:0] \b# ;
@@ -1973,29 +2053,29 @@ module NTT256Axis
     logic ramIsUpper;
     logic [7:0] localRamNumber;
     NTT256Axis_types::Tuple2_0 ds9;
-    logic [7:0] c$i_994;
+    logic [7:0] c$i_997;
     logic [7:0] c$bv_40;
     logic signed [63:0] result_selection_res;
     logic c$dtt_rhs_1;
-    logic [2:0] c$i_997;
+    logic [2:0] c$i_1000;
     assign imap_out_0 = result_26;
 
-    assign c$ramNumber_app_arg = $unsigned({{(64-5) {1'b0}},i_0});
+    assign c$ramNumber_app_arg = $unsigned({{(64-5) {1'b0}},i_1});
 
-    assign c$i_994 = (localRamNumber >> (64'sd1));
+    assign c$i_997 = (localRamNumber >> (64'sd1));
 
-    assign c$ds9_app_arg = $unsigned({{(64-8) {1'b0}},c$i_994});
+    assign c$ds9_app_arg = $unsigned({{(64-8) {1'b0}},c$i_997});
 
     assign c$bv_40 = ((localRamNumber));
 
-    assign c$app_arg_45 = ((c$bv_40[(64'sd0)]) == (1'b1)) ? ds9.Tuple2_0_sel1 : ds9.Tuple2_0_sel0;
+    assign c$app_arg_55 = ((c$bv_40[(64'sd0)]) == (1'b1)) ? ds9.Tuple2_0_sel1 : ds9.Tuple2_0_sel0;
 
     assign result_selection_res = (\a#  == \b# ) ? 64'sd1 : 64'sd0;
 
     always_comb begin
       case(result_selection_res)
         64'sd1 : result_26 = {1'b1,{row
-                                   ,c$app_arg_45}};
+                                   ,c$app_arg_55}};
         default : result_26 = {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx};
       endcase
     end
@@ -2014,12 +2094,12 @@ module NTT256Axis
 
     assign localRamNumber = ramIsUpper ? (ramNumber - 8'd16) : ramNumber;
 
-    assign c$i_997 = ($unsigned(c$ds9_app_arg[0+:3]));
+    assign c$i_1000 = ($unsigned(c$ds9_app_arg[0+:3]));
 
-    assign ds9 = c$ds1_app_arg[($unsigned({{(64-3) {1'b0}},c$i_997}))];
+    assign ds9 = c$ds1_app_arg[($unsigned({{(64-3) {1'b0}},c$i_1000}))];
 
 
-    assign result_11[n_4] = imap_out_0;
+    assign result_11[n_8] = imap_out_0;
   end
   endgenerate
   // imap end
@@ -2146,59 +2226,121 @@ module NTT256Axis
     endcase
   end
 
-  assign c$i_1140 = ($unsigned(c$app_arg_8[0+:2]));
+  assign c$i_1143 = state.State_sel1;
 
-  assign c$case_alt_12 = $unsigned({{(64-2) {1'b0}},c$i_1140});
+  assign c$addr_app_arg_0 = $unsigned({{(64-5) {1'b0}},c$i_1143});
 
-  assign c$i_1141 = ($unsigned(c$app_arg_7[0+:3]));
+  assign c$i_1144 = ($unsigned(c$app_arg_18[0+:2]));
 
-  assign c$case_alt_13 = $unsigned({{(64-3) {1'b0}},c$i_1141});
+  assign c$case_alt_12 = $unsigned({{(64-2) {1'b0}},c$i_1144});
 
-  assign c$i_1143 = ((($unsigned(c$case_alt_12[0+:8])) * 8'd8) + ($unsigned(c$case_alt_13[0+:8])));
+  assign c$i_1145 = ($unsigned(c$app_arg_17[0+:3]));
 
-  assign c$app_arg_5 = $unsigned({{(64-8) {1'b0}},c$i_1143});
+  assign c$case_alt_13 = $unsigned({{(64-3) {1'b0}},c$i_1145});
 
-  assign c$i_1144 = ($unsigned(c$app_arg_5[0+:5]));
+  assign c$i_1147 = ((($unsigned(c$case_alt_12[0+:8])) * 8'd8) + ($unsigned(c$case_alt_13[0+:8])));
 
-  assign c$bv_42 = (s_axis_tdata);
+  assign c$app_arg_10 = $unsigned({{(64-8) {1'b0}},c$i_1147});
+
+  assign c$i_1149 = (($unsigned(c$app_arg_10[0+:5])) / 5'd8);
+
+  assign c$app_arg_11 = $unsigned({{(64-5) {1'b0}},c$i_1149});
+
+  assign c$vec_4 = (NTT256Axis_types::array_of_8_logic_vector_32_from_lv(s_axis_tdata));
+
+  // map begin
+  genvar n_9;
+  generate
+  for (n_9=0; n_9 < $size(c$app_arg_12); n_9 = n_9 + 1) begin : map_2
+    logic [31:0] map_in_2;
+    assign map_in_2 = c$vec_4[n_9];
+    logic [31:0] map_out_2;
+    assign map_out_2 = map_in_2;
+
+
+    assign c$app_arg_12[n_9] = map_out_2;
+  end
+  endgenerate
+  // map end
+
+  // reverse begin
+  genvar n_10;
+  generate
+    for (n_10 = 0; n_10 < $size(c$app_arg_12); n_10 = n_10 + 1) begin : reverse_0
+      assign c$app_arg_13[$high(c$app_arg_12) - n_10] = c$app_arg_12[n_10];
+    end
+  endgenerate
+  // reverse end
+
+  // map begin
+  genvar n_11;
+  generate
+  for (n_11=0; n_11 < $size(c$app_arg_14); n_11 = n_11 + 1) begin : map_3
+    logic [31:0] map_in_3;
+    assign map_in_3 = c$app_arg_13[n_11];
+    logic [27:0] map_out_3;
+    logic [31:0] c$bv_42;
+    assign c$bv_42 = (map_in_3);
+
+    assign map_out_3 = {1'b1,{$unsigned(c$app_arg_16[0+:4])
+                           ,(c$bv_42[22 : 0])}};
+
+
+    assign c$app_arg_14[n_11] = map_out_3;
+  end
+  endgenerate
+  // map end
+
+  assign c$i_1150 = ($unsigned(c$app_arg_11[0+:2]));
 
   // replaceVec start
   always_comb begin
-    result_13 = '{0: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,1: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,2: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,3: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,4: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,5: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,6: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,7: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,8: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,9: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,10: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,11: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,12: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,13: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,14: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,15: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,16: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,17: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,18: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,19: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,20: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,21: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,22: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,23: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,24: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,25: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,26: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,27: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,28: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,29: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,30: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
-   ,31: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}};
-    result_13[($unsigned({{(64-5) {1'b0}},c$i_1144}))] = {1'b1,{$unsigned(c$app_arg_6[0+:4]),(c$bv_42[22 : 0])}};
+    c$app_arg_15 = '{0: {NTT256Axis_types::array_of_8_logic_vector_28_to_lv('{0: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,1: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,2: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,3: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,4: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,5: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,6: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,7: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}})}
+   ,1: {NTT256Axis_types::array_of_8_logic_vector_28_to_lv('{0: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,1: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,2: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,3: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,4: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,5: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,6: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,7: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}})}
+   ,2: {NTT256Axis_types::array_of_8_logic_vector_28_to_lv('{0: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,1: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,2: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,3: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,4: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,5: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,6: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,7: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}})}
+   ,3: {NTT256Axis_types::array_of_8_logic_vector_28_to_lv('{0: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,1: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,2: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,3: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,4: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,5: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,6: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+                                                            ,7: {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}})}};
+    c$app_arg_15[($unsigned({{(64-2) {1'b0}},c$i_1150}))] = {NTT256Axis_types::array_of_8_logic_vector_28_to_lv(c$app_arg_14)};
   end
   // replaceVec end
+
+  // concat begin
+  genvar n_12;
+  generate
+    for (n_12=0; n_12 < $size(c$app_arg_15); n_12 = n_12 + 1) begin : concat
+      assign result_13[n_12*8 : n_12*8+(8-1)] = NTT256Axis_types::array_of_8_logic_vector_28_from_lv(c$app_arg_15[n_12]);
+    end
+  endgenerate
+  // concat end
+
+  assign logicalIndex_0 = ($unsigned(c$addr_app_arg_0[0+:8])) * 8'd8;
 
   assign indexWide_0 = $unsigned(c$indexWide_app_arg_0[0+:8]);
 
@@ -2206,27 +2348,25 @@ module NTT256Axis
 
   assign withinHalf_0 = secondHalf_0 ? (indexWide_0 - 8'd128) : indexWide_0;
 
-  assign c$i_1148 = (withinHalf_0 / 8'd16);
+  assign c$i_1155 = (withinHalf_0 / 8'd16);
 
-  assign c$app_arg_6 = $unsigned({{(64-8) {1'b0}},c$i_1148});
+  assign c$app_arg_16 = $unsigned({{(64-8) {1'b0}},c$i_1155});
 
-  assign c$i_1150 = (withinHalf_0 % 8'd8);
+  assign c$i_1157 = (withinHalf_0 % 8'd8);
 
-  assign c$app_arg_7 = $unsigned({{(64-8) {1'b0}},c$i_1150});
+  assign c$app_arg_17 = $unsigned({{(64-8) {1'b0}},c$i_1157});
 
   assign c$bv_43 = (withinHalf_0 / 8'd8);
 
   assign c$bv_44 = (c$bv_43[0+:1]);
 
-  assign c$i_1152 = (c$app_arg_9 + ({{(3-1) {1'b0}},(c$bv_43[0+:1])}));
+  assign c$i_1159 = (c$app_arg_19 + ({{(3-1) {1'b0}},(c$bv_43[0+:1])}));
 
-  assign c$app_arg_8 = $unsigned({{(64-3) {1'b0}},c$i_1152});
+  assign c$app_arg_18 = $unsigned({{(64-3) {1'b0}},c$i_1159});
 
-  assign c$app_arg_9 = secondHalf_0 ? 3'd2 : 3'd0;
+  assign c$app_arg_19 = secondHalf_0 ? 3'd2 : 3'd0;
 
-  assign c$i_1155 = state.State_sel1;
-
-  assign c$indexWide_app_arg_0 = $unsigned({{(64-8) {1'b0}},c$i_1155});
+  assign c$indexWide_app_arg_0 = $unsigned({{(64-8) {1'b0}},logicalIndex_0});
 
   assign result_14 = (c$case_alt_11 & accepted) ? {1'b1,{NTT256Axis_types::array_of_32_logic_vector_28_to_lv(result_13)}} : {1'b0,896'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
 
@@ -2250,23 +2390,23 @@ module NTT256Axis
 
   assign result_15 = (c$case_alt_16 | c$case_alt_15) ? ('{32 {result_16}}) : ('{32 {result_19}});
 
-  assign value = state.State_sel4 + ($unsigned(c$app_arg_12[0+:6]));
+  assign value = state.State_sel4 + ($unsigned(c$app_arg_22[0+:6]));
 
-  assign c$i_1157 = (value - 6'd12);
+  assign c$i_1163 = (value - 6'd12);
 
-  assign c$app_arg_10 = $unsigned({{(64-6) {1'b0}},c$i_1157});
+  assign c$app_arg_20 = $unsigned({{(64-6) {1'b0}},c$i_1163});
 
-  assign c$app_arg_11 = $unsigned({{(64-6) {1'b0}},value});
+  assign c$app_arg_21 = $unsigned({{(64-6) {1'b0}},value});
 
-  assign result_16 = (value >= 6'd12) ? ($unsigned(c$app_arg_10[0+:4])) : ($unsigned(c$app_arg_11[0+:4]));
+  assign result_16 = (value >= 6'd12) ? ($unsigned(c$app_arg_20[0+:4])) : ($unsigned(c$app_arg_21[0+:4]));
 
-  assign c$i_1159 = ($unsigned(c$case_alt_14[0+:3]));
+  assign c$i_1165 = ($unsigned(c$case_alt_14[0+:3]));
 
-  assign c$app_arg_12 = $unsigned({{(64-3) {1'b0}},c$i_1159});
+  assign c$app_arg_22 = $unsigned({{(64-3) {1'b0}},c$i_1165});
 
-  assign c$i_1160 = ($unsigned(c$app_arg_13[0+:4]));
+  assign c$i_1166 = ($unsigned(c$app_arg_23[0+:4]));
 
-  assign c$case_alt_14 = $unsigned({{(64-4) {1'b0}},c$i_1160});
+  assign c$case_alt_14 = $unsigned({{(64-4) {1'b0}},c$i_1166});
 
   assign indexWide_1 = $unsigned(c$indexWide_app_arg_1[0+:8]);
 
@@ -2274,27 +2414,31 @@ module NTT256Axis
 
   assign withinHalf_1 = secondHalf_1 ? (indexWide_1 - 8'd128) : indexWide_1;
 
-  assign c$i_1164 = (withinHalf_1 / 8'd16);
+  assign c$i_1170 = (withinHalf_1 / 8'd16);
 
-  assign c$app_arg_13 = $unsigned({{(64-8) {1'b0}},c$i_1164});
+  assign c$app_arg_23 = $unsigned({{(64-8) {1'b0}},c$i_1170});
 
-  assign c$i_1166 = (withinHalf_1 % 8'd8);
+  assign c$i_1172 = (withinHalf_1 % 8'd8);
 
-  assign c$app_arg_14 = $unsigned({{(64-8) {1'b0}},c$i_1166});
+  assign c$app_arg_24 = $unsigned({{(64-8) {1'b0}},c$i_1172});
 
   assign c$bv_45 = (withinHalf_1 / 8'd8);
 
   assign c$bv_46 = (c$bv_45[0+:1]);
 
-  assign c$i_1168 = (c$app_arg_16 + ({{(3-1) {1'b0}},(c$bv_45[0+:1])}));
+  assign c$i_1174 = (c$app_arg_26 + ({{(3-1) {1'b0}},(c$bv_45[0+:1])}));
 
-  assign c$app_arg_15 = $unsigned({{(64-3) {1'b0}},c$i_1168});
+  assign c$app_arg_25 = $unsigned({{(64-3) {1'b0}},c$i_1174});
 
-  assign c$app_arg_16 = secondHalf_1 ? 3'd2 : 3'd0;
+  assign c$app_arg_26 = secondHalf_1 ? 3'd2 : 3'd0;
 
-  assign c$indexWide_app_arg_1 = $unsigned({{(64-8) {1'b0}},c$app_arg_17});
+  assign c$i_1178 = (($unsigned(c$app_arg_27[0+:8])) * 8'd8);
 
-  assign c$app_arg_17 = (sent & (state.State_sel1 != 8'd255)) ? (state.State_sel1 + 8'd1) : state.State_sel1;
+  assign c$indexWide_app_arg_1 = $unsigned({{(64-8) {1'b0}},c$i_1178});
+
+  assign c$app_arg_27 = $unsigned({{(64-5) {1'b0}},i});
+
+  assign i = (sent & (state.State_sel1 != 5'd31)) ? (state.State_sel1 + 5'd1) : state.State_sel1;
 
   always_comb begin
     case(c$case_scrut_1)
@@ -2316,49 +2460,49 @@ module NTT256Axis
 
   assign issueWide = $unsigned(c$issueWide_app_arg[0+:8]);
 
-  assign value_0 = result_18 + ($unsigned(c$app_arg_20[0+:6]));
+  assign value_0 = result_18 + ($unsigned(c$app_arg_30[0+:6]));
 
-  assign c$i_1174 = (value_0 - 6'd12);
+  assign c$i_1182 = (value_0 - 6'd12);
 
-  assign c$app_arg_18 = $unsigned({{(64-6) {1'b0}},c$i_1174});
+  assign c$app_arg_28 = $unsigned({{(64-6) {1'b0}},c$i_1182});
 
-  assign c$app_arg_19 = $unsigned({{(64-6) {1'b0}},value_0});
+  assign c$app_arg_29 = $unsigned({{(64-6) {1'b0}},value_0});
 
-  assign result_17 = (value_0 >= 6'd12) ? ($unsigned(c$app_arg_18[0+:4])) : ($unsigned(c$app_arg_19[0+:4]));
+  assign result_17 = (value_0 >= 6'd12) ? ($unsigned(c$app_arg_28[0+:4])) : ($unsigned(c$app_arg_29[0+:4]));
 
-  assign c$i_1176 = ($unsigned(c$app_arg_21[0+:3]));
+  assign c$i_1184 = ($unsigned(c$app_arg_31[0+:3]));
 
-  assign c$app_arg_20 = $unsigned({{(64-3) {1'b0}},c$i_1176});
+  assign c$app_arg_30 = $unsigned({{(64-3) {1'b0}},c$i_1184});
 
-  assign c$i_1178 = (issueWide % 8'd8);
+  assign c$i_1186 = (issueWide % 8'd8);
 
-  assign c$app_arg_21 = $unsigned({{(64-8) {1'b0}},c$i_1178});
+  assign c$app_arg_31 = $unsigned({{(64-8) {1'b0}},c$i_1186});
 
   assign c$case_alt_17 = (state.State_sel4 == 6'd8) ? 6'd4 : 6'd0;
 
   assign result_18 = (state.State_sel4 == 6'd0) ? 6'd8 : c$case_alt_17;
 
-  assign value_1 = state.State_sel4 + ($unsigned(c$app_arg_24[0+:6]));
+  assign value_1 = state.State_sel4 + ($unsigned(c$app_arg_34[0+:6]));
 
-  assign c$i_1185 = (value_1 - 6'd12);
+  assign c$i_1193 = (value_1 - 6'd12);
 
-  assign c$app_arg_22 = $unsigned({{(64-6) {1'b0}},c$i_1185});
+  assign c$app_arg_32 = $unsigned({{(64-6) {1'b0}},c$i_1193});
 
-  assign c$app_arg_23 = $unsigned({{(64-6) {1'b0}},value_1});
+  assign c$app_arg_33 = $unsigned({{(64-6) {1'b0}},value_1});
 
-  assign result_19 = (value_1 >= 6'd12) ? ($unsigned(c$app_arg_22[0+:4])) : ($unsigned(c$app_arg_23[0+:4]));
+  assign result_19 = (value_1 >= 6'd12) ? ($unsigned(c$app_arg_32[0+:4])) : ($unsigned(c$app_arg_33[0+:4]));
 
-  assign c$i_1187 = ($unsigned(c$app_arg_25[0+:3]));
+  assign c$i_1195 = ($unsigned(c$app_arg_35[0+:3]));
 
-  assign c$app_arg_24 = $unsigned({{(64-3) {1'b0}},c$i_1187});
+  assign c$app_arg_34 = $unsigned({{(64-3) {1'b0}},c$i_1195});
 
-  assign c$i_1188 = (issueWide >> (64'sd1));
+  assign c$i_1196 = (issueWide >> (64'sd1));
 
-  assign c$app_arg_25 = $unsigned({{(64-8) {1'b0}},c$i_1188});
+  assign c$app_arg_35 = $unsigned({{(64-8) {1'b0}},c$i_1196});
 
-  assign c$i_1189 = state.State_sel3;
+  assign c$i_1197 = state.State_sel3;
 
-  assign c$issueWide_app_arg = $unsigned({{(64-4) {1'b0}},c$i_1189});
+  assign c$issueWide_app_arg = $unsigned({{(64-4) {1'b0}},c$i_1197});
 
   always_comb begin
     case(c$commands_case_scrut)
