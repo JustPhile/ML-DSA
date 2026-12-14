@@ -139,11 +139,11 @@ toMontgomeryInteger x =
 ## Current hardware architecture
 
 The design is an iterative, memory-backed NTT accelerator. Its parallelism is
-set in `src/Component/NTTConfig.hs`. The latest user-reported benchmark uses
-the following configuration:
+set in `src/Component/NTTConfig.hs`. The number of process element can be change 
+by changing PECount inside NTTConfig.hs:
 
 ```haskell
-type PECount = 8
+type PECount = 1,2,4,8
 ```
 
 The controller issues coefficient-memory addresses, twiddle-ROM addresses, and
