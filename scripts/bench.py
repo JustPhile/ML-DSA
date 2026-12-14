@@ -663,10 +663,12 @@ def load_cached_synth_metrics(target: str):
 def load_cached_sta_metrics(target: str):
     return parse_sta_summary(resolve_sta_summary_path(target).read_text(encoding="utf-8"))
 
-def run_ntt_cycles() -> int:
-    """Measure topEntity start-to-done latency using the current Clash model."""
+def run_ntt_cycles(axis: bool = False) -> int:
+    """Measure core latency or an entire AXI frame."""
+
     output = run_cmd(
-        ["stack", "run", "ntt-cycles"],
+        ["stack", "run", "ntt-cycles"]
+        + (["--", "--axis"] if axis else []),
         "NTT cycle simulation",
     )
 
@@ -678,7 +680,8 @@ def run_ntt_cycles() -> int:
 
     if len(matches) != 1 or int(matches[0]) <= 0:
         sys.exit(
-            "[bench] ERROR: missing or invalid NTT cycle count from simulation"
+            "[bench] ERROR: missing or invalid "
+            "NTT cycle count from simulation"
         )
 
     return int(matches[0])
@@ -849,6 +852,15 @@ def bench(target_label: str):
         cycles, _ = run_timed_stage(
             "simulation",
             run_ntt_cycles,
+        )
+
+    elif resolved_target in (
+        "Component.NTTAxis",
+        "Component.NTTAxis.topEntity",
+    ):
+        cycles, _ = run_timed_stage(
+            "simulation",
+            lambda: run_ntt_cycles(axis=True),
         )
 
     hdl_current = hdl_stage_current(

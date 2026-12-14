@@ -619,23 +619,45 @@ nttPEPipeline input =
         (0, 0)
         reduceStage
 
-
-    -- Stage 10: butterfly modular add/sub
-    addSubStage :: Signal dom (Coeff, Coeff)
-    addSubStage =
-      fmap
-        (\(a, t) ->
-          ( addModQ a t
-          , subModQ a t
+    -- Stage 10: raw addition and subtraction
+    raw :: Signal dom (MontWord, MontWord)
+    raw =
+      register
+        (0, 0)
+        (fmap addSub reduceReg)
+      where
+        addSub
+          :: (Coeff, Coeff)
+          -> (MontWord, MontWord)
+        addSub (a, t) =
+          ( resize a + resize t
+          , resize a - resize t
           )
-        )
-        reduceReg
 
+    -- Stage 11: modular correction
     outputReg :: Signal dom (Coeff, Coeff)
     outputReg =
       register
         (0, 0)
-        addSubStage
+        (fmap correct raw)
+      where
+        correct
+          :: (MontWord, MontWord)
+          -> (Coeff, Coeff)
+        correct (total, difference) =
+          ( truncateB
+              (if testBit reduced 23
+                then total
+                else reduced)
+          , if testBit difference 23
+              then delta + qCoeff
+              else delta
+          )
+          where
+            reduced =
+              total - resize qCoeff
+            delta =
+              truncateB difference
 
 peArray :: forall peCount dom.
      ( KnownNat peCount

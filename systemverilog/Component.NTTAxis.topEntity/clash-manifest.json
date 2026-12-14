@@ -1,11 +1,11 @@
 {
     "components": [
+        "Component_NTTAxis_topEntity_twiddleMemory",
+        "Component_NTTAxis_topEntity_coeffMemory",
         "NTT256Axis"
     ],
     "dependencies": {
-        "transitive": [
-            "Component.NTT.topEntity"
-        ]
+        "transitive": []
     },
     "domains": {
         "IntelSystem": {
@@ -37,18 +37,26 @@
         },
         {
             "name": "NTT256Axis_types.sv",
-            "sha256": "8898d45690007578a0c1ac82e559d58d0987e84b7bf540fb83d4ae0a19762402"
+            "sha256": "2e79b49b6b4a50ec4b7e611b927c235d0982874e287e0fb25790d4ad763cad54"
+        },
+        {
+            "name": "Component_NTTAxis_topEntity_twiddleMemory.sv",
+            "sha256": "e8066c3ac089c7c4b344cb711ec1de46dd2a2e5b2fe224c82e18cc5e3721f5e6"
+        },
+        {
+            "name": "Component_NTTAxis_topEntity_coeffMemory.sv",
+            "sha256": "7fe78e49017e2bc1d13f12ccd40d2c12bd7ac3fa6de9c8a5c1a8bf04ca04ea98"
         },
         {
             "name": "NTT256Axis.sv",
-            "sha256": "4ef220a1c82289eeebfa6b3edee826c282f9e517d1056dac71c87c919bcc60dd"
+            "sha256": "77b64c3f92d2906eb9bd637faefab0b37cb28a1cce15238e6609d0141dec6144"
         }
     ],
     "flags": [
         20,
         20
     ],
-    "hash": "42f25a5947081835246d1b2120a9daaf15d9d7b126418d55840c9c14741a1434",
+    "hash": "2674732d4438cfe682b6b7b2b69d3b3355bff3b889698242a232ec21e098916d",
     "top_component": {
         "name": "NTT256Axis",
         "ports_flat": [

@@ -37,26 +37,26 @@
         },
         {
             "name": "NTT256_types.sv",
-            "sha256": "db094ef0c3048879a3df2d2995beea0c94beaf7d5d679bc27708abba5f880170"
+            "sha256": "8f23fa6d96dd618bb49aa42034d32d241d45bc01a5fd7db2105a6ad5122ff382"
         },
         {
             "name": "Component_NTT_topEntity_twiddleMemory.sv",
-            "sha256": "e8d226879d62d2388876440d85caed226d5f43954c90e88845993a6abd40bdc8"
+            "sha256": "e26f37a3ef0d7fabf1ed4e51d8552e505d77b82c656fa240d5793d68b46cebbc"
         },
         {
             "name": "Component_NTT_topEntity_coeffMemory.sv",
-            "sha256": "4c5628643831acf79661457290e11214d89e05f1409e2046d4fd8003aa9c5012"
+            "sha256": "ab32dbe17834379192f92b8c1aa38988cfbf792a6804ef9818d1e8652d0716fb"
         },
         {
             "name": "NTT256.sv",
-            "sha256": "737784ace4910b25bc8bb6d7b6542b95890f754bb04f476990467b772ad5e69f"
+            "sha256": "4a42ced59b2187be23222148fd978450d65594e7e1232d4e139285330517a53f"
         }
     ],
     "flags": [
         20,
         20
     ],
-    "hash": "b52ceb17eef8f4fcc1ba054ae9d6cb7909368cfb0643677160abeca3061e77cc",
+    "hash": "e05b13a27d09afe4ef7f65d3246806ebf9747d4a990ab1d8848191360f74b582",
     "top_component": {
         "name": "NTT256",
         "ports_flat": [

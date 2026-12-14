@@ -206,7 +206,9 @@ spec =
                 P.++ P.repeat gap
 
             readyAt i =
-              i >= 2200 && (i < 2455 || i >= 2458)
+              i >= 2200
+                && (i < 2327 || i >= 2329)
+                && (i < 2457 || i >= 2460)
 
             (validIn, dataIn, lastIn) =
               P.unzip3 schedule
@@ -266,6 +268,10 @@ spec =
             (P.replicate
               (2200 P.- P.fst (P.head firstOutput))
               (P.head (expected rampPoly))
+
+              P.++ P.replicate 2
+                (expected rampPoly P.!! 127)
+
               P.++ P.replicate 3
                 (P.last (expected rampPoly)))
 

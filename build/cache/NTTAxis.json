@@ -5,19 +5,23 @@
         "/home/user/ML-DSA/systemverilog/Component.NTTAxis.topEntity/clash-manifest.json",
         "/home/user/ML-DSA/systemverilog/Component.NTTAxis.topEntity/NTT256Axis.sdc",
         "/home/user/ML-DSA/systemverilog/Component.NTTAxis.topEntity/NTT256Axis_types.sv",
+        "/home/user/ML-DSA/systemverilog/Component.NTTAxis.topEntity/Component_NTTAxis_topEntity_twiddleMemory.sv",
+        "/home/user/ML-DSA/systemverilog/Component.NTTAxis.topEntity/Component_NTTAxis_topEntity_coeffMemory.sv",
         "/home/user/ML-DSA/systemverilog/Component.NTTAxis.topEntity/NTT256Axis.sv",
         "/home/user/ML-DSA/verilog/Component.NTTAxis.topEntity/clash-manifest.json",
         "/home/user/ML-DSA/verilog/Component.NTTAxis.topEntity/NTT256Axis.sdc",
+        "/home/user/ML-DSA/verilog/Component.NTTAxis.topEntity/Component_NTTAxis_topEntity_twiddleMemory.v",
+        "/home/user/ML-DSA/verilog/Component.NTTAxis.topEntity/Component_NTTAxis_topEntity_coeffMemory.v",
         "/home/user/ML-DSA/verilog/Component.NTTAxis.topEntity/NTT256Axis.v"
       ],
-      "key": "58146f3feb200de6bf7f66abb731aa59114e3bb164898bdbae562a36a2182759",
+      "key": "f0657cd6840ccc0971212c70e888be81eaee8081c86d2ad0ba7f3e8e51074023",
       "success": true
     },
     "sta": {
       "artifacts": [
         "/home/user/ML-DSA/build/bench-sta/Component.NTTAxis.topEntity/reports/summary.rpt"
       ],
-      "key": "c4cdd271a4bd2d7cbef5db384da21ef95311ae8b9a52fa2243d75c8462930795",
+      "key": "c6dd4c8bc44f9954f6c7cfdd96538da7e5f3796a0ab96234f77afcc67ccbd8ad",
       "success": true
     },
     "synth": {
@@ -25,7 +29,7 @@
         "/home/user/ML-DSA/build/synth/Component.NTTAxis.topEntity/netlist/NTT256Axis.mapped.v",
         "/home/user/ML-DSA/build/synth/Component.NTTAxis.topEntity/reports/yosys.log"
       ],
-      "key": "0bc9e19cf573e9f0ab2948139b0c76732a2c6c355d5b4661720fab316702be95",
+      "key": "b573d69b2d6e2b912e27b102c580282311781272d4cbd40a02a7b8b351a138c6",
       "success": true
     }
   },

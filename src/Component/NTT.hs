@@ -7,6 +7,7 @@
 
 module Component.NTT
   ( topEntity
+  , datapath
   , butterfly
   , montgomeryMul
   ) where
@@ -95,7 +96,7 @@ data NTTState = NTTState
   }
   deriving (Generic, NFDataX)
 
-$(makePipelineDelay "delay11" 11)
+$(makePipelineDelay "delay12" 12)
 
 initialState :: NTTState
 initialState =
@@ -328,16 +329,6 @@ nttNextState
         memoryOutputs
         state
 
--- ------------------------------------------------------------------
--- Complete pipelined NTT
---
--- issue request
---   -> request register
---   -> coefficient read/register
---   -> 10-cycle 2-PE butterfly pipeline
---   -> writeback
---
--- ------------------------------------------------------------------
 nttPipelined
   :: forall dom.
      HiddenClockResetEnable dom
@@ -349,7 +340,6 @@ nttPipelined inputSignal =
     , fmap currentResult stateSignal
     )
   where
-
     controlSignal :: Signal dom CoeffControl
     controlSignal =
       fmap
@@ -361,89 +351,40 @@ nttPipelined inputSignal =
             (stateIssue state)
         )
         stateSignal
-
     memoryReadAddresses :: Signal dom ReadAddresses
     memoryReadAddresses =
-      liftA2 selectReadAddresses stateSignal controlSignal
-
-    selectReadAddresses :: NTTState -> CoeffControl -> ReadAddresses
+      liftA2
+        selectReadAddresses
+        stateSignal
+        controlSignal
+    selectReadAddresses
+      :: NTTState
+      -> CoeffControl
+      -> ReadAddresses
     selectReadAddresses state control =
       case statePhase state of
         UnloadIssue ->
-          makeUnloadReadAddresses (stateBase state) (stateUnloadRow state)
-
+          makeUnloadReadAddresses
+            (stateBase state)
+            (stateUnloadRow state)
         _ ->
           ccReadAddresses control
-
-    twiddleAddressSignal :: Signal dom TwiddleAddresses
-    twiddleAddressSignal =
-      fmap makeTwiddleAddresses controlSignal
-
-    -- Metadata matching the one-cycle memory latency.
-    readControlReg :: Signal dom CoeffControl
-    readControlReg =
-      register zeroCoeffControl controlSignal
-
-    memoryOutputs :: Signal dom ReadResults
-    memoryOutputs =
-      coeffMemory
+    -- Shared computation datapath
+    (finalReturned, memoryOutputs) =
+      datapath
+        controlSignal
         memoryReadAddresses
-        memoryWriteCommands
+        (load <$> stateSignal)
+      where
+        load s
+          | statePhase s == Load =
+              Just
+                (makeLoadCommands
+                  (stateLoadRow s)
+                  (stateInput s))
 
-    twiddleOutputs :: Signal dom TwiddleResults
-    twiddleOutputs =
-      twiddleMemory twiddleAddressSignal
-
-    peInputCombinational :: Signal dom (Vec PECount PEInput)
-    peInputCombinational =
-      liftA3
-        makePEInputs
-        readControlReg
-        memoryOutputs
-        twiddleOutputs
-
-    -- Timing-isolation register before multiplier stage 1.
-    peInputSignal :: Signal dom (Vec PECount PEInput)
-    peInputSignal =
-      register
-        (repeat (0, 0, 0))
-        peInputCombinational
-
-    peOutputSignal :: Signal dom (Vec PECount PEOutput)
-    peOutputSignal =
-      peArray peInputSignal
-
-    -- 10 PE cycles plus the new PE-input register.
-    writeControlSignal :: Signal dom CoeffControl
-    writeControlSignal =
-      delay11
-        zeroCoeffControl
-        readControlReg
-
-    computeWriteCommands :: Signal dom WriteCommands
-    computeWriteCommands =
-      liftA2 makeWriteCommands writeControlSignal peOutputSignal
-
-    memoryWriteCommands :: Signal dom WriteCommands
-    memoryWriteCommands =
-      liftA2 selectWriteCommands stateSignal computeWriteCommands
-
-    selectWriteCommands :: NTTState -> WriteCommands -> WriteCommands
-    selectWriteCommands state computeCommands =
-      case statePhase state of
-        Load ->
-          makeLoadCommands (stateLoadRow state) (stateInput state)
-
-        _ ->
-          computeCommands
-
-    finalReturned :: Signal dom Bool
-    finalReturned =
-      fmap
-        (\control ->
-          ccValid control && ccLast control
-        )
-        writeControlSignal
+          | otherwise =
+              Nothing
 
     stateSignal :: Signal dom NTTState
     stateSignal =
@@ -453,9 +394,8 @@ nttPipelined inputSignal =
     unloadMetaSignal =
       fmap
         (\state ->
-          (
-            statePhase state == UnloadIssue,
-            stateUnloadRow state
+          ( statePhase state == UnloadIssue
+          , stateUnloadRow state
           )
         )
         stateSignal
@@ -474,6 +414,104 @@ nttPipelined inputSignal =
         <*> finalReturned
         <*> unloadMetaReg
         <*> memoryOutputs
+
+-- ============================================================
+-- Shared NTT computation datapath
+-- ============================================================
+
+datapath
+  :: forall dom.
+     HiddenClockResetEnable dom
+  => Signal dom CoeffControl
+  -> Signal dom ReadAddresses
+  -> Signal dom (Maybe WriteCommands)
+  -> ( Signal dom Bool
+     , Signal dom ReadResults
+     )
+datapath controlSignal memoryReadAddresses externalWrites =
+  (finalReturned, memoryOutputs)
+  where
+    -- Twiddle addresses
+    twiddleAddressSignal :: Signal dom TwiddleAddresses
+    twiddleAddressSignal =
+      fmap makeTwiddleAddresses controlSignal
+
+    -- Metadata aligned with synchronous RAM
+    readControlReg :: Signal dom CoeffControl
+    readControlReg =
+      register
+        zeroCoeffControl
+        controlSignal
+
+    -- Coefficient memory
+    memoryOutputs :: Signal dom ReadResults
+    memoryOutputs =
+      coeffMemory
+        memoryReadAddresses
+        memoryWriteCommands
+
+    -- Twiddle memory
+    twiddleOutputs :: Signal dom TwiddleResults
+    twiddleOutputs =
+      twiddleMemory twiddleAddressSignal
+
+    -- PE input routing
+    peInputCombinational :: Signal dom (Vec PECount PEInput)
+    peInputCombinational =
+      liftA3
+        makePEInputs
+        readControlReg
+        memoryOutputs
+        twiddleOutputs
+
+    -- Timing isolation register
+    peInputSignal :: Signal dom (Vec PECount PEInput)
+    peInputSignal =
+      register
+        (repeat (0, 0, 0))
+        peInputCombinational
+
+    -- Butterfly array
+    peOutputSignal :: Signal dom (Vec PECount PEOutput)
+    peOutputSignal =
+      peArray peInputSignal
+
+    -- Writeback metadata
+    writeControlSignal :: Signal dom CoeffControl
+    writeControlSignal =
+      delay12
+        zeroCoeffControl
+        readControlReg
+
+    computeWriteCommands :: Signal dom WriteCommands
+    computeWriteCommands =
+      liftA2
+        makeWriteCommands
+        writeControlSignal
+        peOutputSignal
+
+    -- Select external loading or PE writeback
+    memoryWriteCommands :: Signal dom WriteCommands
+    memoryWriteCommands =
+      liftA2
+        selectWrites
+        externalWrites
+        computeWriteCommands
+      where
+        selectWrites (Just load) _ =
+          load
+
+        selectWrites Nothing writeback =
+          writeback
+
+    -- Last butterfly result of the current stage
+    finalReturned :: Signal dom Bool
+    finalReturned =
+      fmap
+        (\control ->
+          ccValid control && ccLast control
+        )
+        writeControlSignal
 
 -- ------------------------------------------------------------------
 -- Top entity

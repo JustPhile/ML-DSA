@@ -14,14 +14,14 @@
         "/home/user/ML-DSA/verilog/Component.NTT.topEntity/Component_NTT_topEntity_coeffMemory.v",
         "/home/user/ML-DSA/verilog/Component.NTT.topEntity/NTT256.v"
       ],
-      "key": "5395940062b6278d8bbeea69d6f8078065075da371177a26a9bd023d8646015d",
+      "key": "9ebac2fdd62a52a5d2e1ded2e59ddf4a5ac5f51d4947cfcf6189a942a6fdf514",
       "success": true
     },
     "sta": {
       "artifacts": [
         "/home/user/ML-DSA/build/bench-sta/Component.NTT.topEntity/reports/summary.rpt"
       ],
-      "key": "a42d76bdbb83c5bdfa7faff6336dff438b11b0ed9b220f771b4c0cb9e2dd8a42",
+      "key": "f348a36e514d80757233904aa6ef5a7408ecf8941e06866993f4f67565c7c890",
       "success": true
     },
     "synth": {
@@ -29,7 +29,7 @@
         "/home/user/ML-DSA/build/synth/Component.NTT.topEntity/netlist/NTT256.mapped.v",
         "/home/user/ML-DSA/build/synth/Component.NTT.topEntity/reports/yosys.log"
       ],
-      "key": "8355d15f5ad12942f82d876d293d2019bc4bb0911eac49364d52daa3f6ba6854",
+      "key": "ee57c16992f32ddd7f282f28b3b64dd6c90973697838bb8ade30df8e53449cd3",
       "success": true
     }
   },

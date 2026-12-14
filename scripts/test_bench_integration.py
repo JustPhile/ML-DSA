@@ -68,7 +68,7 @@ class BenchIntegrationTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def fake_run_cmd(self, cmd, label, timeout=3600):
-        if cmd[:3] == ["stack", "build", "ML-DSA:lib"]:
+        if cmd[:3] == ["stack", "build", "ml-dsa:lib"]:
             self.calls["stack"] += 1
         return ""
 
@@ -124,6 +124,28 @@ class BenchIntegrationTests(unittest.TestCase):
         with redirect_stdout(output):
             bench.bench(self.target)
         return output.getvalue()
+
+    def test_axis_latency_on_cache_hit(self):
+        bench.ALIASES[self.target] = (
+            "Component.NTTAxis.topEntity"
+        )
+        self.label = bench.ALIASES[self.target]
+        with mock.patch.object(
+            bench,
+            "run_ntt_cycles",
+            return_value=1187,
+        ) as measure:
+            self.run_bench()
+            output = self.run_bench()
+            self.assertEqual(
+                measure.call_args_list,
+                [mock.call(axis=True)] * 2,
+            )
+            self.assertRegex(
+                output,
+                r"latency.*1187.*cycles",
+            )
+            self.assertEqual(self.calls["synth"], 1)
 
     def test_bench_cache_lifecycle(self):
         first = self.run_bench()

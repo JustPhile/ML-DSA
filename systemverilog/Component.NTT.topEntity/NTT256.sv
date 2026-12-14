@@ -17,42 +17,13 @@ module NTT256
     );
   NTT256_types::array_of_128_logic_vector_23 c$app_arg;
   NTT256_types::array_of_128_logic_vector_23 c$app_arg_0;
-  NTT256_types::array_of_2_Tuple3 c$x_app_arg = '{0: {23'd0,23'd0,23'd0},1: {23'd0,23'd0,23'd0}};
-  NTT256_types::array_of_2_logic_vector_23 c$zipWith_arg5;
-  NTT256_types::array_of_2_logic_vector_23 c$zipWith_arg5_0;
-  NTT256_types::array_of_2_Tuple2_0 result_3;
-  NTT256_types::array_of_2_Tuple3 result_4;
-  NTT256_types::array_of_4_array_of_2_logic_vector_23 ramBanks;
-  NTT256_types::array_of_2_Tuple3 result_5;
-  NTT256_types::array_of_2_logic_vector_23 result_6;
-  logic signed [63:0] c$inputBase_case_alt;
-  NTT256_types::array_of_2_logic_vector_8 result_7;
-  logic [7:0] inputBase;
-  NTT256_types::array_of_2_logic_vector_8 result_8;
-  logic [7:0] issueWide;
-  logic [5:0] value;
-  logic signed [63:0] c$app_arg_1;
-  logic signed [63:0] c$app_arg_2;
-  logic [5:0] result_9;
-  logic signed [63:0] c$app_arg_3;
-  logic signed [63:0] c$app_arg_4;
-  logic [5:0] c$case_alt;
-  logic [5:0] result_10;
-  logic [5:0] value_0;
-  logic signed [63:0] c$app_arg_5;
-  logic signed [63:0] c$app_arg_6;
-  logic [5:0] result_11;
-  logic signed [63:0] c$app_arg_7;
-  logic signed [63:0] c$app_arg_8;
-  logic signed [63:0] c$issueWide_app_arg;
-  logic c$controlSignal_case_alt;
   NTT256_types::NTTState stateSignal = {3'd0
 ,1'b0
 ,3'd0
+,4'd0
 ,6'd0
-,6'd0
-,5'd0
-,5'd0
+,3'd0
+,3'd0
 ,{NTT256_types::array_of_256_logic_vector_23_to_lv('{0: 23'd0
                                                     ,1: 23'd0
                                                     ,2: 23'd0
@@ -309,508 +280,871 @@ module NTT256
                                                     ,253: 23'd0
                                                     ,254: 23'd0
                                                     ,255: 23'd0})}
-,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv('{0: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                   ,1: 23'd0
-                                                                                                                   ,2: 23'd0
-                                                                                                                   ,3: 23'd0})}
-                                                              ,1: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                   ,1: 23'd0
-                                                                                                                   ,2: 23'd0
-                                                                                                                   ,3: 23'd0})}
-                                                              ,2: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                   ,1: 23'd0
-                                                                                                                   ,2: 23'd0
-                                                                                                                   ,3: 23'd0})}
-                                                              ,3: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                   ,1: 23'd0
-                                                                                                                   ,2: 23'd0
-                                                                                                                   ,3: 23'd0})}
-                                                              ,4: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                   ,1: 23'd0
-                                                                                                                   ,2: 23'd0
-                                                                                                                   ,3: 23'd0})}
-                                                              ,5: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                   ,1: 23'd0
-                                                                                                                   ,2: 23'd0
-                                                                                                                   ,3: 23'd0})}
-                                                              ,6: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                   ,1: 23'd0
-                                                                                                                   ,2: 23'd0
-                                                                                                                   ,3: 23'd0})}
-                                                              ,7: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                   ,1: 23'd0
-                                                                                                                   ,2: 23'd0
-                                                                                                                   ,3: 23'd0})}
-                                                              ,8: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                   ,1: 23'd0
-                                                                                                                   ,2: 23'd0
-                                                                                                                   ,3: 23'd0})}
-                                                              ,9: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                   ,1: 23'd0
-                                                                                                                   ,2: 23'd0
-                                                                                                                   ,3: 23'd0})}
-                                                              ,10: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv('{0: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                     ,1: 23'd0
                                                                                                                     ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,11: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                    ,3: 23'd0
+                                                                                                                    ,4: 23'd0
+                                                                                                                    ,5: 23'd0
+                                                                                                                    ,6: 23'd0
+                                                                                                                    ,7: 23'd0
+                                                                                                                    ,8: 23'd0
+                                                                                                                    ,9: 23'd0
+                                                                                                                    ,10: 23'd0
+                                                                                                                    ,11: 23'd0
+                                                                                                                    ,12: 23'd0
+                                                                                                                    ,13: 23'd0
+                                                                                                                    ,14: 23'd0
+                                                                                                                    ,15: 23'd0})}
+                                                              ,1: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                     ,1: 23'd0
                                                                                                                     ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,12: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                    ,3: 23'd0
+                                                                                                                    ,4: 23'd0
+                                                                                                                    ,5: 23'd0
+                                                                                                                    ,6: 23'd0
+                                                                                                                    ,7: 23'd0
+                                                                                                                    ,8: 23'd0
+                                                                                                                    ,9: 23'd0
+                                                                                                                    ,10: 23'd0
+                                                                                                                    ,11: 23'd0
+                                                                                                                    ,12: 23'd0
+                                                                                                                    ,13: 23'd0
+                                                                                                                    ,14: 23'd0
+                                                                                                                    ,15: 23'd0})}
+                                                              ,2: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                     ,1: 23'd0
                                                                                                                     ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,13: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                    ,3: 23'd0
+                                                                                                                    ,4: 23'd0
+                                                                                                                    ,5: 23'd0
+                                                                                                                    ,6: 23'd0
+                                                                                                                    ,7: 23'd0
+                                                                                                                    ,8: 23'd0
+                                                                                                                    ,9: 23'd0
+                                                                                                                    ,10: 23'd0
+                                                                                                                    ,11: 23'd0
+                                                                                                                    ,12: 23'd0
+                                                                                                                    ,13: 23'd0
+                                                                                                                    ,14: 23'd0
+                                                                                                                    ,15: 23'd0})}
+                                                              ,3: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                     ,1: 23'd0
                                                                                                                     ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,14: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                    ,3: 23'd0
+                                                                                                                    ,4: 23'd0
+                                                                                                                    ,5: 23'd0
+                                                                                                                    ,6: 23'd0
+                                                                                                                    ,7: 23'd0
+                                                                                                                    ,8: 23'd0
+                                                                                                                    ,9: 23'd0
+                                                                                                                    ,10: 23'd0
+                                                                                                                    ,11: 23'd0
+                                                                                                                    ,12: 23'd0
+                                                                                                                    ,13: 23'd0
+                                                                                                                    ,14: 23'd0
+                                                                                                                    ,15: 23'd0})}
+                                                              ,4: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                     ,1: 23'd0
                                                                                                                     ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,15: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                    ,3: 23'd0
+                                                                                                                    ,4: 23'd0
+                                                                                                                    ,5: 23'd0
+                                                                                                                    ,6: 23'd0
+                                                                                                                    ,7: 23'd0
+                                                                                                                    ,8: 23'd0
+                                                                                                                    ,9: 23'd0
+                                                                                                                    ,10: 23'd0
+                                                                                                                    ,11: 23'd0
+                                                                                                                    ,12: 23'd0
+                                                                                                                    ,13: 23'd0
+                                                                                                                    ,14: 23'd0
+                                                                                                                    ,15: 23'd0})}
+                                                              ,5: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                     ,1: 23'd0
                                                                                                                     ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,16: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                    ,3: 23'd0
+                                                                                                                    ,4: 23'd0
+                                                                                                                    ,5: 23'd0
+                                                                                                                    ,6: 23'd0
+                                                                                                                    ,7: 23'd0
+                                                                                                                    ,8: 23'd0
+                                                                                                                    ,9: 23'd0
+                                                                                                                    ,10: 23'd0
+                                                                                                                    ,11: 23'd0
+                                                                                                                    ,12: 23'd0
+                                                                                                                    ,13: 23'd0
+                                                                                                                    ,14: 23'd0
+                                                                                                                    ,15: 23'd0})}
+                                                              ,6: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                     ,1: 23'd0
                                                                                                                     ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,17: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                    ,3: 23'd0
+                                                                                                                    ,4: 23'd0
+                                                                                                                    ,5: 23'd0
+                                                                                                                    ,6: 23'd0
+                                                                                                                    ,7: 23'd0
+                                                                                                                    ,8: 23'd0
+                                                                                                                    ,9: 23'd0
+                                                                                                                    ,10: 23'd0
+                                                                                                                    ,11: 23'd0
+                                                                                                                    ,12: 23'd0
+                                                                                                                    ,13: 23'd0
+                                                                                                                    ,14: 23'd0
+                                                                                                                    ,15: 23'd0})}
+                                                              ,7: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                     ,1: 23'd0
                                                                                                                     ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,18: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                    ,3: 23'd0
+                                                                                                                    ,4: 23'd0
+                                                                                                                    ,5: 23'd0
+                                                                                                                    ,6: 23'd0
+                                                                                                                    ,7: 23'd0
+                                                                                                                    ,8: 23'd0
+                                                                                                                    ,9: 23'd0
+                                                                                                                    ,10: 23'd0
+                                                                                                                    ,11: 23'd0
+                                                                                                                    ,12: 23'd0
+                                                                                                                    ,13: 23'd0
+                                                                                                                    ,14: 23'd0
+                                                                                                                    ,15: 23'd0})}})}
+,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv('{0: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                     ,1: 23'd0
                                                                                                                     ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,19: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                    ,3: 23'd0
+                                                                                                                    ,4: 23'd0
+                                                                                                                    ,5: 23'd0
+                                                                                                                    ,6: 23'd0
+                                                                                                                    ,7: 23'd0
+                                                                                                                    ,8: 23'd0
+                                                                                                                    ,9: 23'd0
+                                                                                                                    ,10: 23'd0
+                                                                                                                    ,11: 23'd0
+                                                                                                                    ,12: 23'd0
+                                                                                                                    ,13: 23'd0
+                                                                                                                    ,14: 23'd0
+                                                                                                                    ,15: 23'd0})}
+                                                              ,1: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                     ,1: 23'd0
                                                                                                                     ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,20: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                    ,3: 23'd0
+                                                                                                                    ,4: 23'd0
+                                                                                                                    ,5: 23'd0
+                                                                                                                    ,6: 23'd0
+                                                                                                                    ,7: 23'd0
+                                                                                                                    ,8: 23'd0
+                                                                                                                    ,9: 23'd0
+                                                                                                                    ,10: 23'd0
+                                                                                                                    ,11: 23'd0
+                                                                                                                    ,12: 23'd0
+                                                                                                                    ,13: 23'd0
+                                                                                                                    ,14: 23'd0
+                                                                                                                    ,15: 23'd0})}
+                                                              ,2: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                     ,1: 23'd0
                                                                                                                     ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,21: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                    ,3: 23'd0
+                                                                                                                    ,4: 23'd0
+                                                                                                                    ,5: 23'd0
+                                                                                                                    ,6: 23'd0
+                                                                                                                    ,7: 23'd0
+                                                                                                                    ,8: 23'd0
+                                                                                                                    ,9: 23'd0
+                                                                                                                    ,10: 23'd0
+                                                                                                                    ,11: 23'd0
+                                                                                                                    ,12: 23'd0
+                                                                                                                    ,13: 23'd0
+                                                                                                                    ,14: 23'd0
+                                                                                                                    ,15: 23'd0})}
+                                                              ,3: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                     ,1: 23'd0
                                                                                                                     ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,22: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                    ,3: 23'd0
+                                                                                                                    ,4: 23'd0
+                                                                                                                    ,5: 23'd0
+                                                                                                                    ,6: 23'd0
+                                                                                                                    ,7: 23'd0
+                                                                                                                    ,8: 23'd0
+                                                                                                                    ,9: 23'd0
+                                                                                                                    ,10: 23'd0
+                                                                                                                    ,11: 23'd0
+                                                                                                                    ,12: 23'd0
+                                                                                                                    ,13: 23'd0
+                                                                                                                    ,14: 23'd0
+                                                                                                                    ,15: 23'd0})}
+                                                              ,4: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                     ,1: 23'd0
                                                                                                                     ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,23: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                    ,3: 23'd0
+                                                                                                                    ,4: 23'd0
+                                                                                                                    ,5: 23'd0
+                                                                                                                    ,6: 23'd0
+                                                                                                                    ,7: 23'd0
+                                                                                                                    ,8: 23'd0
+                                                                                                                    ,9: 23'd0
+                                                                                                                    ,10: 23'd0
+                                                                                                                    ,11: 23'd0
+                                                                                                                    ,12: 23'd0
+                                                                                                                    ,13: 23'd0
+                                                                                                                    ,14: 23'd0
+                                                                                                                    ,15: 23'd0})}
+                                                              ,5: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                     ,1: 23'd0
                                                                                                                     ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,24: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                    ,3: 23'd0
+                                                                                                                    ,4: 23'd0
+                                                                                                                    ,5: 23'd0
+                                                                                                                    ,6: 23'd0
+                                                                                                                    ,7: 23'd0
+                                                                                                                    ,8: 23'd0
+                                                                                                                    ,9: 23'd0
+                                                                                                                    ,10: 23'd0
+                                                                                                                    ,11: 23'd0
+                                                                                                                    ,12: 23'd0
+                                                                                                                    ,13: 23'd0
+                                                                                                                    ,14: 23'd0
+                                                                                                                    ,15: 23'd0})}
+                                                              ,6: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                     ,1: 23'd0
                                                                                                                     ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,25: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                    ,3: 23'd0
+                                                                                                                    ,4: 23'd0
+                                                                                                                    ,5: 23'd0
+                                                                                                                    ,6: 23'd0
+                                                                                                                    ,7: 23'd0
+                                                                                                                    ,8: 23'd0
+                                                                                                                    ,9: 23'd0
+                                                                                                                    ,10: 23'd0
+                                                                                                                    ,11: 23'd0
+                                                                                                                    ,12: 23'd0
+                                                                                                                    ,13: 23'd0
+                                                                                                                    ,14: 23'd0
+                                                                                                                    ,15: 23'd0})}
+                                                              ,7: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                     ,1: 23'd0
                                                                                                                     ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,26: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,27: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,28: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,29: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,30: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,31: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}})}
-,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv('{0: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                   ,1: 23'd0
-                                                                                                                   ,2: 23'd0
-                                                                                                                   ,3: 23'd0})}
-                                                              ,1: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                   ,1: 23'd0
-                                                                                                                   ,2: 23'd0
-                                                                                                                   ,3: 23'd0})}
-                                                              ,2: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                   ,1: 23'd0
-                                                                                                                   ,2: 23'd0
-                                                                                                                   ,3: 23'd0})}
-                                                              ,3: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                   ,1: 23'd0
-                                                                                                                   ,2: 23'd0
-                                                                                                                   ,3: 23'd0})}
-                                                              ,4: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                   ,1: 23'd0
-                                                                                                                   ,2: 23'd0
-                                                                                                                   ,3: 23'd0})}
-                                                              ,5: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                   ,1: 23'd0
-                                                                                                                   ,2: 23'd0
-                                                                                                                   ,3: 23'd0})}
-                                                              ,6: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                   ,1: 23'd0
-                                                                                                                   ,2: 23'd0
-                                                                                                                   ,3: 23'd0})}
-                                                              ,7: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                   ,1: 23'd0
-                                                                                                                   ,2: 23'd0
-                                                                                                                   ,3: 23'd0})}
-                                                              ,8: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                   ,1: 23'd0
-                                                                                                                   ,2: 23'd0
-                                                                                                                   ,3: 23'd0})}
-                                                              ,9: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                   ,1: 23'd0
-                                                                                                                   ,2: 23'd0
-                                                                                                                   ,3: 23'd0})}
-                                                              ,10: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,11: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,12: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,13: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,14: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,15: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,16: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,17: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,18: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,19: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,20: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,21: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,22: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,23: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,24: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,25: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,26: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,27: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,28: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,29: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,30: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}
-                                                              ,31: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                    ,1: 23'd0
-                                                                                                                    ,2: 23'd0
-                                                                                                                    ,3: 23'd0})}})}};
-  logic finalReturned;
-  NTT256_types::NTTState result_12;
+                                                                                                                    ,3: 23'd0
+                                                                                                                    ,4: 23'd0
+                                                                                                                    ,5: 23'd0
+                                                                                                                    ,6: 23'd0
+                                                                                                                    ,7: 23'd0
+                                                                                                                    ,8: 23'd0
+                                                                                                                    ,9: 23'd0
+                                                                                                                    ,10: 23'd0
+                                                                                                                    ,11: 23'd0
+                                                                                                                    ,12: 23'd0
+                                                                                                                    ,13: 23'd0
+                                                                                                                    ,14: 23'd0
+                                                                                                                    ,15: 23'd0})}})}};
+  NTT256_types::NTTState result_3;
+  NTT256_types::NTTState c$case_alt;
   NTT256_types::NTTState c$case_alt_0;
   NTT256_types::NTTState c$case_alt_1;
   NTT256_types::NTTState c$case_alt_2;
   NTT256_types::NTTState c$case_alt_3;
-  NTT256_types::NTTState c$case_alt_4;
-  NTT256_types::NTTState result_13;
-  logic [5:0] c$case_alt_5;
-  logic [5:0] result_14;
+  NTT256_types::NTTState result_4;
+  logic [5:0] c$case_alt_4;
+  logic [5:0] result_5;
   NTT256_types::Tuple10 c$nttNextState_$j_tupIn;
   logic valid;
   NTT256_types::array_of_256_logic_vector_23 stateInput1;
-  logic [4:0] stateUnloadRow1;
-  logic [4:0] stateLoadRow1;
+  logic [2:0] stateUnloadRow1;
+  logic [2:0] stateLoadRow1;
   logic [5:0] stateBase1;
-  logic [5:0] stateIssue1;
+  logic [3:0] stateIssue1;
   logic [2:0] stateStage1;
   logic stateDone1;
   logic [2:0] eta1;
-  NTT256_types::array_of_32_array_of_4_logic_vector_23 c$nttNextState_$j_tupIn_app_arg;
-  NTT256_types::array_of_32_array_of_4_logic_vector_23 c$nttNextState_$j_tupIn_app_arg_0;
-  NTT256_types::Tuple2_1 ds3;
+  NTT256_types::array_of_8_array_of_16_logic_vector_23 c$nttNextState_$j_tupIn_app_arg;
+  NTT256_types::array_of_8_array_of_16_logic_vector_23 c$nttNextState_$j_tupIn_app_arg_0;
+  NTT256_types::Tuple2_0 ds3;
   logic signed [63:0] c$nttNextState_$j_tupIn_app_arg_1;
-  logic [4:0] unloadRow;
-  NTT256_types::array_of_8_logic_vector_23 result_15;
-  NTT256_types::array_of_8_logic_vector_30 c$memoryOutputs_case_alt;
-  NTT256_types::array_of_8_logic_vector_30 result_16;
-  logic [5:0] row;
-  NTT256_types::array_of_8_logic_vector_30 result_17;
-  NTT256_types::array_of_2_Tuple2_0 c$computeCommands_app_arg;
-  NTT256_types::array_of_8_logic_vector_30 result_18;
-  logic [5:0] physicalMemoryRow;
-  logic signed [63:0] c$physicalMemoryRow_app_arg;
-  NTT256_types::array_of_8_logic_vector_6 c$memoryOutputs_case_alt_0;
-  logic [5:0] value_1;
-  logic signed [63:0] c$app_arg_9;
-  logic signed [63:0] c$app_arg_10;
-  logic [5:0] result_19;
-  logic signed [63:0] c$memoryOutputs_app_arg;
-  NTT256_types::Tuple2_2 c$stateSignal_app_arg = {1'b0,5'd0};
+  logic [2:0] unloadRow;
+  NTT256_types::Tuple2_1 c$stateSignal_app_arg = {1'b0,3'd0};
   logic c$stateSignal_case_alt;
-  logic signed [63:0] c$stateSignal_case_scrut;
-  NTT256_types::CoeffControl writeControlSignal = {1'b0
-,3'd0
-,6'd0
-,{NTT256_types::array_of_8_logic_vector_6_to_lv('{0: 6'd0
-                                                 ,1: 6'd0
-                                                 ,2: 6'd0
-                                                 ,3: 6'd0
-                                                 ,4: 6'd0
-                                                 ,5: 6'd0
-                                                 ,6: 6'd0
-                                                 ,7: 6'd0})}
-,1'b0
-,1'b0
-,6'd0
-,1'b0};
   NTT256_types::CoeffControl c$writeControlSignal_app_arg = {1'b0
 ,3'd0
-,6'd0
-,{NTT256_types::array_of_8_logic_vector_6_to_lv('{0: 6'd0
-                                                 ,1: 6'd0
-                                                 ,2: 6'd0
-                                                 ,3: 6'd0
-                                                 ,4: 6'd0
-                                                 ,5: 6'd0
-                                                 ,6: 6'd0
-                                                 ,7: 6'd0})}
+,4'd0
+,{NTT256_types::array_of_32_logic_vector_4_to_lv('{0: 4'd0
+                                                  ,1: 4'd0
+                                                  ,2: 4'd0
+                                                  ,3: 4'd0
+                                                  ,4: 4'd0
+                                                  ,5: 4'd0
+                                                  ,6: 4'd0
+                                                  ,7: 4'd0
+                                                  ,8: 4'd0
+                                                  ,9: 4'd0
+                                                  ,10: 4'd0
+                                                  ,11: 4'd0
+                                                  ,12: 4'd0
+                                                  ,13: 4'd0
+                                                  ,14: 4'd0
+                                                  ,15: 4'd0
+                                                  ,16: 4'd0
+                                                  ,17: 4'd0
+                                                  ,18: 4'd0
+                                                  ,19: 4'd0
+                                                  ,20: 4'd0
+                                                  ,21: 4'd0
+                                                  ,22: 4'd0
+                                                  ,23: 4'd0
+                                                  ,24: 4'd0
+                                                  ,25: 4'd0
+                                                  ,26: 4'd0
+                                                  ,27: 4'd0
+                                                  ,28: 4'd0
+                                                  ,29: 4'd0
+                                                  ,30: 4'd0
+                                                  ,31: 4'd0})}
 ,1'b0
 ,1'b0
-,6'd0
+,4'd0
 ,1'b0};
   NTT256_types::CoeffControl c$writeControlSignal_app_arg_0 = {1'b0
 ,3'd0
-,6'd0
-,{NTT256_types::array_of_8_logic_vector_6_to_lv('{0: 6'd0
-                                                 ,1: 6'd0
-                                                 ,2: 6'd0
-                                                 ,3: 6'd0
-                                                 ,4: 6'd0
-                                                 ,5: 6'd0
-                                                 ,6: 6'd0
-                                                 ,7: 6'd0})}
+,4'd0
+,{NTT256_types::array_of_32_logic_vector_4_to_lv('{0: 4'd0
+                                                  ,1: 4'd0
+                                                  ,2: 4'd0
+                                                  ,3: 4'd0
+                                                  ,4: 4'd0
+                                                  ,5: 4'd0
+                                                  ,6: 4'd0
+                                                  ,7: 4'd0
+                                                  ,8: 4'd0
+                                                  ,9: 4'd0
+                                                  ,10: 4'd0
+                                                  ,11: 4'd0
+                                                  ,12: 4'd0
+                                                  ,13: 4'd0
+                                                  ,14: 4'd0
+                                                  ,15: 4'd0
+                                                  ,16: 4'd0
+                                                  ,17: 4'd0
+                                                  ,18: 4'd0
+                                                  ,19: 4'd0
+                                                  ,20: 4'd0
+                                                  ,21: 4'd0
+                                                  ,22: 4'd0
+                                                  ,23: 4'd0
+                                                  ,24: 4'd0
+                                                  ,25: 4'd0
+                                                  ,26: 4'd0
+                                                  ,27: 4'd0
+                                                  ,28: 4'd0
+                                                  ,29: 4'd0
+                                                  ,30: 4'd0
+                                                  ,31: 4'd0})}
 ,1'b0
 ,1'b0
-,6'd0
+,4'd0
 ,1'b0};
   NTT256_types::CoeffControl c$writeControlSignal_app_arg_1 = {1'b0
 ,3'd0
-,6'd0
-,{NTT256_types::array_of_8_logic_vector_6_to_lv('{0: 6'd0
-                                                 ,1: 6'd0
-                                                 ,2: 6'd0
-                                                 ,3: 6'd0
-                                                 ,4: 6'd0
-                                                 ,5: 6'd0
-                                                 ,6: 6'd0
-                                                 ,7: 6'd0})}
+,4'd0
+,{NTT256_types::array_of_32_logic_vector_4_to_lv('{0: 4'd0
+                                                  ,1: 4'd0
+                                                  ,2: 4'd0
+                                                  ,3: 4'd0
+                                                  ,4: 4'd0
+                                                  ,5: 4'd0
+                                                  ,6: 4'd0
+                                                  ,7: 4'd0
+                                                  ,8: 4'd0
+                                                  ,9: 4'd0
+                                                  ,10: 4'd0
+                                                  ,11: 4'd0
+                                                  ,12: 4'd0
+                                                  ,13: 4'd0
+                                                  ,14: 4'd0
+                                                  ,15: 4'd0
+                                                  ,16: 4'd0
+                                                  ,17: 4'd0
+                                                  ,18: 4'd0
+                                                  ,19: 4'd0
+                                                  ,20: 4'd0
+                                                  ,21: 4'd0
+                                                  ,22: 4'd0
+                                                  ,23: 4'd0
+                                                  ,24: 4'd0
+                                                  ,25: 4'd0
+                                                  ,26: 4'd0
+                                                  ,27: 4'd0
+                                                  ,28: 4'd0
+                                                  ,29: 4'd0
+                                                  ,30: 4'd0
+                                                  ,31: 4'd0})}
 ,1'b0
 ,1'b0
-,6'd0
+,4'd0
 ,1'b0};
   NTT256_types::CoeffControl c$writeControlSignal_app_arg_2 = {1'b0
 ,3'd0
-,6'd0
-,{NTT256_types::array_of_8_logic_vector_6_to_lv('{0: 6'd0
-                                                 ,1: 6'd0
-                                                 ,2: 6'd0
-                                                 ,3: 6'd0
-                                                 ,4: 6'd0
-                                                 ,5: 6'd0
-                                                 ,6: 6'd0
-                                                 ,7: 6'd0})}
+,4'd0
+,{NTT256_types::array_of_32_logic_vector_4_to_lv('{0: 4'd0
+                                                  ,1: 4'd0
+                                                  ,2: 4'd0
+                                                  ,3: 4'd0
+                                                  ,4: 4'd0
+                                                  ,5: 4'd0
+                                                  ,6: 4'd0
+                                                  ,7: 4'd0
+                                                  ,8: 4'd0
+                                                  ,9: 4'd0
+                                                  ,10: 4'd0
+                                                  ,11: 4'd0
+                                                  ,12: 4'd0
+                                                  ,13: 4'd0
+                                                  ,14: 4'd0
+                                                  ,15: 4'd0
+                                                  ,16: 4'd0
+                                                  ,17: 4'd0
+                                                  ,18: 4'd0
+                                                  ,19: 4'd0
+                                                  ,20: 4'd0
+                                                  ,21: 4'd0
+                                                  ,22: 4'd0
+                                                  ,23: 4'd0
+                                                  ,24: 4'd0
+                                                  ,25: 4'd0
+                                                  ,26: 4'd0
+                                                  ,27: 4'd0
+                                                  ,28: 4'd0
+                                                  ,29: 4'd0
+                                                  ,30: 4'd0
+                                                  ,31: 4'd0})}
 ,1'b0
 ,1'b0
-,6'd0
+,4'd0
 ,1'b0};
   NTT256_types::CoeffControl c$writeControlSignal_app_arg_3 = {1'b0
 ,3'd0
-,6'd0
-,{NTT256_types::array_of_8_logic_vector_6_to_lv('{0: 6'd0
-                                                 ,1: 6'd0
-                                                 ,2: 6'd0
-                                                 ,3: 6'd0
-                                                 ,4: 6'd0
-                                                 ,5: 6'd0
-                                                 ,6: 6'd0
-                                                 ,7: 6'd0})}
+,4'd0
+,{NTT256_types::array_of_32_logic_vector_4_to_lv('{0: 4'd0
+                                                  ,1: 4'd0
+                                                  ,2: 4'd0
+                                                  ,3: 4'd0
+                                                  ,4: 4'd0
+                                                  ,5: 4'd0
+                                                  ,6: 4'd0
+                                                  ,7: 4'd0
+                                                  ,8: 4'd0
+                                                  ,9: 4'd0
+                                                  ,10: 4'd0
+                                                  ,11: 4'd0
+                                                  ,12: 4'd0
+                                                  ,13: 4'd0
+                                                  ,14: 4'd0
+                                                  ,15: 4'd0
+                                                  ,16: 4'd0
+                                                  ,17: 4'd0
+                                                  ,18: 4'd0
+                                                  ,19: 4'd0
+                                                  ,20: 4'd0
+                                                  ,21: 4'd0
+                                                  ,22: 4'd0
+                                                  ,23: 4'd0
+                                                  ,24: 4'd0
+                                                  ,25: 4'd0
+                                                  ,26: 4'd0
+                                                  ,27: 4'd0
+                                                  ,28: 4'd0
+                                                  ,29: 4'd0
+                                                  ,30: 4'd0
+                                                  ,31: 4'd0})}
 ,1'b0
 ,1'b0
-,6'd0
+,4'd0
 ,1'b0};
   NTT256_types::CoeffControl c$writeControlSignal_app_arg_4 = {1'b0
 ,3'd0
-,6'd0
-,{NTT256_types::array_of_8_logic_vector_6_to_lv('{0: 6'd0
-                                                 ,1: 6'd0
-                                                 ,2: 6'd0
-                                                 ,3: 6'd0
-                                                 ,4: 6'd0
-                                                 ,5: 6'd0
-                                                 ,6: 6'd0
-                                                 ,7: 6'd0})}
+,4'd0
+,{NTT256_types::array_of_32_logic_vector_4_to_lv('{0: 4'd0
+                                                  ,1: 4'd0
+                                                  ,2: 4'd0
+                                                  ,3: 4'd0
+                                                  ,4: 4'd0
+                                                  ,5: 4'd0
+                                                  ,6: 4'd0
+                                                  ,7: 4'd0
+                                                  ,8: 4'd0
+                                                  ,9: 4'd0
+                                                  ,10: 4'd0
+                                                  ,11: 4'd0
+                                                  ,12: 4'd0
+                                                  ,13: 4'd0
+                                                  ,14: 4'd0
+                                                  ,15: 4'd0
+                                                  ,16: 4'd0
+                                                  ,17: 4'd0
+                                                  ,18: 4'd0
+                                                  ,19: 4'd0
+                                                  ,20: 4'd0
+                                                  ,21: 4'd0
+                                                  ,22: 4'd0
+                                                  ,23: 4'd0
+                                                  ,24: 4'd0
+                                                  ,25: 4'd0
+                                                  ,26: 4'd0
+                                                  ,27: 4'd0
+                                                  ,28: 4'd0
+                                                  ,29: 4'd0
+                                                  ,30: 4'd0
+                                                  ,31: 4'd0})}
 ,1'b0
 ,1'b0
-,6'd0
+,4'd0
 ,1'b0};
   NTT256_types::CoeffControl c$writeControlSignal_app_arg_5 = {1'b0
 ,3'd0
-,6'd0
-,{NTT256_types::array_of_8_logic_vector_6_to_lv('{0: 6'd0
-                                                 ,1: 6'd0
-                                                 ,2: 6'd0
-                                                 ,3: 6'd0
-                                                 ,4: 6'd0
-                                                 ,5: 6'd0
-                                                 ,6: 6'd0
-                                                 ,7: 6'd0})}
+,4'd0
+,{NTT256_types::array_of_32_logic_vector_4_to_lv('{0: 4'd0
+                                                  ,1: 4'd0
+                                                  ,2: 4'd0
+                                                  ,3: 4'd0
+                                                  ,4: 4'd0
+                                                  ,5: 4'd0
+                                                  ,6: 4'd0
+                                                  ,7: 4'd0
+                                                  ,8: 4'd0
+                                                  ,9: 4'd0
+                                                  ,10: 4'd0
+                                                  ,11: 4'd0
+                                                  ,12: 4'd0
+                                                  ,13: 4'd0
+                                                  ,14: 4'd0
+                                                  ,15: 4'd0
+                                                  ,16: 4'd0
+                                                  ,17: 4'd0
+                                                  ,18: 4'd0
+                                                  ,19: 4'd0
+                                                  ,20: 4'd0
+                                                  ,21: 4'd0
+                                                  ,22: 4'd0
+                                                  ,23: 4'd0
+                                                  ,24: 4'd0
+                                                  ,25: 4'd0
+                                                  ,26: 4'd0
+                                                  ,27: 4'd0
+                                                  ,28: 4'd0
+                                                  ,29: 4'd0
+                                                  ,30: 4'd0
+                                                  ,31: 4'd0})}
 ,1'b0
 ,1'b0
-,6'd0
+,4'd0
 ,1'b0};
   NTT256_types::CoeffControl c$writeControlSignal_app_arg_6 = {1'b0
 ,3'd0
-,6'd0
-,{NTT256_types::array_of_8_logic_vector_6_to_lv('{0: 6'd0
-                                                 ,1: 6'd0
-                                                 ,2: 6'd0
-                                                 ,3: 6'd0
-                                                 ,4: 6'd0
-                                                 ,5: 6'd0
-                                                 ,6: 6'd0
-                                                 ,7: 6'd0})}
+,4'd0
+,{NTT256_types::array_of_32_logic_vector_4_to_lv('{0: 4'd0
+                                                  ,1: 4'd0
+                                                  ,2: 4'd0
+                                                  ,3: 4'd0
+                                                  ,4: 4'd0
+                                                  ,5: 4'd0
+                                                  ,6: 4'd0
+                                                  ,7: 4'd0
+                                                  ,8: 4'd0
+                                                  ,9: 4'd0
+                                                  ,10: 4'd0
+                                                  ,11: 4'd0
+                                                  ,12: 4'd0
+                                                  ,13: 4'd0
+                                                  ,14: 4'd0
+                                                  ,15: 4'd0
+                                                  ,16: 4'd0
+                                                  ,17: 4'd0
+                                                  ,18: 4'd0
+                                                  ,19: 4'd0
+                                                  ,20: 4'd0
+                                                  ,21: 4'd0
+                                                  ,22: 4'd0
+                                                  ,23: 4'd0
+                                                  ,24: 4'd0
+                                                  ,25: 4'd0
+                                                  ,26: 4'd0
+                                                  ,27: 4'd0
+                                                  ,28: 4'd0
+                                                  ,29: 4'd0
+                                                  ,30: 4'd0
+                                                  ,31: 4'd0})}
 ,1'b0
 ,1'b0
-,6'd0
+,4'd0
 ,1'b0};
   NTT256_types::CoeffControl c$writeControlSignal_app_arg_7 = {1'b0
 ,3'd0
-,6'd0
-,{NTT256_types::array_of_8_logic_vector_6_to_lv('{0: 6'd0
-                                                 ,1: 6'd0
-                                                 ,2: 6'd0
-                                                 ,3: 6'd0
-                                                 ,4: 6'd0
-                                                 ,5: 6'd0
-                                                 ,6: 6'd0
-                                                 ,7: 6'd0})}
+,4'd0
+,{NTT256_types::array_of_32_logic_vector_4_to_lv('{0: 4'd0
+                                                  ,1: 4'd0
+                                                  ,2: 4'd0
+                                                  ,3: 4'd0
+                                                  ,4: 4'd0
+                                                  ,5: 4'd0
+                                                  ,6: 4'd0
+                                                  ,7: 4'd0
+                                                  ,8: 4'd0
+                                                  ,9: 4'd0
+                                                  ,10: 4'd0
+                                                  ,11: 4'd0
+                                                  ,12: 4'd0
+                                                  ,13: 4'd0
+                                                  ,14: 4'd0
+                                                  ,15: 4'd0
+                                                  ,16: 4'd0
+                                                  ,17: 4'd0
+                                                  ,18: 4'd0
+                                                  ,19: 4'd0
+                                                  ,20: 4'd0
+                                                  ,21: 4'd0
+                                                  ,22: 4'd0
+                                                  ,23: 4'd0
+                                                  ,24: 4'd0
+                                                  ,25: 4'd0
+                                                  ,26: 4'd0
+                                                  ,27: 4'd0
+                                                  ,28: 4'd0
+                                                  ,29: 4'd0
+                                                  ,30: 4'd0
+                                                  ,31: 4'd0})}
 ,1'b0
 ,1'b0
-,6'd0
+,4'd0
 ,1'b0};
   NTT256_types::CoeffControl c$writeControlSignal_app_arg_8 = {1'b0
 ,3'd0
-,6'd0
-,{NTT256_types::array_of_8_logic_vector_6_to_lv('{0: 6'd0
-                                                 ,1: 6'd0
-                                                 ,2: 6'd0
-                                                 ,3: 6'd0
-                                                 ,4: 6'd0
-                                                 ,5: 6'd0
-                                                 ,6: 6'd0
-                                                 ,7: 6'd0})}
+,4'd0
+,{NTT256_types::array_of_32_logic_vector_4_to_lv('{0: 4'd0
+                                                  ,1: 4'd0
+                                                  ,2: 4'd0
+                                                  ,3: 4'd0
+                                                  ,4: 4'd0
+                                                  ,5: 4'd0
+                                                  ,6: 4'd0
+                                                  ,7: 4'd0
+                                                  ,8: 4'd0
+                                                  ,9: 4'd0
+                                                  ,10: 4'd0
+                                                  ,11: 4'd0
+                                                  ,12: 4'd0
+                                                  ,13: 4'd0
+                                                  ,14: 4'd0
+                                                  ,15: 4'd0
+                                                  ,16: 4'd0
+                                                  ,17: 4'd0
+                                                  ,18: 4'd0
+                                                  ,19: 4'd0
+                                                  ,20: 4'd0
+                                                  ,21: 4'd0
+                                                  ,22: 4'd0
+                                                  ,23: 4'd0
+                                                  ,24: 4'd0
+                                                  ,25: 4'd0
+                                                  ,26: 4'd0
+                                                  ,27: 4'd0
+                                                  ,28: 4'd0
+                                                  ,29: 4'd0
+                                                  ,30: 4'd0
+                                                  ,31: 4'd0})}
 ,1'b0
 ,1'b0
-,6'd0
+,4'd0
 ,1'b0};
+  NTT256_types::CoeffControl c$writeControlSignal_app_arg_9 = {1'b0
+,3'd0
+,4'd0
+,{NTT256_types::array_of_32_logic_vector_4_to_lv('{0: 4'd0
+                                                  ,1: 4'd0
+                                                  ,2: 4'd0
+                                                  ,3: 4'd0
+                                                  ,4: 4'd0
+                                                  ,5: 4'd0
+                                                  ,6: 4'd0
+                                                  ,7: 4'd0
+                                                  ,8: 4'd0
+                                                  ,9: 4'd0
+                                                  ,10: 4'd0
+                                                  ,11: 4'd0
+                                                  ,12: 4'd0
+                                                  ,13: 4'd0
+                                                  ,14: 4'd0
+                                                  ,15: 4'd0
+                                                  ,16: 4'd0
+                                                  ,17: 4'd0
+                                                  ,18: 4'd0
+                                                  ,19: 4'd0
+                                                  ,20: 4'd0
+                                                  ,21: 4'd0
+                                                  ,22: 4'd0
+                                                  ,23: 4'd0
+                                                  ,24: 4'd0
+                                                  ,25: 4'd0
+                                                  ,26: 4'd0
+                                                  ,27: 4'd0
+                                                  ,28: 4'd0
+                                                  ,29: 4'd0
+                                                  ,30: 4'd0
+                                                  ,31: 4'd0})}
+,1'b0
+,1'b0
+,4'd0
+,1'b0};
+  logic signed [63:0] c$inputBase_case_alt;
+  NTT256_types::array_of_8_logic_vector_8 result_6;
+  logic [7:0] inputBase;
+  NTT256_types::array_of_8_logic_vector_8 result_7;
+  NTT256_types::array_of_8_logic_vector_23 result_8;
+  NTT256_types::array_of_8_logic_vector_23 c$zipWith_arg5;
+  NTT256_types::array_of_8_logic_vector_23 c$zipWith_arg5_0;
+  NTT256_types::array_of_8_Tuple2_2 result_9;
+  NTT256_types::array_of_8_Tuple3 result_10;
+  NTT256_types::array_of_4_array_of_8_logic_vector_23 ramBanks;
+  NTT256_types::array_of_8_Tuple3 result_11;
+  NTT256_types::array_of_8_Tuple3 c$x_app_arg = '{0: {23'd0,23'd0,23'd0}
+ ,1: {23'd0,23'd0,23'd0}
+ ,2: {23'd0,23'd0,23'd0}
+ ,3: {23'd0,23'd0,23'd0}
+ ,4: {23'd0,23'd0,23'd0}
+ ,5: {23'd0,23'd0,23'd0}
+ ,6: {23'd0,23'd0,23'd0}
+ ,7: {23'd0,23'd0,23'd0}};
+  NTT256_types::array_of_8_Tuple2_2 c$ds1_app_arg;
+  NTT256_types::array_of_32_logic_vector_28 result_12;
+  NTT256_types::array_of_32_logic_vector_23 result_13;
+  NTT256_types::array_of_32_logic_vector_28 load;
+  NTT256_types::array_of_32_logic_vector_28 result_14;
+  logic [3:0] row;
+  NTT256_types::array_of_32_logic_vector_28 result_15;
   NTT256_types::CoeffControl readControlReg = {1'b0
 ,3'd0
-,6'd0
-,{NTT256_types::array_of_8_logic_vector_6_to_lv('{0: 6'd0
-                                                 ,1: 6'd0
-                                                 ,2: 6'd0
-                                                 ,3: 6'd0
-                                                 ,4: 6'd0
-                                                 ,5: 6'd0
-                                                 ,6: 6'd0
-                                                 ,7: 6'd0})}
+,4'd0
+,{NTT256_types::array_of_32_logic_vector_4_to_lv('{0: 4'd0
+                                                  ,1: 4'd0
+                                                  ,2: 4'd0
+                                                  ,3: 4'd0
+                                                  ,4: 4'd0
+                                                  ,5: 4'd0
+                                                  ,6: 4'd0
+                                                  ,7: 4'd0
+                                                  ,8: 4'd0
+                                                  ,9: 4'd0
+                                                  ,10: 4'd0
+                                                  ,11: 4'd0
+                                                  ,12: 4'd0
+                                                  ,13: 4'd0
+                                                  ,14: 4'd0
+                                                  ,15: 4'd0
+                                                  ,16: 4'd0
+                                                  ,17: 4'd0
+                                                  ,18: 4'd0
+                                                  ,19: 4'd0
+                                                  ,20: 4'd0
+                                                  ,21: 4'd0
+                                                  ,22: 4'd0
+                                                  ,23: 4'd0
+                                                  ,24: 4'd0
+                                                  ,25: 4'd0
+                                                  ,26: 4'd0
+                                                  ,27: 4'd0
+                                                  ,28: 4'd0
+                                                  ,29: 4'd0
+                                                  ,30: 4'd0
+                                                  ,31: 4'd0})}
 ,1'b0
 ,1'b0
-,6'd0
+,4'd0
 ,1'b0};
+  NTT256_types::CoeffControl writeControlSignal = {1'b0
+,3'd0
+,4'd0
+,{NTT256_types::array_of_32_logic_vector_4_to_lv('{0: 4'd0
+                                                  ,1: 4'd0
+                                                  ,2: 4'd0
+                                                  ,3: 4'd0
+                                                  ,4: 4'd0
+                                                  ,5: 4'd0
+                                                  ,6: 4'd0
+                                                  ,7: 4'd0
+                                                  ,8: 4'd0
+                                                  ,9: 4'd0
+                                                  ,10: 4'd0
+                                                  ,11: 4'd0
+                                                  ,12: 4'd0
+                                                  ,13: 4'd0
+                                                  ,14: 4'd0
+                                                  ,15: 4'd0
+                                                  ,16: 4'd0
+                                                  ,17: 4'd0
+                                                  ,18: 4'd0
+                                                  ,19: 4'd0
+                                                  ,20: 4'd0
+                                                  ,21: 4'd0
+                                                  ,22: 4'd0
+                                                  ,23: 4'd0
+                                                  ,24: 4'd0
+                                                  ,25: 4'd0
+                                                  ,26: 4'd0
+                                                  ,27: 4'd0
+                                                  ,28: 4'd0
+                                                  ,29: 4'd0
+                                                  ,30: 4'd0
+                                                  ,31: 4'd0})}
+,1'b0
+,1'b0
+,4'd0
+,1'b0};
+  logic [896:0] c$ds_case_alt;
+  NTT256_types::array_of_32_logic_vector_28 result_16;
+  logic [3:0] physicalMemoryRow;
+  logic signed [63:0] c$physicalMemoryRow_app_arg;
+  logic signed [63:0] c$ds_case_scrut;
+  NTT256_types::array_of_32_logic_vector_4 c$ds_case_alt_0;
+  logic [5:0] value;
+  logic signed [63:0] c$app_arg_1;
+  logic signed [63:0] c$app_arg_2;
+  logic [3:0] result_17;
+  logic signed [63:0] c$ds_app_arg;
+  logic [7:0] issueWide;
+  logic [5:0] value_0;
+  logic signed [63:0] c$app_arg_3;
+  logic signed [63:0] c$app_arg_4;
+  logic [3:0] result_18;
+  logic signed [63:0] c$app_arg_5;
+  logic signed [63:0] c$app_arg_6;
+  logic [5:0] c$case_alt_5;
+  logic [5:0] result_19;
+  logic [5:0] value_1;
+  logic signed [63:0] c$app_arg_7;
+  logic signed [63:0] c$app_arg_8;
+  logic [3:0] result_20;
+  logic signed [63:0] c$app_arg_9;
+  logic signed [63:0] c$app_arg_10;
+  logic signed [63:0] c$issueWide_app_arg;
+  logic c$controlSignal_case_alt;
   NTT256_types::array_of_256_logic_vector_23 poly_0;
-  NTT256_types::array_of_32_array_of_4_logic_vector_23 c$vec;
-  NTT256_types::array_of_32_array_of_4_logic_vector_23 c$vec_0;
-  logic [5:0] c$i_14;
-  NTT256_types::array_of_2_signed_64 c$vec_1;
-  logic [5:0] c$i_47;
-  logic [4:0] c$i_49;
-  logic [7:0] c$i_51;
-  logic [5:0] c$i_58;
-  logic [4:0] c$i_60;
-  logic [7:0] c$i_61;
-  logic [5:0] c$i_62;
-  logic [2:0] result_selection_9;
-  logic [2:0] c$memoryOutputs_case_alt_selection_1;
-  NTT256_types::array_of_8_logic_vector_30 c$vec_2;
-  NTT256_types::array_of_2_Tuple3 c$vec_3;
-  NTT256_types::array_of_8_logic_vector_30 c$vec_5;
-  logic [4:0] c$i_1215;
-  logic [2:0] c$memoryOutputs_case_alt_selection_4;
-  logic [5:0] c$i_1217;
-  logic [4:0] c$i_1219;
+  NTT256_types::array_of_8_array_of_16_logic_vector_23 c$vec;
+  NTT256_types::array_of_8_array_of_16_logic_vector_23 c$vec_0;
+  logic [2:0] result_selection_1;
+  logic [3:0] c$i_1828;
+  NTT256_types::array_of_8_signed_64 c$vec_1;
+  NTT256_types::array_of_8_Tuple3 c$vec_2;
+  NTT256_types::array_of_32_logic_vector_28 c$vec_3;
+  logic [7:0] c$bv_39;
+  NTT256_types::array_of_32_logic_vector_28 c$vec_5;
+  logic [2:0] c$i_2151;
   logic [2:0] c$dtt_rhs_4;
-  logic [7:0] c$bv_38;
+  logic [2:0] c$ds_case_alt_selection_2;
+  logic [5:0] c$i_2153;
+  logic [2:0] c$i_2155;
+  logic [5:0] c$i_2157;
+  logic [2:0] c$i_2159;
+  logic [7:0] c$i_2161;
+  logic [5:0] c$i_2168;
+  logic [2:0] c$i_2170;
+  logic [7:0] c$i_2171;
+  logic [3:0] c$i_2172;
   NTT256_types::Tuple2_3 result_0;
   NTT256_types::array_of_256_logic_vector_23 result_1;
 
@@ -819,287 +1153,27 @@ module NTT256
   assign result_0 = {stateSignal.NTTState_sel1
                     ,{NTT256_types::array_of_256_logic_vector_23_to_lv(NTT256_types::array_of_256_logic_vector_23_from_lv({{NTT256_types::array_of_128_logic_vector_23_to_lv(c$app_arg_0)},{NTT256_types::array_of_128_logic_vector_23_to_lv(c$app_arg)}}))}};
 
-  assign c$vec = NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(stateSignal.NTTState_sel9);
+  assign c$vec = NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(stateSignal.NTTState_sel9);
 
   // concat begin
   genvar n;
   generate
     for (n=0; n < $size(c$vec); n = n + 1) begin : concat
-      assign c$app_arg[n*4 : n*4+(4-1)] = NTT256_types::array_of_4_logic_vector_23_from_lv(c$vec[n]);
+      assign c$app_arg[n*16 : n*16+(16-1)] = NTT256_types::array_of_16_logic_vector_23_from_lv(c$vec[n]);
     end
   endgenerate
   // concat end
 
-  assign c$vec_0 = NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(stateSignal.NTTState_sel8);
+  assign c$vec_0 = NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(stateSignal.NTTState_sel8);
 
   // concat begin
   genvar n_0;
   generate
     for (n_0=0; n_0 < $size(c$vec_0); n_0 = n_0 + 1) begin : concat_0
-      assign c$app_arg_0[n_0*4 : n_0*4+(4-1)] = NTT256_types::array_of_4_logic_vector_23_from_lv(c$vec_0[n_0]);
+      assign c$app_arg_0[n_0*16 : n_0*16+(16-1)] = NTT256_types::array_of_16_logic_vector_23_from_lv(c$vec_0[n_0]);
     end
   endgenerate
   // concat end
-
-  // register begin
-  always_ff @(posedge clk or  posedge  rst) begin : c$x_app_arg_register
-    if ( rst) begin
-      c$x_app_arg <= '{0: {23'd0,23'd0,23'd0},1: {23'd0,23'd0,23'd0}};
-    end else  if (en)  begin
-      c$x_app_arg <= result_5;
-    end
-  end
-  // register end
-
-  assign c$zipWith_arg5 = readControlReg.CoeffControl_sel4 ? (NTT256_types::array_of_2_logic_vector_23_from_lv(ramBanks[(64'sd3)])) : (NTT256_types::array_of_2_logic_vector_23_from_lv(ramBanks[(64'sd2)]));
-
-  assign c$zipWith_arg5_0 = readControlReg.CoeffControl_sel4 ? (NTT256_types::array_of_2_logic_vector_23_from_lv(ramBanks[(64'sd1)])) : (NTT256_types::array_of_2_logic_vector_23_from_lv(ramBanks[(64'sd0)]));
-
-  // zipWith begin
-  genvar n_1;
-  generate
-  for (n_1 = 0; n_1 < $size(result_3); n_1 = n_1 + 1) begin : zipWith
-    logic [22:0] zipWith_in1;
-    assign zipWith_in1 = c$zipWith_arg5[n_1];
-    logic [22:0] zipWith_in2;
-    assign zipWith_in2 = result_6[n_1];
-    NTT256_types::Tuple2_0 zipWith_out;
-    assign zipWith_out = {zipWith_in1,zipWith_in2};
-
-
-    assign result_3[n_1] = zipWith_out;
-  end
-  endgenerate
-  // zipWith end
-
-  // zipWith begin
-  genvar n_2;
-  generate
-  for (n_2 = 0; n_2 < $size(result_4); n_2 = n_2 + 1) begin : zipWith_0
-    logic [22:0] zipWith_in1_0;
-    assign zipWith_in1_0 = c$zipWith_arg5_0[n_2];
-    NTT256_types::Tuple2_0 zipWith_in2_0;
-    assign zipWith_in2_0 = result_3[n_2];
-    NTT256_types::Tuple3 zipWith_out_0;
-    logic [22:0] b1;
-    logic [22:0] c1;
-    NTT256_types::Tuple3 c$case_alt_6;
-    assign zipWith_out_0 = c$case_alt_6;
-
-    assign b1 = zipWith_in2_0.Tuple2_0_sel0;
-
-    assign c1 = zipWith_in2_0.Tuple2_0_sel1;
-
-    assign c$case_alt_6 = {zipWith_in1_0,b1,c1};
-
-
-    assign result_4[n_2] = zipWith_out_0;
-  end
-  endgenerate
-  // zipWith end
-
-  // unconcat begin
-  genvar n_3;
-  generate
-    for (n_3 = 0; n_3 < $size(ramBanks); n_3 = n_3 + 1) begin : unconcat
-      assign ramBanks[n_3] = {NTT256_types::array_of_2_logic_vector_23_to_lv(result_15[(n_3 * 2) : ((n_3 * 2) + 2 - 1)])};
-    end
-  endgenerate
-  // unconcat end
-
-  assign result_5 = (~ readControlReg.CoeffControl_sel0) ? ('{2 {{23'd0,23'd0,23'd0}}}) : result_4;
-
-  Component_NTT_topEntity_twiddleMemory Component_NTT_topEntity_twiddleMemory_result_6
-    ( .result (result_6)
-    , .c$x_bindCsr (clk)
-    , .c$x_bindCsr_0 (rst)
-    , .c$x_bindCsr_1 (en)
-    , .eta (result_8) );
-
-  assign c$i_14 = stateSignal.NTTState_sel3;
-
-  assign c$inputBase_case_alt = $unsigned({{(64-6) {1'b0}},c$i_14});
-
-  assign c$vec_1 = ('{2 {64'sd0}});
-
-  // imap begin
-  genvar n_4;
-  generate
-  for (n_4=0; n_4 < $size(result_7); n_4 = n_4 + 1) begin : imap
-    logic [0:0] i;
-    assign i = n_4;
-    logic signed [63:0] imap_in;
-    assign imap_in = $signed(c$vec_1[n_4]);
-    logic [7:0] imap_out;
-    logic [7:0] c$case_alt_7;
-    logic [7:0] result_20;
-    logic [7:0] c$case_alt_8;
-    logic signed [63:0] c$app_arg_13;
-    logic [7:0] c$case_alt_9;
-    logic signed [63:0] c$app_arg_14;
-    logic [7:0] c$case_alt_10;
-    logic signed [63:0] c$app_arg_15;
-    logic [7:0] c$case_alt_11;
-    logic signed [63:0] c$app_arg_16;
-    logic [7:0] c$case_alt_12;
-    logic signed [63:0] c$app_arg_17;
-    logic [7:0] c$case_alt_13;
-    logic signed [63:0] c$app_arg_18;
-    logic signed [63:0] c$app_arg_19;
-    logic [7:0] result_21;
-    logic [7:0] \c$rem#_out_app_arg ;
-    logic signed [63:0] \c$rem#_out_app_arg_0 ;
-    logic [7:0] \c$rem#_arg2 ;
-    logic [7:0] \c$rem#_arg2_case_alt ;
-    logic [7:0] \c$rem#_arg2_case_alt_0 ;
-    logic [7:0] \c$rem#_arg2_case_alt_1 ;
-    logic [7:0] \c$rem#_arg2_case_alt_2 ;
-    logic \c$rem#_arg2_case_scrut ;
-    logic \c$rem#_arg2_case_scrut_0 ;
-    logic \c$rem#_arg2_case_scrut_1 ;
-    logic \c$rem#_arg2_case_scrut_2 ;
-    logic \c$rem#_arg2_case_scrut_3 ;
-    logic [7:0] c$i_18;
-    logic [7:0] c$i_20;
-    logic [7:0] c$i_22;
-    logic [7:0] c$i_24;
-    logic [7:0] c$i_27;
-    logic [7:0] c$i_30;
-    logic [7:0] c$i_32;
-    assign imap_out = c$case_alt_7;
-
-    assign c$case_alt_7 = (stateSignal.NTTState_sel2 == 3'd0) ? 8'd1 : result_20;
-
-    assign result_20 = \c$rem#_arg2_case_scrut_3  ? ($unsigned(c$app_arg_13[0+:8])) : c$case_alt_8;
-
-    assign c$case_alt_8 = \c$rem#_arg2_case_scrut_2  ? ($unsigned(c$app_arg_14[0+:8])) : c$case_alt_9;
-
-    assign c$i_18 = (8'd2 + result_21);
-
-    assign c$app_arg_13 = $unsigned({{(64-8) {1'b0}},c$i_18});
-
-    assign c$case_alt_9 = \c$rem#_arg2_case_scrut_1  ? ($unsigned(c$app_arg_15[0+:8])) : c$case_alt_10;
-
-    assign c$i_20 = (8'd4 + result_21);
-
-    assign c$app_arg_14 = $unsigned({{(64-8) {1'b0}},c$i_20});
-
-    assign c$case_alt_10 = \c$rem#_arg2_case_scrut_0  ? ($unsigned(c$app_arg_16[0+:8])) : c$case_alt_11;
-
-    assign c$i_22 = (8'd8 + result_21);
-
-    assign c$app_arg_15 = $unsigned({{(64-8) {1'b0}},c$i_22});
-
-    assign c$case_alt_11 = \c$rem#_arg2_case_scrut  ? ($unsigned(c$app_arg_17[0+:8])) : c$case_alt_12;
-
-    assign c$i_24 = (8'd16 + result_21);
-
-    assign c$app_arg_16 = $unsigned({{(64-8) {1'b0}},c$i_24});
-
-    assign c$case_alt_12 = (stateSignal.NTTState_sel2 == 3'd6) ? ($unsigned(c$app_arg_18[0+:8])) : c$case_alt_13;
-
-    assign c$i_27 = (8'd32 + result_21);
-
-    assign c$app_arg_17 = $unsigned({{(64-8) {1'b0}},c$i_27});
-
-    assign c$case_alt_13 = (stateSignal.NTTState_sel2 == 3'd7) ? ($unsigned(c$app_arg_19[0+:8])) : ({8 {1'bx}});
-
-    assign c$i_30 = (8'd64 + result_21);
-
-    assign c$app_arg_18 = $unsigned({{(64-8) {1'b0}},c$i_30});
-
-    assign c$i_32 = (8'd128 + \c$rem#_out_app_arg );
-
-    assign c$app_arg_19 = $unsigned({{(64-8) {1'b0}},c$i_32});
-
-    assign result_21 = \c$rem#_out_app_arg  % \c$rem#_arg2 ;
-
-    assign \c$rem#_out_app_arg  = inputBase + ($unsigned(\c$rem#_out_app_arg_0 [0+:8]));
-
-    assign \c$rem#_out_app_arg_0  = $unsigned({{(64-1) {1'b0}},i});
-
-    assign \c$rem#_arg2  = \c$rem#_arg2_case_scrut_3  ? 8'd2 : \c$rem#_arg2_case_alt ;
-
-    assign \c$rem#_arg2_case_alt  = \c$rem#_arg2_case_scrut_2  ? 8'd4 : \c$rem#_arg2_case_alt_0 ;
-
-    assign \c$rem#_arg2_case_alt_0  = \c$rem#_arg2_case_scrut_1  ? 8'd8 : \c$rem#_arg2_case_alt_1 ;
-
-    assign \c$rem#_arg2_case_alt_1  = \c$rem#_arg2_case_scrut_0  ? 8'd16 : \c$rem#_arg2_case_alt_2 ;
-
-    assign \c$rem#_arg2_case_alt_2  = \c$rem#_arg2_case_scrut  ? 8'd32 : 8'd64;
-
-    assign \c$rem#_arg2_case_scrut  = stateSignal.NTTState_sel2 == 3'd5;
-
-    assign \c$rem#_arg2_case_scrut_0  = stateSignal.NTTState_sel2 == 3'd4;
-
-    assign \c$rem#_arg2_case_scrut_1  = stateSignal.NTTState_sel2 == 3'd3;
-
-    assign \c$rem#_arg2_case_scrut_2  = stateSignal.NTTState_sel2 == 3'd2;
-
-    assign \c$rem#_arg2_case_scrut_3  = stateSignal.NTTState_sel2 == 3'd1;
-
-
-    assign result_7[n_4] = imap_out;
-  end
-  endgenerate
-  // imap end
-
-  assign inputBase = ($unsigned(c$inputBase_case_alt[0+:8])) * 8'd2;
-
-  assign result_8 = (~ c$controlSignal_case_alt) ? ('{2 {8'd0}}) : result_7;
-
-  assign issueWide = $unsigned(c$issueWide_app_arg[0+:8]);
-
-  assign value = result_10 + ($unsigned(c$app_arg_3[0+:6]));
-
-  assign c$i_47 = (value - 6'd48);
-
-  assign c$app_arg_1 = $unsigned({{(64-6) {1'b0}},c$i_47});
-
-  assign c$app_arg_2 = $unsigned({{(64-6) {1'b0}},value});
-
-  assign result_9 = (value >= 6'd48) ? ($unsigned(c$app_arg_1[0+:6])) : ($unsigned(c$app_arg_2[0+:6]));
-
-  assign c$i_49 = ($unsigned(c$app_arg_4[0+:5]));
-
-  assign c$app_arg_3 = $unsigned({{(64-5) {1'b0}},c$i_49});
-
-  assign c$i_51 = (issueWide % 8'd32);
-
-  assign c$app_arg_4 = $unsigned({{(64-8) {1'b0}},c$i_51});
-
-  assign c$case_alt = (stateSignal.NTTState_sel4 == 6'd32) ? 6'd16 : 6'd0;
-
-  assign result_10 = (stateSignal.NTTState_sel4 == 6'd0) ? 6'd32 : c$case_alt;
-
-  assign value_0 = stateSignal.NTTState_sel4 + ($unsigned(c$app_arg_7[0+:6]));
-
-  assign c$i_58 = (value_0 - 6'd48);
-
-  assign c$app_arg_5 = $unsigned({{(64-6) {1'b0}},c$i_58});
-
-  assign c$app_arg_6 = $unsigned({{(64-6) {1'b0}},value_0});
-
-  assign result_11 = (value_0 >= 6'd48) ? ($unsigned(c$app_arg_5[0+:6])) : ($unsigned(c$app_arg_6[0+:6]));
-
-  assign c$i_60 = ($unsigned(c$app_arg_8[0+:5]));
-
-  assign c$app_arg_7 = $unsigned({{(64-5) {1'b0}},c$i_60});
-
-  assign c$i_61 = (issueWide >> (64'sd1));
-
-  assign c$app_arg_8 = $unsigned({{(64-8) {1'b0}},c$i_61});
-
-  assign c$i_62 = stateSignal.NTTState_sel3;
-
-  assign c$issueWide_app_arg = $unsigned({{(64-6) {1'b0}},c$i_62});
-
-  always_comb begin
-    case(c$stateSignal_case_scrut)
-      64'sd2 : c$controlSignal_case_alt = 1'b1;
-      default : c$controlSignal_case_alt = 1'b0;
-    endcase
-  end
 
   // register begin
   always_ff @(posedge clk or  posedge  rst) begin : stateSignal_register
@@ -1107,10 +1181,10 @@ module NTT256
       stateSignal <= {3'd0
   ,1'b0
   ,3'd0
+  ,4'd0
   ,6'd0
-  ,6'd0
-  ,5'd0
-  ,5'd0
+  ,3'd0
+  ,3'd0
   ,{NTT256_types::array_of_256_logic_vector_23_to_lv('{0: 23'd0
                                                       ,1: 23'd0
                                                       ,2: 23'd0
@@ -1367,293 +1441,322 @@ module NTT256
                                                       ,253: 23'd0
                                                       ,254: 23'd0
                                                       ,255: 23'd0})}
-  ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv('{0: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                     ,1: 23'd0
-                                                                                                                     ,2: 23'd0
-                                                                                                                     ,3: 23'd0})}
-                                                                ,1: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                     ,1: 23'd0
-                                                                                                                     ,2: 23'd0
-                                                                                                                     ,3: 23'd0})}
-                                                                ,2: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                     ,1: 23'd0
-                                                                                                                     ,2: 23'd0
-                                                                                                                     ,3: 23'd0})}
-                                                                ,3: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                     ,1: 23'd0
-                                                                                                                     ,2: 23'd0
-                                                                                                                     ,3: 23'd0})}
-                                                                ,4: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                     ,1: 23'd0
-                                                                                                                     ,2: 23'd0
-                                                                                                                     ,3: 23'd0})}
-                                                                ,5: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                     ,1: 23'd0
-                                                                                                                     ,2: 23'd0
-                                                                                                                     ,3: 23'd0})}
-                                                                ,6: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                     ,1: 23'd0
-                                                                                                                     ,2: 23'd0
-                                                                                                                     ,3: 23'd0})}
-                                                                ,7: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                     ,1: 23'd0
-                                                                                                                     ,2: 23'd0
-                                                                                                                     ,3: 23'd0})}
-                                                                ,8: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                     ,1: 23'd0
-                                                                                                                     ,2: 23'd0
-                                                                                                                     ,3: 23'd0})}
-                                                                ,9: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                     ,1: 23'd0
-                                                                                                                     ,2: 23'd0
-                                                                                                                     ,3: 23'd0})}
-                                                                ,10: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+  ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv('{0: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                       ,1: 23'd0
                                                                                                                       ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,11: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                      ,3: 23'd0
+                                                                                                                      ,4: 23'd0
+                                                                                                                      ,5: 23'd0
+                                                                                                                      ,6: 23'd0
+                                                                                                                      ,7: 23'd0
+                                                                                                                      ,8: 23'd0
+                                                                                                                      ,9: 23'd0
+                                                                                                                      ,10: 23'd0
+                                                                                                                      ,11: 23'd0
+                                                                                                                      ,12: 23'd0
+                                                                                                                      ,13: 23'd0
+                                                                                                                      ,14: 23'd0
+                                                                                                                      ,15: 23'd0})}
+                                                                ,1: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                       ,1: 23'd0
                                                                                                                       ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,12: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                      ,3: 23'd0
+                                                                                                                      ,4: 23'd0
+                                                                                                                      ,5: 23'd0
+                                                                                                                      ,6: 23'd0
+                                                                                                                      ,7: 23'd0
+                                                                                                                      ,8: 23'd0
+                                                                                                                      ,9: 23'd0
+                                                                                                                      ,10: 23'd0
+                                                                                                                      ,11: 23'd0
+                                                                                                                      ,12: 23'd0
+                                                                                                                      ,13: 23'd0
+                                                                                                                      ,14: 23'd0
+                                                                                                                      ,15: 23'd0})}
+                                                                ,2: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                       ,1: 23'd0
                                                                                                                       ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,13: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                      ,3: 23'd0
+                                                                                                                      ,4: 23'd0
+                                                                                                                      ,5: 23'd0
+                                                                                                                      ,6: 23'd0
+                                                                                                                      ,7: 23'd0
+                                                                                                                      ,8: 23'd0
+                                                                                                                      ,9: 23'd0
+                                                                                                                      ,10: 23'd0
+                                                                                                                      ,11: 23'd0
+                                                                                                                      ,12: 23'd0
+                                                                                                                      ,13: 23'd0
+                                                                                                                      ,14: 23'd0
+                                                                                                                      ,15: 23'd0})}
+                                                                ,3: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                       ,1: 23'd0
                                                                                                                       ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,14: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                      ,3: 23'd0
+                                                                                                                      ,4: 23'd0
+                                                                                                                      ,5: 23'd0
+                                                                                                                      ,6: 23'd0
+                                                                                                                      ,7: 23'd0
+                                                                                                                      ,8: 23'd0
+                                                                                                                      ,9: 23'd0
+                                                                                                                      ,10: 23'd0
+                                                                                                                      ,11: 23'd0
+                                                                                                                      ,12: 23'd0
+                                                                                                                      ,13: 23'd0
+                                                                                                                      ,14: 23'd0
+                                                                                                                      ,15: 23'd0})}
+                                                                ,4: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                       ,1: 23'd0
                                                                                                                       ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,15: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                      ,3: 23'd0
+                                                                                                                      ,4: 23'd0
+                                                                                                                      ,5: 23'd0
+                                                                                                                      ,6: 23'd0
+                                                                                                                      ,7: 23'd0
+                                                                                                                      ,8: 23'd0
+                                                                                                                      ,9: 23'd0
+                                                                                                                      ,10: 23'd0
+                                                                                                                      ,11: 23'd0
+                                                                                                                      ,12: 23'd0
+                                                                                                                      ,13: 23'd0
+                                                                                                                      ,14: 23'd0
+                                                                                                                      ,15: 23'd0})}
+                                                                ,5: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                       ,1: 23'd0
                                                                                                                       ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,16: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                      ,3: 23'd0
+                                                                                                                      ,4: 23'd0
+                                                                                                                      ,5: 23'd0
+                                                                                                                      ,6: 23'd0
+                                                                                                                      ,7: 23'd0
+                                                                                                                      ,8: 23'd0
+                                                                                                                      ,9: 23'd0
+                                                                                                                      ,10: 23'd0
+                                                                                                                      ,11: 23'd0
+                                                                                                                      ,12: 23'd0
+                                                                                                                      ,13: 23'd0
+                                                                                                                      ,14: 23'd0
+                                                                                                                      ,15: 23'd0})}
+                                                                ,6: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                       ,1: 23'd0
                                                                                                                       ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,17: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                      ,3: 23'd0
+                                                                                                                      ,4: 23'd0
+                                                                                                                      ,5: 23'd0
+                                                                                                                      ,6: 23'd0
+                                                                                                                      ,7: 23'd0
+                                                                                                                      ,8: 23'd0
+                                                                                                                      ,9: 23'd0
+                                                                                                                      ,10: 23'd0
+                                                                                                                      ,11: 23'd0
+                                                                                                                      ,12: 23'd0
+                                                                                                                      ,13: 23'd0
+                                                                                                                      ,14: 23'd0
+                                                                                                                      ,15: 23'd0})}
+                                                                ,7: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                       ,1: 23'd0
                                                                                                                       ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,18: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                      ,3: 23'd0
+                                                                                                                      ,4: 23'd0
+                                                                                                                      ,5: 23'd0
+                                                                                                                      ,6: 23'd0
+                                                                                                                      ,7: 23'd0
+                                                                                                                      ,8: 23'd0
+                                                                                                                      ,9: 23'd0
+                                                                                                                      ,10: 23'd0
+                                                                                                                      ,11: 23'd0
+                                                                                                                      ,12: 23'd0
+                                                                                                                      ,13: 23'd0
+                                                                                                                      ,14: 23'd0
+                                                                                                                      ,15: 23'd0})}})}
+  ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv('{0: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                       ,1: 23'd0
                                                                                                                       ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,19: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                      ,3: 23'd0
+                                                                                                                      ,4: 23'd0
+                                                                                                                      ,5: 23'd0
+                                                                                                                      ,6: 23'd0
+                                                                                                                      ,7: 23'd0
+                                                                                                                      ,8: 23'd0
+                                                                                                                      ,9: 23'd0
+                                                                                                                      ,10: 23'd0
+                                                                                                                      ,11: 23'd0
+                                                                                                                      ,12: 23'd0
+                                                                                                                      ,13: 23'd0
+                                                                                                                      ,14: 23'd0
+                                                                                                                      ,15: 23'd0})}
+                                                                ,1: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                       ,1: 23'd0
                                                                                                                       ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,20: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                      ,3: 23'd0
+                                                                                                                      ,4: 23'd0
+                                                                                                                      ,5: 23'd0
+                                                                                                                      ,6: 23'd0
+                                                                                                                      ,7: 23'd0
+                                                                                                                      ,8: 23'd0
+                                                                                                                      ,9: 23'd0
+                                                                                                                      ,10: 23'd0
+                                                                                                                      ,11: 23'd0
+                                                                                                                      ,12: 23'd0
+                                                                                                                      ,13: 23'd0
+                                                                                                                      ,14: 23'd0
+                                                                                                                      ,15: 23'd0})}
+                                                                ,2: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                       ,1: 23'd0
                                                                                                                       ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,21: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                      ,3: 23'd0
+                                                                                                                      ,4: 23'd0
+                                                                                                                      ,5: 23'd0
+                                                                                                                      ,6: 23'd0
+                                                                                                                      ,7: 23'd0
+                                                                                                                      ,8: 23'd0
+                                                                                                                      ,9: 23'd0
+                                                                                                                      ,10: 23'd0
+                                                                                                                      ,11: 23'd0
+                                                                                                                      ,12: 23'd0
+                                                                                                                      ,13: 23'd0
+                                                                                                                      ,14: 23'd0
+                                                                                                                      ,15: 23'd0})}
+                                                                ,3: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                       ,1: 23'd0
                                                                                                                       ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,22: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                      ,3: 23'd0
+                                                                                                                      ,4: 23'd0
+                                                                                                                      ,5: 23'd0
+                                                                                                                      ,6: 23'd0
+                                                                                                                      ,7: 23'd0
+                                                                                                                      ,8: 23'd0
+                                                                                                                      ,9: 23'd0
+                                                                                                                      ,10: 23'd0
+                                                                                                                      ,11: 23'd0
+                                                                                                                      ,12: 23'd0
+                                                                                                                      ,13: 23'd0
+                                                                                                                      ,14: 23'd0
+                                                                                                                      ,15: 23'd0})}
+                                                                ,4: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                       ,1: 23'd0
                                                                                                                       ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,23: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                      ,3: 23'd0
+                                                                                                                      ,4: 23'd0
+                                                                                                                      ,5: 23'd0
+                                                                                                                      ,6: 23'd0
+                                                                                                                      ,7: 23'd0
+                                                                                                                      ,8: 23'd0
+                                                                                                                      ,9: 23'd0
+                                                                                                                      ,10: 23'd0
+                                                                                                                      ,11: 23'd0
+                                                                                                                      ,12: 23'd0
+                                                                                                                      ,13: 23'd0
+                                                                                                                      ,14: 23'd0
+                                                                                                                      ,15: 23'd0})}
+                                                                ,5: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                       ,1: 23'd0
                                                                                                                       ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,24: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                      ,3: 23'd0
+                                                                                                                      ,4: 23'd0
+                                                                                                                      ,5: 23'd0
+                                                                                                                      ,6: 23'd0
+                                                                                                                      ,7: 23'd0
+                                                                                                                      ,8: 23'd0
+                                                                                                                      ,9: 23'd0
+                                                                                                                      ,10: 23'd0
+                                                                                                                      ,11: 23'd0
+                                                                                                                      ,12: 23'd0
+                                                                                                                      ,13: 23'd0
+                                                                                                                      ,14: 23'd0
+                                                                                                                      ,15: 23'd0})}
+                                                                ,6: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                       ,1: 23'd0
                                                                                                                       ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,25: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
+                                                                                                                      ,3: 23'd0
+                                                                                                                      ,4: 23'd0
+                                                                                                                      ,5: 23'd0
+                                                                                                                      ,6: 23'd0
+                                                                                                                      ,7: 23'd0
+                                                                                                                      ,8: 23'd0
+                                                                                                                      ,9: 23'd0
+                                                                                                                      ,10: 23'd0
+                                                                                                                      ,11: 23'd0
+                                                                                                                      ,12: 23'd0
+                                                                                                                      ,13: 23'd0
+                                                                                                                      ,14: 23'd0
+                                                                                                                      ,15: 23'd0})}
+                                                                ,7: {NTT256_types::array_of_16_logic_vector_23_to_lv('{0: 23'd0
                                                                                                                       ,1: 23'd0
                                                                                                                       ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,26: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,27: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,28: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,29: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,30: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,31: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}})}
-  ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv('{0: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                     ,1: 23'd0
-                                                                                                                     ,2: 23'd0
-                                                                                                                     ,3: 23'd0})}
-                                                                ,1: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                     ,1: 23'd0
-                                                                                                                     ,2: 23'd0
-                                                                                                                     ,3: 23'd0})}
-                                                                ,2: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                     ,1: 23'd0
-                                                                                                                     ,2: 23'd0
-                                                                                                                     ,3: 23'd0})}
-                                                                ,3: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                     ,1: 23'd0
-                                                                                                                     ,2: 23'd0
-                                                                                                                     ,3: 23'd0})}
-                                                                ,4: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                     ,1: 23'd0
-                                                                                                                     ,2: 23'd0
-                                                                                                                     ,3: 23'd0})}
-                                                                ,5: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                     ,1: 23'd0
-                                                                                                                     ,2: 23'd0
-                                                                                                                     ,3: 23'd0})}
-                                                                ,6: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                     ,1: 23'd0
-                                                                                                                     ,2: 23'd0
-                                                                                                                     ,3: 23'd0})}
-                                                                ,7: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                     ,1: 23'd0
-                                                                                                                     ,2: 23'd0
-                                                                                                                     ,3: 23'd0})}
-                                                                ,8: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                     ,1: 23'd0
-                                                                                                                     ,2: 23'd0
-                                                                                                                     ,3: 23'd0})}
-                                                                ,9: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                     ,1: 23'd0
-                                                                                                                     ,2: 23'd0
-                                                                                                                     ,3: 23'd0})}
-                                                                ,10: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,11: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,12: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,13: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,14: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,15: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,16: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,17: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,18: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,19: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,20: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,21: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,22: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,23: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,24: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,25: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,26: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,27: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,28: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,29: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,30: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}
-                                                                ,31: {NTT256_types::array_of_4_logic_vector_23_to_lv('{0: 23'd0
-                                                                                                                      ,1: 23'd0
-                                                                                                                      ,2: 23'd0
-                                                                                                                      ,3: 23'd0})}})}};
+                                                                                                                      ,3: 23'd0
+                                                                                                                      ,4: 23'd0
+                                                                                                                      ,5: 23'd0
+                                                                                                                      ,6: 23'd0
+                                                                                                                      ,7: 23'd0
+                                                                                                                      ,8: 23'd0
+                                                                                                                      ,9: 23'd0
+                                                                                                                      ,10: 23'd0
+                                                                                                                      ,11: 23'd0
+                                                                                                                      ,12: 23'd0
+                                                                                                                      ,13: 23'd0
+                                                                                                                      ,14: 23'd0
+                                                                                                                      ,15: 23'd0})}})}};
     end else  if (en)  begin
-      stateSignal <= result_12;
+      stateSignal <= result_3;
     end
   end
   // register end
 
-  assign finalReturned = writeControlSignal.CoeffControl_sel0 & writeControlSignal.CoeffControl_sel7;
-
-  assign result_selection_9 = c$nttNextState_$j_tupIn.Tuple10_sel0;
+  assign result_selection_1 = c$nttNextState_$j_tupIn.Tuple10_sel0;
 
   always_comb begin
-    case(result_selection_9)
-      3'b000 : result_12 = c$case_alt_4;
-      3'b001 : result_12 = c$case_alt_3;
-      3'b010 : result_12 = c$case_alt_2;
-      3'b011 : result_12 = c$case_alt_1;
-      3'b100 : result_12 = c$case_alt_0;
-      default : result_12 = {3'd0
-                            ,1'b1
-                            ,c$nttNextState_$j_tupIn.Tuple10_sel2
-                            ,c$nttNextState_$j_tupIn.Tuple10_sel3
-                            ,c$nttNextState_$j_tupIn.Tuple10_sel4
-                            ,c$nttNextState_$j_tupIn.Tuple10_sel5
-                            ,c$nttNextState_$j_tupIn.Tuple10_sel6
-                            ,{NTT256_types::array_of_256_logic_vector_23_to_lv(NTT256_types::array_of_256_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel7))}
-                            ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv(NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel8))}
-                            ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv(NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel9))}};
+    case(result_selection_1)
+      3'b000 : result_3 = c$case_alt_3;
+      3'b001 : result_3 = c$case_alt_2;
+      3'b010 : result_3 = c$case_alt_1;
+      3'b011 : result_3 = c$case_alt_0;
+      3'b100 : result_3 = c$case_alt;
+      default : result_3 = {3'd0
+                           ,1'b1
+                           ,c$nttNextState_$j_tupIn.Tuple10_sel2
+                           ,c$nttNextState_$j_tupIn.Tuple10_sel3
+                           ,c$nttNextState_$j_tupIn.Tuple10_sel4
+                           ,c$nttNextState_$j_tupIn.Tuple10_sel5
+                           ,c$nttNextState_$j_tupIn.Tuple10_sel6
+                           ,{NTT256_types::array_of_256_logic_vector_23_to_lv(NTT256_types::array_of_256_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel7))}
+                           ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv(NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel8))}
+                           ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv(NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel9))}};
     endcase
   end
 
-  assign c$case_alt_0 = (c$nttNextState_$j_tupIn.Tuple10_sel6 == 5'd31) ? {3'd5
+  assign c$case_alt = (c$nttNextState_$j_tupIn.Tuple10_sel6 == 3'd7) ? {3'd5
+                                                                       ,1'b0
+                                                                       ,c$nttNextState_$j_tupIn.Tuple10_sel2
+                                                                       ,c$nttNextState_$j_tupIn.Tuple10_sel3
+                                                                       ,c$nttNextState_$j_tupIn.Tuple10_sel4
+                                                                       ,c$nttNextState_$j_tupIn.Tuple10_sel5
+                                                                       ,c$nttNextState_$j_tupIn.Tuple10_sel6
+                                                                       ,{NTT256_types::array_of_256_logic_vector_23_to_lv(NTT256_types::array_of_256_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel7))}
+                                                                       ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv(NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel8))}
+                                                                       ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv(NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel9))}} : {3'd4
+                                                                                                                                                                                                                                            ,1'b0
+                                                                                                                                                                                                                                            ,c$nttNextState_$j_tupIn.Tuple10_sel2
+                                                                                                                                                                                                                                            ,c$nttNextState_$j_tupIn.Tuple10_sel3
+                                                                                                                                                                                                                                            ,c$nttNextState_$j_tupIn.Tuple10_sel4
+                                                                                                                                                                                                                                            ,c$nttNextState_$j_tupIn.Tuple10_sel5
+                                                                                                                                                                                                                                            ,c$nttNextState_$j_tupIn.Tuple10_sel6 + 3'd1
+                                                                                                                                                                                                                                            ,{NTT256_types::array_of_256_logic_vector_23_to_lv(NTT256_types::array_of_256_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel7))}
+                                                                                                                                                                                                                                            ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv(NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel8))}
+                                                                                                                                                                                                                                            ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv(NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel9))}};
+
+  assign c$case_alt_0 = (writeControlSignal.CoeffControl_sel0 & writeControlSignal.CoeffControl_sel7) ? result_4 : {3'd3
+                                                                                                                   ,1'b0
+                                                                                                                   ,c$nttNextState_$j_tupIn.Tuple10_sel2
+                                                                                                                   ,c$nttNextState_$j_tupIn.Tuple10_sel3
+                                                                                                                   ,c$nttNextState_$j_tupIn.Tuple10_sel4
+                                                                                                                   ,c$nttNextState_$j_tupIn.Tuple10_sel5
+                                                                                                                   ,c$nttNextState_$j_tupIn.Tuple10_sel6
+                                                                                                                   ,{NTT256_types::array_of_256_logic_vector_23_to_lv(NTT256_types::array_of_256_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel7))}
+                                                                                                                   ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv(NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel8))}
+                                                                                                                   ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv(NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel9))}};
+
+  assign c$case_alt_1 = (c$nttNextState_$j_tupIn.Tuple10_sel3 == 4'd15) ? {3'd3
                                                                           ,1'b0
                                                                           ,c$nttNextState_$j_tupIn.Tuple10_sel2
                                                                           ,c$nttNextState_$j_tupIn.Tuple10_sel3
@@ -1661,112 +1764,81 @@ module NTT256
                                                                           ,c$nttNextState_$j_tupIn.Tuple10_sel5
                                                                           ,c$nttNextState_$j_tupIn.Tuple10_sel6
                                                                           ,{NTT256_types::array_of_256_logic_vector_23_to_lv(NTT256_types::array_of_256_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel7))}
-                                                                          ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv(NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel8))}
-                                                                          ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv(NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel9))}} : {3'd4
+                                                                          ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv(NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel8))}
+                                                                          ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv(NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel9))}} : {3'd2
                                                                                                                                                                                                                                                ,1'b0
                                                                                                                                                                                                                                                ,c$nttNextState_$j_tupIn.Tuple10_sel2
-                                                                                                                                                                                                                                               ,c$nttNextState_$j_tupIn.Tuple10_sel3
-                                                                                                                                                                                                                                               ,c$nttNextState_$j_tupIn.Tuple10_sel4
-                                                                                                                                                                                                                                               ,c$nttNextState_$j_tupIn.Tuple10_sel5
-                                                                                                                                                                                                                                               ,c$nttNextState_$j_tupIn.Tuple10_sel6 + 5'd1
-                                                                                                                                                                                                                                               ,{NTT256_types::array_of_256_logic_vector_23_to_lv(NTT256_types::array_of_256_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel7))}
-                                                                                                                                                                                                                                               ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv(NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel8))}
-                                                                                                                                                                                                                                               ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv(NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel9))}};
-
-  assign c$case_alt_1 = finalReturned ? result_13 : {3'd3
-                                                    ,1'b0
-                                                    ,c$nttNextState_$j_tupIn.Tuple10_sel2
-                                                    ,c$nttNextState_$j_tupIn.Tuple10_sel3
-                                                    ,c$nttNextState_$j_tupIn.Tuple10_sel4
-                                                    ,c$nttNextState_$j_tupIn.Tuple10_sel5
-                                                    ,c$nttNextState_$j_tupIn.Tuple10_sel6
-                                                    ,{NTT256_types::array_of_256_logic_vector_23_to_lv(NTT256_types::array_of_256_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel7))}
-                                                    ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv(NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel8))}
-                                                    ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv(NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel9))}};
-
-  assign c$case_alt_2 = (c$nttNextState_$j_tupIn.Tuple10_sel3 == 6'd63) ? {3'd3
-                                                                          ,1'b0
-                                                                          ,c$nttNextState_$j_tupIn.Tuple10_sel2
-                                                                          ,c$nttNextState_$j_tupIn.Tuple10_sel3
-                                                                          ,c$nttNextState_$j_tupIn.Tuple10_sel4
-                                                                          ,c$nttNextState_$j_tupIn.Tuple10_sel5
-                                                                          ,c$nttNextState_$j_tupIn.Tuple10_sel6
-                                                                          ,{NTT256_types::array_of_256_logic_vector_23_to_lv(NTT256_types::array_of_256_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel7))}
-                                                                          ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv(NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel8))}
-                                                                          ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv(NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel9))}} : {3'd2
-                                                                                                                                                                                                                                               ,1'b0
-                                                                                                                                                                                                                                               ,c$nttNextState_$j_tupIn.Tuple10_sel2
-                                                                                                                                                                                                                                               ,c$nttNextState_$j_tupIn.Tuple10_sel3 + 6'd1
+                                                                                                                                                                                                                                               ,c$nttNextState_$j_tupIn.Tuple10_sel3 + 4'd1
                                                                                                                                                                                                                                                ,c$nttNextState_$j_tupIn.Tuple10_sel4
                                                                                                                                                                                                                                                ,c$nttNextState_$j_tupIn.Tuple10_sel5
                                                                                                                                                                                                                                                ,c$nttNextState_$j_tupIn.Tuple10_sel6
                                                                                                                                                                                                                                                ,{NTT256_types::array_of_256_logic_vector_23_to_lv(NTT256_types::array_of_256_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel7))}
-                                                                                                                                                                                                                                               ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv(NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel8))}
-                                                                                                                                                                                                                                               ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv(NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel9))}};
+                                                                                                                                                                                                                                               ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv(NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel8))}
+                                                                                                                                                                                                                                               ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv(NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel9))}};
 
-  assign c$case_alt_3 = (c$nttNextState_$j_tupIn.Tuple10_sel5 == 5'd31) ? {3'd2
-                                                                          ,1'b0
-                                                                          ,c$nttNextState_$j_tupIn.Tuple10_sel2
-                                                                          ,6'd0
-                                                                          ,c$nttNextState_$j_tupIn.Tuple10_sel4
-                                                                          ,c$nttNextState_$j_tupIn.Tuple10_sel5
-                                                                          ,c$nttNextState_$j_tupIn.Tuple10_sel6
-                                                                          ,{NTT256_types::array_of_256_logic_vector_23_to_lv(NTT256_types::array_of_256_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel7))}
-                                                                          ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv(NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel8))}
-                                                                          ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv(NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel9))}} : {3'd1
-                                                                                                                                                                                                                                               ,1'b0
-                                                                                                                                                                                                                                               ,c$nttNextState_$j_tupIn.Tuple10_sel2
-                                                                                                                                                                                                                                               ,c$nttNextState_$j_tupIn.Tuple10_sel3
-                                                                                                                                                                                                                                               ,c$nttNextState_$j_tupIn.Tuple10_sel4
-                                                                                                                                                                                                                                               ,c$nttNextState_$j_tupIn.Tuple10_sel5 + 5'd1
-                                                                                                                                                                                                                                               ,c$nttNextState_$j_tupIn.Tuple10_sel6
-                                                                                                                                                                                                                                               ,{NTT256_types::array_of_256_logic_vector_23_to_lv(NTT256_types::array_of_256_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel7))}
-                                                                                                                                                                                                                                               ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv(NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel8))}
-                                                                                                                                                                                                                                               ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv(NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel9))}};
+  assign c$case_alt_2 = (c$nttNextState_$j_tupIn.Tuple10_sel5 == 3'd7) ? {3'd2
+                                                                         ,1'b0
+                                                                         ,c$nttNextState_$j_tupIn.Tuple10_sel2
+                                                                         ,4'd0
+                                                                         ,c$nttNextState_$j_tupIn.Tuple10_sel4
+                                                                         ,c$nttNextState_$j_tupIn.Tuple10_sel5
+                                                                         ,c$nttNextState_$j_tupIn.Tuple10_sel6
+                                                                         ,{NTT256_types::array_of_256_logic_vector_23_to_lv(NTT256_types::array_of_256_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel7))}
+                                                                         ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv(NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel8))}
+                                                                         ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv(NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel9))}} : {3'd1
+                                                                                                                                                                                                                                              ,1'b0
+                                                                                                                                                                                                                                              ,c$nttNextState_$j_tupIn.Tuple10_sel2
+                                                                                                                                                                                                                                              ,c$nttNextState_$j_tupIn.Tuple10_sel3
+                                                                                                                                                                                                                                              ,c$nttNextState_$j_tupIn.Tuple10_sel4
+                                                                                                                                                                                                                                              ,c$nttNextState_$j_tupIn.Tuple10_sel5 + 3'd1
+                                                                                                                                                                                                                                              ,c$nttNextState_$j_tupIn.Tuple10_sel6
+                                                                                                                                                                                                                                              ,{NTT256_types::array_of_256_logic_vector_23_to_lv(NTT256_types::array_of_256_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel7))}
+                                                                                                                                                                                                                                              ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv(NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel8))}
+                                                                                                                                                                                                                                              ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv(NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel9))}};
 
-  assign c$case_alt_4 = start ? {3'd1
+  assign c$case_alt_3 = start ? {3'd1
                                 ,1'b0
                                 ,3'd0
+                                ,4'd0
                                 ,6'd0
-                                ,6'd0
-                                ,5'd0
-                                ,5'd0
+                                ,3'd0
+                                ,3'd0
                                 ,{NTT256_types::array_of_256_logic_vector_23_to_lv(poly_0)}
-                                ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv('{32 {{NTT256_types::array_of_4_logic_vector_23_to_lv(('{4 {23'd0}}))}}})}
-                                ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv('{32 {{NTT256_types::array_of_4_logic_vector_23_to_lv(('{4 {23'd0}}))}}})}} : {3'd0
-                                                                                                                                                                           ,1'b0
-                                                                                                                                                                           ,c$nttNextState_$j_tupIn.Tuple10_sel2
-                                                                                                                                                                           ,c$nttNextState_$j_tupIn.Tuple10_sel3
-                                                                                                                                                                           ,c$nttNextState_$j_tupIn.Tuple10_sel4
-                                                                                                                                                                           ,c$nttNextState_$j_tupIn.Tuple10_sel5
-                                                                                                                                                                           ,c$nttNextState_$j_tupIn.Tuple10_sel6
-                                                                                                                                                                           ,{NTT256_types::array_of_256_logic_vector_23_to_lv(NTT256_types::array_of_256_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel7))}
-                                                                                                                                                                           ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv(NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel8))}
-                                                                                                                                                                           ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv(NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel9))}};
+                                ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv('{8 {{NTT256_types::array_of_16_logic_vector_23_to_lv(('{16 {23'd0}}))}}})}
+                                ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv('{8 {{NTT256_types::array_of_16_logic_vector_23_to_lv(('{16 {23'd0}}))}}})}} : {3'd0
+                                                                                                                                                                            ,1'b0
+                                                                                                                                                                            ,c$nttNextState_$j_tupIn.Tuple10_sel2
+                                                                                                                                                                            ,c$nttNextState_$j_tupIn.Tuple10_sel3
+                                                                                                                                                                            ,c$nttNextState_$j_tupIn.Tuple10_sel4
+                                                                                                                                                                            ,c$nttNextState_$j_tupIn.Tuple10_sel5
+                                                                                                                                                                            ,c$nttNextState_$j_tupIn.Tuple10_sel6
+                                                                                                                                                                            ,{NTT256_types::array_of_256_logic_vector_23_to_lv(NTT256_types::array_of_256_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel7))}
+                                                                                                                                                                            ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv(NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel8))}
+                                                                                                                                                                            ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv(NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel9))}};
 
-  assign result_13 = (c$nttNextState_$j_tupIn.Tuple10_sel2 == 3'd7) ? {3'd4
-                                                                      ,1'b0
-                                                                      ,c$nttNextState_$j_tupIn.Tuple10_sel2
-                                                                      ,c$nttNextState_$j_tupIn.Tuple10_sel3
-                                                                      ,result_14
-                                                                      ,c$nttNextState_$j_tupIn.Tuple10_sel5
-                                                                      ,5'd0
-                                                                      ,{NTT256_types::array_of_256_logic_vector_23_to_lv(NTT256_types::array_of_256_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel7))}
-                                                                      ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv(NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel8))}
-                                                                      ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv(NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel9))}} : {3'd2
-                                                                                                                                                                                                                                           ,1'b0
-                                                                                                                                                                                                                                           ,c$nttNextState_$j_tupIn.Tuple10_sel2 + 3'd1
-                                                                                                                                                                                                                                           ,6'd0
-                                                                                                                                                                                                                                           ,result_14
-                                                                                                                                                                                                                                           ,c$nttNextState_$j_tupIn.Tuple10_sel5
-                                                                                                                                                                                                                                           ,c$nttNextState_$j_tupIn.Tuple10_sel6
-                                                                                                                                                                                                                                           ,{NTT256_types::array_of_256_logic_vector_23_to_lv(NTT256_types::array_of_256_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel7))}
-                                                                                                                                                                                                                                           ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv(NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel8))}
-                                                                                                                                                                                                                                           ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv(NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel9))}};
+  assign result_4 = (c$nttNextState_$j_tupIn.Tuple10_sel2 == 3'd7) ? {3'd4
+                                                                     ,1'b0
+                                                                     ,c$nttNextState_$j_tupIn.Tuple10_sel2
+                                                                     ,c$nttNextState_$j_tupIn.Tuple10_sel3
+                                                                     ,result_5
+                                                                     ,c$nttNextState_$j_tupIn.Tuple10_sel5
+                                                                     ,3'd0
+                                                                     ,{NTT256_types::array_of_256_logic_vector_23_to_lv(NTT256_types::array_of_256_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel7))}
+                                                                     ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv(NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel8))}
+                                                                     ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv(NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel9))}} : {3'd2
+                                                                                                                                                                                                                                          ,1'b0
+                                                                                                                                                                                                                                          ,c$nttNextState_$j_tupIn.Tuple10_sel2 + 3'd1
+                                                                                                                                                                                                                                          ,4'd0
+                                                                                                                                                                                                                                          ,result_5
+                                                                                                                                                                                                                                          ,c$nttNextState_$j_tupIn.Tuple10_sel5
+                                                                                                                                                                                                                                          ,c$nttNextState_$j_tupIn.Tuple10_sel6
+                                                                                                                                                                                                                                          ,{NTT256_types::array_of_256_logic_vector_23_to_lv(NTT256_types::array_of_256_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel7))}
+                                                                                                                                                                                                                                          ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv(NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel8))}
+                                                                                                                                                                                                                                          ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv(NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(c$nttNextState_$j_tupIn.Tuple10_sel9))}};
 
-  assign c$case_alt_5 = (c$nttNextState_$j_tupIn.Tuple10_sel4 == 6'd32) ? 6'd16 : 6'd0;
+  assign c$case_alt_4 = (c$nttNextState_$j_tupIn.Tuple10_sel4 == 6'd8) ? 6'd4 : 6'd0;
 
-  assign result_14 = (c$nttNextState_$j_tupIn.Tuple10_sel4 == 6'd0) ? 6'd32 : c$case_alt_5;
+  assign result_5 = (c$nttNextState_$j_tupIn.Tuple10_sel4 == 6'd0) ? 6'd8 : c$case_alt_4;
 
   assign c$nttNextState_$j_tupIn = (~ valid) ? {eta1
                                                ,stateDone1
@@ -1776,8 +1848,8 @@ module NTT256
                                                ,stateLoadRow1
                                                ,stateUnloadRow1
                                                ,{NTT256_types::array_of_256_logic_vector_23_to_lv(stateInput1)}
-                                               ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv(NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(stateSignal.NTTState_sel8))}
-                                               ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv(NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(stateSignal.NTTState_sel9))}} : {eta1
+                                               ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv(NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(stateSignal.NTTState_sel8))}
+                                               ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv(NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(stateSignal.NTTState_sel9))}} : {eta1
                                                                                                                                                                                                          ,stateDone1
                                                                                                                                                                                                          ,stateStage1
                                                                                                                                                                                                          ,stateIssue1
@@ -1785,10 +1857,10 @@ module NTT256
                                                                                                                                                                                                          ,stateLoadRow1
                                                                                                                                                                                                          ,stateUnloadRow1
                                                                                                                                                                                                          ,{NTT256_types::array_of_256_logic_vector_23_to_lv(stateInput1)}
-                                                                                                                                                                                                         ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv(c$nttNextState_$j_tupIn_app_arg_0)}
-                                                                                                                                                                                                         ,{NTT256_types::array_of_32_array_of_4_logic_vector_23_to_lv(c$nttNextState_$j_tupIn_app_arg)}};
+                                                                                                                                                                                                         ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv(c$nttNextState_$j_tupIn_app_arg_0)}
+                                                                                                                                                                                                         ,{NTT256_types::array_of_8_array_of_16_logic_vector_23_to_lv(c$nttNextState_$j_tupIn_app_arg)}};
 
-  assign valid = c$stateSignal_app_arg.Tuple2_2_sel0;
+  assign valid = c$stateSignal_app_arg.Tuple2_1_sel0;
 
   assign stateInput1 = NTT256_types::array_of_256_logic_vector_23_from_lv(stateSignal.NTTState_sel7);
 
@@ -1808,98 +1880,1218 @@ module NTT256
 
   // replaceVec start
   always_comb begin
-    c$nttNextState_$j_tupIn_app_arg = NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(stateSignal.NTTState_sel9);
-    c$nttNextState_$j_tupIn_app_arg[c$nttNextState_$j_tupIn_app_arg_1] = {NTT256_types::array_of_4_logic_vector_23_to_lv(NTT256_types::array_of_4_logic_vector_23_from_lv(ds3.Tuple2_1_sel1))};
+    c$nttNextState_$j_tupIn_app_arg = NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(stateSignal.NTTState_sel9);
+    c$nttNextState_$j_tupIn_app_arg[c$nttNextState_$j_tupIn_app_arg_1] = {NTT256_types::array_of_16_logic_vector_23_to_lv(NTT256_types::array_of_16_logic_vector_23_from_lv(ds3.Tuple2_0_sel1))};
   end
   // replaceVec end
 
   // replaceVec start
   always_comb begin
-    c$nttNextState_$j_tupIn_app_arg_0 = NTT256_types::array_of_32_array_of_4_logic_vector_23_from_lv(stateSignal.NTTState_sel8);
-    c$nttNextState_$j_tupIn_app_arg_0[c$nttNextState_$j_tupIn_app_arg_1] = {NTT256_types::array_of_4_logic_vector_23_to_lv(NTT256_types::array_of_4_logic_vector_23_from_lv(ds3.Tuple2_1_sel0))};
+    c$nttNextState_$j_tupIn_app_arg_0 = NTT256_types::array_of_8_array_of_16_logic_vector_23_from_lv(stateSignal.NTTState_sel8);
+    c$nttNextState_$j_tupIn_app_arg_0[c$nttNextState_$j_tupIn_app_arg_1] = {NTT256_types::array_of_16_logic_vector_23_to_lv(NTT256_types::array_of_16_logic_vector_23_from_lv(ds3.Tuple2_0_sel0))};
   end
   // replaceVec end
 
   // splitAt begin
-  logic [0:8-1] [0:23-1] vec;
-  assign vec = {NTT256_types::array_of_8_logic_vector_23_to_lv(result_15)};
+  logic [0:32-1] [0:23-1] vec;
+  assign vec = {NTT256_types::array_of_32_logic_vector_23_to_lv(result_13)};
   generate
-    if (4 == 8) begin : no_split
+    if (16 == 32) begin : no_split
       assign ds3 = {vec};
     end else begin : do_split
-      assign ds3 = {vec[0:4-1]
-                       ,vec[4:8-1]
+      assign ds3 = {vec[0:16-1]
+                       ,vec[16:32-1]
                        };
     end
   endgenerate
   // splitAt end
 
-  assign c$nttNextState_$j_tupIn_app_arg_1 = $unsigned({{(64-5) {1'b0}},unloadRow});
+  assign c$nttNextState_$j_tupIn_app_arg_1 = $unsigned({{(64-3) {1'b0}},unloadRow});
 
-  assign unloadRow = c$stateSignal_app_arg.Tuple2_2_sel1;
+  assign unloadRow = c$stateSignal_app_arg.Tuple2_1_sel1;
 
-  Component_NTT_topEntity_coeffMemory Component_NTT_topEntity_coeffMemory_result_15
-    ( .result (result_15)
-    , .c$memoryOutputs_bindCsr (clk)
-    , .c$memoryOutputs_bindCsr_0 (rst)
-    , .c$memoryOutputs_bindCsr_1 (en)
-    , .eta (c$memoryOutputs_case_alt_0)
-    , .eta1 (c$memoryOutputs_case_alt) );
-
-  assign c$memoryOutputs_case_alt_selection_1 = stateSignal.NTTState_sel0;
+  // register begin
+  always_ff @(posedge clk or  posedge  rst) begin : c$stateSignal_app_arg_register
+    if ( rst) begin
+      c$stateSignal_app_arg <= {1'b0,3'd0};
+    end else  if (en)  begin
+      c$stateSignal_app_arg <= {c$stateSignal_case_alt,stateSignal.NTTState_sel6};
+    end
+  end
+  // register end
 
   always_comb begin
-    case(c$memoryOutputs_case_alt_selection_1)
-      3'b001 : c$memoryOutputs_case_alt = result_18;
-      default : c$memoryOutputs_case_alt = result_17;
+    case(c$ds_case_scrut)
+      64'sd4 : c$stateSignal_case_alt = 1'b1;
+      default : c$stateSignal_case_alt = 1'b0;
     endcase
   end
 
-  assign c$vec_2 = ('{8 {{1'b0,29'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}}});
+  // register begin
+  always_ff @(posedge clk or  posedge  rst) begin : c$writeControlSignal_app_arg_register
+    if ( rst) begin
+      c$writeControlSignal_app_arg <= {1'b0
+  ,3'd0
+  ,4'd0
+  ,{NTT256_types::array_of_32_logic_vector_4_to_lv('{0: 4'd0
+                                                    ,1: 4'd0
+                                                    ,2: 4'd0
+                                                    ,3: 4'd0
+                                                    ,4: 4'd0
+                                                    ,5: 4'd0
+                                                    ,6: 4'd0
+                                                    ,7: 4'd0
+                                                    ,8: 4'd0
+                                                    ,9: 4'd0
+                                                    ,10: 4'd0
+                                                    ,11: 4'd0
+                                                    ,12: 4'd0
+                                                    ,13: 4'd0
+                                                    ,14: 4'd0
+                                                    ,15: 4'd0
+                                                    ,16: 4'd0
+                                                    ,17: 4'd0
+                                                    ,18: 4'd0
+                                                    ,19: 4'd0
+                                                    ,20: 4'd0
+                                                    ,21: 4'd0
+                                                    ,22: 4'd0
+                                                    ,23: 4'd0
+                                                    ,24: 4'd0
+                                                    ,25: 4'd0
+                                                    ,26: 4'd0
+                                                    ,27: 4'd0
+                                                    ,28: 4'd0
+                                                    ,29: 4'd0
+                                                    ,30: 4'd0
+                                                    ,31: 4'd0})}
+  ,1'b0
+  ,1'b0
+  ,4'd0
+  ,1'b0};
+    end else  if (en)  begin
+      c$writeControlSignal_app_arg <= readControlReg;
+    end
+  end
+  // register end
+
+  // register begin
+  always_ff @(posedge clk or  posedge  rst) begin : c$writeControlSignal_app_arg_0_register
+    if ( rst) begin
+      c$writeControlSignal_app_arg_0 <= {1'b0
+  ,3'd0
+  ,4'd0
+  ,{NTT256_types::array_of_32_logic_vector_4_to_lv('{0: 4'd0
+                                                    ,1: 4'd0
+                                                    ,2: 4'd0
+                                                    ,3: 4'd0
+                                                    ,4: 4'd0
+                                                    ,5: 4'd0
+                                                    ,6: 4'd0
+                                                    ,7: 4'd0
+                                                    ,8: 4'd0
+                                                    ,9: 4'd0
+                                                    ,10: 4'd0
+                                                    ,11: 4'd0
+                                                    ,12: 4'd0
+                                                    ,13: 4'd0
+                                                    ,14: 4'd0
+                                                    ,15: 4'd0
+                                                    ,16: 4'd0
+                                                    ,17: 4'd0
+                                                    ,18: 4'd0
+                                                    ,19: 4'd0
+                                                    ,20: 4'd0
+                                                    ,21: 4'd0
+                                                    ,22: 4'd0
+                                                    ,23: 4'd0
+                                                    ,24: 4'd0
+                                                    ,25: 4'd0
+                                                    ,26: 4'd0
+                                                    ,27: 4'd0
+                                                    ,28: 4'd0
+                                                    ,29: 4'd0
+                                                    ,30: 4'd0
+                                                    ,31: 4'd0})}
+  ,1'b0
+  ,1'b0
+  ,4'd0
+  ,1'b0};
+    end else  if (en)  begin
+      c$writeControlSignal_app_arg_0 <= c$writeControlSignal_app_arg;
+    end
+  end
+  // register end
+
+  // register begin
+  always_ff @(posedge clk or  posedge  rst) begin : c$writeControlSignal_app_arg_1_register
+    if ( rst) begin
+      c$writeControlSignal_app_arg_1 <= {1'b0
+  ,3'd0
+  ,4'd0
+  ,{NTT256_types::array_of_32_logic_vector_4_to_lv('{0: 4'd0
+                                                    ,1: 4'd0
+                                                    ,2: 4'd0
+                                                    ,3: 4'd0
+                                                    ,4: 4'd0
+                                                    ,5: 4'd0
+                                                    ,6: 4'd0
+                                                    ,7: 4'd0
+                                                    ,8: 4'd0
+                                                    ,9: 4'd0
+                                                    ,10: 4'd0
+                                                    ,11: 4'd0
+                                                    ,12: 4'd0
+                                                    ,13: 4'd0
+                                                    ,14: 4'd0
+                                                    ,15: 4'd0
+                                                    ,16: 4'd0
+                                                    ,17: 4'd0
+                                                    ,18: 4'd0
+                                                    ,19: 4'd0
+                                                    ,20: 4'd0
+                                                    ,21: 4'd0
+                                                    ,22: 4'd0
+                                                    ,23: 4'd0
+                                                    ,24: 4'd0
+                                                    ,25: 4'd0
+                                                    ,26: 4'd0
+                                                    ,27: 4'd0
+                                                    ,28: 4'd0
+                                                    ,29: 4'd0
+                                                    ,30: 4'd0
+                                                    ,31: 4'd0})}
+  ,1'b0
+  ,1'b0
+  ,4'd0
+  ,1'b0};
+    end else  if (en)  begin
+      c$writeControlSignal_app_arg_1 <= c$writeControlSignal_app_arg_0;
+    end
+  end
+  // register end
+
+  // register begin
+  always_ff @(posedge clk or  posedge  rst) begin : c$writeControlSignal_app_arg_2_register
+    if ( rst) begin
+      c$writeControlSignal_app_arg_2 <= {1'b0
+  ,3'd0
+  ,4'd0
+  ,{NTT256_types::array_of_32_logic_vector_4_to_lv('{0: 4'd0
+                                                    ,1: 4'd0
+                                                    ,2: 4'd0
+                                                    ,3: 4'd0
+                                                    ,4: 4'd0
+                                                    ,5: 4'd0
+                                                    ,6: 4'd0
+                                                    ,7: 4'd0
+                                                    ,8: 4'd0
+                                                    ,9: 4'd0
+                                                    ,10: 4'd0
+                                                    ,11: 4'd0
+                                                    ,12: 4'd0
+                                                    ,13: 4'd0
+                                                    ,14: 4'd0
+                                                    ,15: 4'd0
+                                                    ,16: 4'd0
+                                                    ,17: 4'd0
+                                                    ,18: 4'd0
+                                                    ,19: 4'd0
+                                                    ,20: 4'd0
+                                                    ,21: 4'd0
+                                                    ,22: 4'd0
+                                                    ,23: 4'd0
+                                                    ,24: 4'd0
+                                                    ,25: 4'd0
+                                                    ,26: 4'd0
+                                                    ,27: 4'd0
+                                                    ,28: 4'd0
+                                                    ,29: 4'd0
+                                                    ,30: 4'd0
+                                                    ,31: 4'd0})}
+  ,1'b0
+  ,1'b0
+  ,4'd0
+  ,1'b0};
+    end else  if (en)  begin
+      c$writeControlSignal_app_arg_2 <= c$writeControlSignal_app_arg_1;
+    end
+  end
+  // register end
+
+  // register begin
+  always_ff @(posedge clk or  posedge  rst) begin : c$writeControlSignal_app_arg_3_register
+    if ( rst) begin
+      c$writeControlSignal_app_arg_3 <= {1'b0
+  ,3'd0
+  ,4'd0
+  ,{NTT256_types::array_of_32_logic_vector_4_to_lv('{0: 4'd0
+                                                    ,1: 4'd0
+                                                    ,2: 4'd0
+                                                    ,3: 4'd0
+                                                    ,4: 4'd0
+                                                    ,5: 4'd0
+                                                    ,6: 4'd0
+                                                    ,7: 4'd0
+                                                    ,8: 4'd0
+                                                    ,9: 4'd0
+                                                    ,10: 4'd0
+                                                    ,11: 4'd0
+                                                    ,12: 4'd0
+                                                    ,13: 4'd0
+                                                    ,14: 4'd0
+                                                    ,15: 4'd0
+                                                    ,16: 4'd0
+                                                    ,17: 4'd0
+                                                    ,18: 4'd0
+                                                    ,19: 4'd0
+                                                    ,20: 4'd0
+                                                    ,21: 4'd0
+                                                    ,22: 4'd0
+                                                    ,23: 4'd0
+                                                    ,24: 4'd0
+                                                    ,25: 4'd0
+                                                    ,26: 4'd0
+                                                    ,27: 4'd0
+                                                    ,28: 4'd0
+                                                    ,29: 4'd0
+                                                    ,30: 4'd0
+                                                    ,31: 4'd0})}
+  ,1'b0
+  ,1'b0
+  ,4'd0
+  ,1'b0};
+    end else  if (en)  begin
+      c$writeControlSignal_app_arg_3 <= c$writeControlSignal_app_arg_2;
+    end
+  end
+  // register end
+
+  // register begin
+  always_ff @(posedge clk or  posedge  rst) begin : c$writeControlSignal_app_arg_4_register
+    if ( rst) begin
+      c$writeControlSignal_app_arg_4 <= {1'b0
+  ,3'd0
+  ,4'd0
+  ,{NTT256_types::array_of_32_logic_vector_4_to_lv('{0: 4'd0
+                                                    ,1: 4'd0
+                                                    ,2: 4'd0
+                                                    ,3: 4'd0
+                                                    ,4: 4'd0
+                                                    ,5: 4'd0
+                                                    ,6: 4'd0
+                                                    ,7: 4'd0
+                                                    ,8: 4'd0
+                                                    ,9: 4'd0
+                                                    ,10: 4'd0
+                                                    ,11: 4'd0
+                                                    ,12: 4'd0
+                                                    ,13: 4'd0
+                                                    ,14: 4'd0
+                                                    ,15: 4'd0
+                                                    ,16: 4'd0
+                                                    ,17: 4'd0
+                                                    ,18: 4'd0
+                                                    ,19: 4'd0
+                                                    ,20: 4'd0
+                                                    ,21: 4'd0
+                                                    ,22: 4'd0
+                                                    ,23: 4'd0
+                                                    ,24: 4'd0
+                                                    ,25: 4'd0
+                                                    ,26: 4'd0
+                                                    ,27: 4'd0
+                                                    ,28: 4'd0
+                                                    ,29: 4'd0
+                                                    ,30: 4'd0
+                                                    ,31: 4'd0})}
+  ,1'b0
+  ,1'b0
+  ,4'd0
+  ,1'b0};
+    end else  if (en)  begin
+      c$writeControlSignal_app_arg_4 <= c$writeControlSignal_app_arg_3;
+    end
+  end
+  // register end
+
+  // register begin
+  always_ff @(posedge clk or  posedge  rst) begin : c$writeControlSignal_app_arg_5_register
+    if ( rst) begin
+      c$writeControlSignal_app_arg_5 <= {1'b0
+  ,3'd0
+  ,4'd0
+  ,{NTT256_types::array_of_32_logic_vector_4_to_lv('{0: 4'd0
+                                                    ,1: 4'd0
+                                                    ,2: 4'd0
+                                                    ,3: 4'd0
+                                                    ,4: 4'd0
+                                                    ,5: 4'd0
+                                                    ,6: 4'd0
+                                                    ,7: 4'd0
+                                                    ,8: 4'd0
+                                                    ,9: 4'd0
+                                                    ,10: 4'd0
+                                                    ,11: 4'd0
+                                                    ,12: 4'd0
+                                                    ,13: 4'd0
+                                                    ,14: 4'd0
+                                                    ,15: 4'd0
+                                                    ,16: 4'd0
+                                                    ,17: 4'd0
+                                                    ,18: 4'd0
+                                                    ,19: 4'd0
+                                                    ,20: 4'd0
+                                                    ,21: 4'd0
+                                                    ,22: 4'd0
+                                                    ,23: 4'd0
+                                                    ,24: 4'd0
+                                                    ,25: 4'd0
+                                                    ,26: 4'd0
+                                                    ,27: 4'd0
+                                                    ,28: 4'd0
+                                                    ,29: 4'd0
+                                                    ,30: 4'd0
+                                                    ,31: 4'd0})}
+  ,1'b0
+  ,1'b0
+  ,4'd0
+  ,1'b0};
+    end else  if (en)  begin
+      c$writeControlSignal_app_arg_5 <= c$writeControlSignal_app_arg_4;
+    end
+  end
+  // register end
+
+  // register begin
+  always_ff @(posedge clk or  posedge  rst) begin : c$writeControlSignal_app_arg_6_register
+    if ( rst) begin
+      c$writeControlSignal_app_arg_6 <= {1'b0
+  ,3'd0
+  ,4'd0
+  ,{NTT256_types::array_of_32_logic_vector_4_to_lv('{0: 4'd0
+                                                    ,1: 4'd0
+                                                    ,2: 4'd0
+                                                    ,3: 4'd0
+                                                    ,4: 4'd0
+                                                    ,5: 4'd0
+                                                    ,6: 4'd0
+                                                    ,7: 4'd0
+                                                    ,8: 4'd0
+                                                    ,9: 4'd0
+                                                    ,10: 4'd0
+                                                    ,11: 4'd0
+                                                    ,12: 4'd0
+                                                    ,13: 4'd0
+                                                    ,14: 4'd0
+                                                    ,15: 4'd0
+                                                    ,16: 4'd0
+                                                    ,17: 4'd0
+                                                    ,18: 4'd0
+                                                    ,19: 4'd0
+                                                    ,20: 4'd0
+                                                    ,21: 4'd0
+                                                    ,22: 4'd0
+                                                    ,23: 4'd0
+                                                    ,24: 4'd0
+                                                    ,25: 4'd0
+                                                    ,26: 4'd0
+                                                    ,27: 4'd0
+                                                    ,28: 4'd0
+                                                    ,29: 4'd0
+                                                    ,30: 4'd0
+                                                    ,31: 4'd0})}
+  ,1'b0
+  ,1'b0
+  ,4'd0
+  ,1'b0};
+    end else  if (en)  begin
+      c$writeControlSignal_app_arg_6 <= c$writeControlSignal_app_arg_5;
+    end
+  end
+  // register end
+
+  // register begin
+  always_ff @(posedge clk or  posedge  rst) begin : c$writeControlSignal_app_arg_7_register
+    if ( rst) begin
+      c$writeControlSignal_app_arg_7 <= {1'b0
+  ,3'd0
+  ,4'd0
+  ,{NTT256_types::array_of_32_logic_vector_4_to_lv('{0: 4'd0
+                                                    ,1: 4'd0
+                                                    ,2: 4'd0
+                                                    ,3: 4'd0
+                                                    ,4: 4'd0
+                                                    ,5: 4'd0
+                                                    ,6: 4'd0
+                                                    ,7: 4'd0
+                                                    ,8: 4'd0
+                                                    ,9: 4'd0
+                                                    ,10: 4'd0
+                                                    ,11: 4'd0
+                                                    ,12: 4'd0
+                                                    ,13: 4'd0
+                                                    ,14: 4'd0
+                                                    ,15: 4'd0
+                                                    ,16: 4'd0
+                                                    ,17: 4'd0
+                                                    ,18: 4'd0
+                                                    ,19: 4'd0
+                                                    ,20: 4'd0
+                                                    ,21: 4'd0
+                                                    ,22: 4'd0
+                                                    ,23: 4'd0
+                                                    ,24: 4'd0
+                                                    ,25: 4'd0
+                                                    ,26: 4'd0
+                                                    ,27: 4'd0
+                                                    ,28: 4'd0
+                                                    ,29: 4'd0
+                                                    ,30: 4'd0
+                                                    ,31: 4'd0})}
+  ,1'b0
+  ,1'b0
+  ,4'd0
+  ,1'b0};
+    end else  if (en)  begin
+      c$writeControlSignal_app_arg_7 <= c$writeControlSignal_app_arg_6;
+    end
+  end
+  // register end
+
+  // register begin
+  always_ff @(posedge clk or  posedge  rst) begin : c$writeControlSignal_app_arg_8_register
+    if ( rst) begin
+      c$writeControlSignal_app_arg_8 <= {1'b0
+  ,3'd0
+  ,4'd0
+  ,{NTT256_types::array_of_32_logic_vector_4_to_lv('{0: 4'd0
+                                                    ,1: 4'd0
+                                                    ,2: 4'd0
+                                                    ,3: 4'd0
+                                                    ,4: 4'd0
+                                                    ,5: 4'd0
+                                                    ,6: 4'd0
+                                                    ,7: 4'd0
+                                                    ,8: 4'd0
+                                                    ,9: 4'd0
+                                                    ,10: 4'd0
+                                                    ,11: 4'd0
+                                                    ,12: 4'd0
+                                                    ,13: 4'd0
+                                                    ,14: 4'd0
+                                                    ,15: 4'd0
+                                                    ,16: 4'd0
+                                                    ,17: 4'd0
+                                                    ,18: 4'd0
+                                                    ,19: 4'd0
+                                                    ,20: 4'd0
+                                                    ,21: 4'd0
+                                                    ,22: 4'd0
+                                                    ,23: 4'd0
+                                                    ,24: 4'd0
+                                                    ,25: 4'd0
+                                                    ,26: 4'd0
+                                                    ,27: 4'd0
+                                                    ,28: 4'd0
+                                                    ,29: 4'd0
+                                                    ,30: 4'd0
+                                                    ,31: 4'd0})}
+  ,1'b0
+  ,1'b0
+  ,4'd0
+  ,1'b0};
+    end else  if (en)  begin
+      c$writeControlSignal_app_arg_8 <= c$writeControlSignal_app_arg_7;
+    end
+  end
+  // register end
+
+  // register begin
+  always_ff @(posedge clk or  posedge  rst) begin : c$writeControlSignal_app_arg_9_register
+    if ( rst) begin
+      c$writeControlSignal_app_arg_9 <= {1'b0
+  ,3'd0
+  ,4'd0
+  ,{NTT256_types::array_of_32_logic_vector_4_to_lv('{0: 4'd0
+                                                    ,1: 4'd0
+                                                    ,2: 4'd0
+                                                    ,3: 4'd0
+                                                    ,4: 4'd0
+                                                    ,5: 4'd0
+                                                    ,6: 4'd0
+                                                    ,7: 4'd0
+                                                    ,8: 4'd0
+                                                    ,9: 4'd0
+                                                    ,10: 4'd0
+                                                    ,11: 4'd0
+                                                    ,12: 4'd0
+                                                    ,13: 4'd0
+                                                    ,14: 4'd0
+                                                    ,15: 4'd0
+                                                    ,16: 4'd0
+                                                    ,17: 4'd0
+                                                    ,18: 4'd0
+                                                    ,19: 4'd0
+                                                    ,20: 4'd0
+                                                    ,21: 4'd0
+                                                    ,22: 4'd0
+                                                    ,23: 4'd0
+                                                    ,24: 4'd0
+                                                    ,25: 4'd0
+                                                    ,26: 4'd0
+                                                    ,27: 4'd0
+                                                    ,28: 4'd0
+                                                    ,29: 4'd0
+                                                    ,30: 4'd0
+                                                    ,31: 4'd0})}
+  ,1'b0
+  ,1'b0
+  ,4'd0
+  ,1'b0};
+    end else  if (en)  begin
+      c$writeControlSignal_app_arg_9 <= c$writeControlSignal_app_arg_8;
+    end
+  end
+  // register end
+
+  assign c$i_1828 = stateSignal.NTTState_sel3;
+
+  assign c$inputBase_case_alt = $unsigned({{(64-4) {1'b0}},c$i_1828});
+
+  assign c$vec_1 = ('{8 {64'sd0}});
 
   // imap begin
+  genvar n_1;
+  generate
+  for (n_1=0; n_1 < $size(result_6); n_1 = n_1 + 1) begin : imap
+    logic [2:0] i;
+    assign i = n_1;
+    logic signed [63:0] imap_in;
+    assign imap_in = $signed(c$vec_1[n_1]);
+    logic [7:0] imap_out;
+    logic [7:0] c$case_alt_9;
+    logic [7:0] result_21;
+    logic [7:0] c$case_alt_10;
+    logic signed [63:0] c$app_arg_13;
+    logic [7:0] c$case_alt_11;
+    logic signed [63:0] c$app_arg_14;
+    logic [7:0] c$case_alt_12;
+    logic signed [63:0] c$app_arg_15;
+    logic [7:0] c$case_alt_13;
+    logic signed [63:0] c$app_arg_16;
+    logic [7:0] c$case_alt_14;
+    logic signed [63:0] c$app_arg_17;
+    logic [7:0] c$case_alt_15;
+    logic signed [63:0] c$app_arg_18;
+    logic signed [63:0] c$app_arg_19;
+    logic [7:0] result_22;
+    logic [7:0] \c$rem#_out_app_arg ;
+    logic signed [63:0] \c$rem#_out_app_arg_0 ;
+    logic [7:0] \c$rem#_arg2 ;
+    logic [7:0] \c$rem#_arg2_case_alt ;
+    logic [7:0] \c$rem#_arg2_case_alt_0 ;
+    logic [7:0] \c$rem#_arg2_case_alt_1 ;
+    logic [7:0] \c$rem#_arg2_case_alt_2 ;
+    logic \c$rem#_arg2_case_scrut ;
+    logic \c$rem#_arg2_case_scrut_0 ;
+    logic \c$rem#_arg2_case_scrut_1 ;
+    logic \c$rem#_arg2_case_scrut_2 ;
+    logic \c$rem#_arg2_case_scrut_3 ;
+    logic [7:0] c$i_1832;
+    logic [7:0] c$i_1834;
+    logic [7:0] c$i_1836;
+    logic [7:0] c$i_1838;
+    logic [7:0] c$i_1841;
+    logic [7:0] c$i_1844;
+    logic [7:0] c$i_1846;
+    assign imap_out = c$case_alt_9;
+
+    assign c$case_alt_9 = (stateSignal.NTTState_sel2 == 3'd0) ? 8'd1 : result_21;
+
+    assign result_21 = \c$rem#_arg2_case_scrut_3  ? ($unsigned(c$app_arg_13[0+:8])) : c$case_alt_10;
+
+    assign c$case_alt_10 = \c$rem#_arg2_case_scrut_2  ? ($unsigned(c$app_arg_14[0+:8])) : c$case_alt_11;
+
+    assign c$i_1832 = (8'd2 + result_22);
+
+    assign c$app_arg_13 = $unsigned({{(64-8) {1'b0}},c$i_1832});
+
+    assign c$case_alt_11 = \c$rem#_arg2_case_scrut_1  ? ($unsigned(c$app_arg_15[0+:8])) : c$case_alt_12;
+
+    assign c$i_1834 = (8'd4 + result_22);
+
+    assign c$app_arg_14 = $unsigned({{(64-8) {1'b0}},c$i_1834});
+
+    assign c$case_alt_12 = \c$rem#_arg2_case_scrut_0  ? ($unsigned(c$app_arg_16[0+:8])) : c$case_alt_13;
+
+    assign c$i_1836 = (8'd8 + result_22);
+
+    assign c$app_arg_15 = $unsigned({{(64-8) {1'b0}},c$i_1836});
+
+    assign c$case_alt_13 = \c$rem#_arg2_case_scrut  ? ($unsigned(c$app_arg_17[0+:8])) : c$case_alt_14;
+
+    assign c$i_1838 = (8'd16 + result_22);
+
+    assign c$app_arg_16 = $unsigned({{(64-8) {1'b0}},c$i_1838});
+
+    assign c$case_alt_14 = (stateSignal.NTTState_sel2 == 3'd6) ? ($unsigned(c$app_arg_18[0+:8])) : c$case_alt_15;
+
+    assign c$i_1841 = (8'd32 + result_22);
+
+    assign c$app_arg_17 = $unsigned({{(64-8) {1'b0}},c$i_1841});
+
+    assign c$case_alt_15 = (stateSignal.NTTState_sel2 == 3'd7) ? ($unsigned(c$app_arg_19[0+:8])) : ({8 {1'bx}});
+
+    assign c$i_1844 = (8'd64 + result_22);
+
+    assign c$app_arg_18 = $unsigned({{(64-8) {1'b0}},c$i_1844});
+
+    assign c$i_1846 = (8'd128 + \c$rem#_out_app_arg );
+
+    assign c$app_arg_19 = $unsigned({{(64-8) {1'b0}},c$i_1846});
+
+    assign result_22 = \c$rem#_out_app_arg  % \c$rem#_arg2 ;
+
+    assign \c$rem#_out_app_arg  = inputBase + ($unsigned(\c$rem#_out_app_arg_0 [0+:8]));
+
+    assign \c$rem#_out_app_arg_0  = $unsigned({{(64-3) {1'b0}},i});
+
+    assign \c$rem#_arg2  = \c$rem#_arg2_case_scrut_3  ? 8'd2 : \c$rem#_arg2_case_alt ;
+
+    assign \c$rem#_arg2_case_alt  = \c$rem#_arg2_case_scrut_2  ? 8'd4 : \c$rem#_arg2_case_alt_0 ;
+
+    assign \c$rem#_arg2_case_alt_0  = \c$rem#_arg2_case_scrut_1  ? 8'd8 : \c$rem#_arg2_case_alt_1 ;
+
+    assign \c$rem#_arg2_case_alt_1  = \c$rem#_arg2_case_scrut_0  ? 8'd16 : \c$rem#_arg2_case_alt_2 ;
+
+    assign \c$rem#_arg2_case_alt_2  = \c$rem#_arg2_case_scrut  ? 8'd32 : 8'd64;
+
+    assign \c$rem#_arg2_case_scrut  = stateSignal.NTTState_sel2 == 3'd5;
+
+    assign \c$rem#_arg2_case_scrut_0  = stateSignal.NTTState_sel2 == 3'd4;
+
+    assign \c$rem#_arg2_case_scrut_1  = stateSignal.NTTState_sel2 == 3'd3;
+
+    assign \c$rem#_arg2_case_scrut_2  = stateSignal.NTTState_sel2 == 3'd2;
+
+    assign \c$rem#_arg2_case_scrut_3  = stateSignal.NTTState_sel2 == 3'd1;
+
+
+    assign result_6[n_1] = imap_out;
+  end
+  endgenerate
+  // imap end
+
+  assign inputBase = ($unsigned(c$inputBase_case_alt[0+:8])) * 8'd8;
+
+  assign result_7 = (~ c$controlSignal_case_alt) ? ('{8 {8'd0}}) : result_6;
+
+  Component_NTT_topEntity_twiddleMemory Component_NTT_topEntity_twiddleMemory_result_8
+    ( .result (result_8)
+    , .c$x_bindCsr (clk)
+    , .c$x_bindCsr_0 (rst)
+    , .c$x_bindCsr_1 (en)
+    , .eta (result_7) );
+
+  assign c$zipWith_arg5 = readControlReg.CoeffControl_sel4 ? (NTT256_types::array_of_8_logic_vector_23_from_lv(ramBanks[(64'sd3)])) : (NTT256_types::array_of_8_logic_vector_23_from_lv(ramBanks[(64'sd2)]));
+
+  assign c$zipWith_arg5_0 = readControlReg.CoeffControl_sel4 ? (NTT256_types::array_of_8_logic_vector_23_from_lv(ramBanks[(64'sd1)])) : (NTT256_types::array_of_8_logic_vector_23_from_lv(ramBanks[(64'sd0)]));
+
+  // zipWith begin
+  genvar n_2;
+  generate
+  for (n_2 = 0; n_2 < $size(result_9); n_2 = n_2 + 1) begin : zipWith
+    logic [22:0] zipWith_in1;
+    assign zipWith_in1 = c$zipWith_arg5[n_2];
+    logic [22:0] zipWith_in2;
+    assign zipWith_in2 = result_8[n_2];
+    NTT256_types::Tuple2_2 zipWith_out;
+    assign zipWith_out = {zipWith_in1,zipWith_in2};
+
+
+    assign result_9[n_2] = zipWith_out;
+  end
+  endgenerate
+  // zipWith end
+
+  // zipWith begin
+  genvar n_3;
+  generate
+  for (n_3 = 0; n_3 < $size(result_10); n_3 = n_3 + 1) begin : zipWith_0
+    logic [22:0] zipWith_in1_0;
+    assign zipWith_in1_0 = c$zipWith_arg5_0[n_3];
+    NTT256_types::Tuple2_2 zipWith_in2_0;
+    assign zipWith_in2_0 = result_9[n_3];
+    NTT256_types::Tuple3 zipWith_out_0;
+    logic [22:0] b1;
+    logic [22:0] c1;
+    NTT256_types::Tuple3 c$case_alt_16;
+    assign zipWith_out_0 = c$case_alt_16;
+
+    assign b1 = zipWith_in2_0.Tuple2_2_sel0;
+
+    assign c1 = zipWith_in2_0.Tuple2_2_sel1;
+
+    assign c$case_alt_16 = {zipWith_in1_0,b1,c1};
+
+
+    assign result_10[n_3] = zipWith_out_0;
+  end
+  endgenerate
+  // zipWith end
+
+  // unconcat begin
+  genvar n_4;
+  generate
+    for (n_4 = 0; n_4 < $size(ramBanks); n_4 = n_4 + 1) begin : unconcat
+      assign ramBanks[n_4] = {NTT256_types::array_of_8_logic_vector_23_to_lv(result_13[(n_4 * 8) : ((n_4 * 8) + 8 - 1)])};
+    end
+  endgenerate
+  // unconcat end
+
+  assign result_11 = (~ readControlReg.CoeffControl_sel0) ? ('{8 {{23'd0,23'd0,23'd0}}}) : result_10;
+
+  // register begin
+  always_ff @(posedge clk or  posedge  rst) begin : c$x_app_arg_register
+    if ( rst) begin
+      c$x_app_arg <= '{0: {23'd0,23'd0,23'd0}
+   ,1: {23'd0,23'd0,23'd0}
+   ,2: {23'd0,23'd0,23'd0}
+   ,3: {23'd0,23'd0,23'd0}
+   ,4: {23'd0,23'd0,23'd0}
+   ,5: {23'd0,23'd0,23'd0}
+   ,6: {23'd0,23'd0,23'd0}
+   ,7: {23'd0,23'd0,23'd0}};
+    end else  if (en)  begin
+      c$x_app_arg <= result_11;
+    end
+  end
+  // register end
+
+  assign c$vec_2 = (c$x_app_arg);
+
+  // map begin
   genvar n_5;
   generate
-  for (n_5=0; n_5 < $size(result_16); n_5 = n_5 + 1) begin : imap_0
-    logic [2:0] i_0;
-    assign i_0 = n_5;
-    logic [29:0] imap_in_0;
-    assign imap_in_0 = c$vec_2[n_5];
-    logic [29:0] imap_out_0;
+  for (n_5=0; n_5 < $size(c$ds1_app_arg); n_5 = n_5 + 1) begin : map
+    NTT256_types::Tuple3 map_in;
+    assign map_in = c$vec_2[n_5];
+    NTT256_types::Tuple2_2 map_out;
+    NTT256_types::Tuple2_2 result_24 = {23'd0,23'd0};
+    logic [22:0] c$app_arg_20;
+    logic [22:0] c$app_arg_21;
+    logic [23:0] difference;
+    logic [23:0] result_25;
+    logic [23:0] reduced;
+    logic [23:0] total;
+    NTT256_types::Tuple2_4 ds = {24'd0,24'd0};
+    logic [23:0] c$ds_app_arg_0;
+    logic [22:0] t;
+    logic [23:0] c$ds_app_arg_1;
+    logic [22:0] a;
+    NTT256_types::Tuple2_2 ds_0 = {23'd0,23'd0};
+    logic [24:0] c$case_alt_17;
+    NTT256_types::Mont3 c$ds_app_arg_2 = {23'd0,25'd0};
+    NTT256_types::Mont3Low packet = {23'd0,25'd0,2'd0};
+    NTT256_types::Mont2 c$packet_app_arg = {23'd0,22'd0,24'd0,26'd0,24'd0};
+    logic [23:0] c$app_arg_22;
+    logic [23:0] m;
+    logic [45:0] x;
+    NTT256_types::Mont1 c$packet_app_arg_0 = {23'd0,46'd0,24'd0};
+    logic [22:0] a_0;
+    logic [23:0] c$app_arg_23;
+    logic [45:0] x_0;
+    NTT256_types::Tuple2_5 ds_1 = {23'd0,46'd0};
+    NTT256_types::MulPartial3 c$ds_app_arg_3 = {23'd0,35'd0,34'd0};
+    NTT256_types::MulPartial2 c$ds_app_arg_4 = {23'd0,29'd0,29'd0,29'd0,28'd0};
+    NTT256_types::MulPartial1 c$ds_app_arg_5 = {23'd0,26'd0,26'd0,26'd0,26'd0,26'd0,26'd0,26'd0,25'd0};
+    logic [22:0] a_1;
+    logic [22:0] b;
+    logic [22:0] zeta;
+    logic [24:0] c$app_arg_24;
+    logic [25:0] c$app_arg_25;
+    logic [25:0] c$app_arg_26;
+    logic [25:0] c$app_arg_27;
+    logic [25:0] c$app_arg_28;
+    logic [25:0] c$app_arg_29;
+    logic [25:0] c$app_arg_30;
+    logic [25:0] c$app_arg_31;
+    NTT256_types::Tuple2_2 result_23;
+    logic [23:0] c$bv;
+    logic [23:0] c$bv_0;
+    logic [1:0] c$bv_1;
+    logic [21:0] c$bv_2;
+    logic [23:0] c$bv_3;
+    logic [23:0] c$bv_4;
+    logic [25:0] c$bv_5;
+    logic [45:0] c$bv_6;
+    logic [23:0] c$bv_7;
+    logic [22:0] c$bv_8;
+    logic [23:0] c$bv_9;
+    logic [12:0] c$bv_10;
+    logic [23:0] c$bv_11;
+    logic [10:0] c$bv_12;
+    logic [23:0] c$bv_13;
+    logic [23:0] c$bv_14;
+    logic [10:0] c$bv_15;
+    logic [23:0] c$bv_16;
+    logic [34:0] c$bv_17;
+    logic [33:0] c$bv_18;
+    logic [28:0] c$bv_19;
+    logic [28:0] c$bv_20;
+    logic [28:0] c$bv_21;
+    logic [27:0] c$bv_22;
+    logic [25:0] c$bv_23;
+    logic [25:0] c$bv_24;
+    logic [25:0] c$bv_25;
+    logic [25:0] c$bv_26;
+    logic [25:0] c$bv_27;
+    logic [25:0] c$bv_28;
+    logic [25:0] c$bv_29;
+    logic [24:0] c$bv_30;
+    logic [22:0] c$bv_31;
+    logic [22:0] c$bv_32;
+    logic [22:0] c$bv_33;
+    logic [22:0] c$bv_34;
+    logic [22:0] c$bv_35;
+    logic [22:0] c$bv_36;
+    logic [22:0] c$bv_37;
+    assign map_out = result_23;
+
+    // register begin
+    always_ff @(posedge clk or  posedge  rst) begin : result_24_register
+      if ( rst) begin
+        result_24 <= {23'd0,23'd0};
+      end else  if (en)  begin
+        result_24 <= {result_25[0+:23],c$app_arg_20};
+      end
+    end
+    // register end
+
+    assign c$bv = ((difference));
+
+    assign c$app_arg_20 = ((c$bv[(64'sd23)]) == (1'b1)) ? (c$app_arg_21 + 23'd8380417) : c$app_arg_21;
+
+    assign c$app_arg_21 = difference[0+:23];
+
+    assign difference = ds.Tuple2_4_sel1;
+
+    assign c$bv_0 = ((reduced));
+
+    assign result_25 = ((c$bv_0[(64'sd23)]) == (1'b1)) ? total : reduced;
+
+    assign reduced = total - 24'd8380417;
+
+    assign total = ds.Tuple2_4_sel0;
+
+    // register begin
+    always_ff @(posedge clk or  posedge  rst) begin : ds_register
+      if ( rst) begin
+        ds <= {24'd0,24'd0};
+      end else  if (en)  begin
+        ds <= {c$ds_app_arg_1 + c$ds_app_arg_0,c$ds_app_arg_1 - c$ds_app_arg_0};
+      end
+    end
+    // register end
+
+    assign c$ds_app_arg_0 = {{(24-23) {1'b0}},t};
+
+    assign t = ds_0.Tuple2_2_sel1;
+
+    assign c$ds_app_arg_1 = {{(24-23) {1'b0}},a};
+
+    assign a = ds_0.Tuple2_2_sel0;
+
+    // register begin
+    always_ff @(posedge clk or  posedge  rst) begin : ds_0_register
+      if ( rst) begin
+        ds_0 <= {23'd0,23'd0};
+      end else  if (en)  begin
+        ds_0 <= {c$ds_app_arg_2.Mont3_sel0,c$case_alt_17[0+:23]};
+      end
+    end
+    // register end
+
+    assign c$case_alt_17 = (c$ds_app_arg_2.Mont3_sel1 >= 25'd8380417) ? (c$ds_app_arg_2.Mont3_sel1 - 25'd8380417) : c$ds_app_arg_2.Mont3_sel1;
+
+    assign c$bv_1 = packet.Mont3Low_sel2;
+
+    // register begin
+    always_ff @(posedge clk or  posedge  rst) begin : c$ds_app_arg_2_register
+      if ( rst) begin
+        c$ds_app_arg_2 <= {23'd0,25'd0};
+      end else  if (en)  begin
+        c$ds_app_arg_2 <= {packet.Mont3Low_sel0
+    ,packet.Mont3Low_sel1 + ({{(25-2) {1'b0}},packet.Mont3Low_sel2})};
+      end
+    end
+    // register end
+
+    assign c$bv_2 = c$packet_app_arg.Mont2_sel1;
+
+    assign c$bv_3 = c$packet_app_arg.Mont2_sel2;
+
+    assign c$bv_4 = c$packet_app_arg.Mont2_sel4;
+
+    assign c$bv_5 = ((c$packet_app_arg.Mont2_sel3 - ({{(26-24) {1'b0}},c$packet_app_arg.Mont2_sel4})) >> (64'sd24));
+
+    // register begin
+    always_ff @(posedge clk or  posedge  rst) begin : packet_register
+      if ( rst) begin
+        packet <= {23'd0,25'd0,2'd0};
+      end else  if (en)  begin
+        packet <= {c$packet_app_arg.Mont2_sel0
+    ,({{(25-22) {1'b0}},c$packet_app_arg.Mont2_sel1}) + ({{(25-24) {1'b0}},c$packet_app_arg.Mont2_sel2})
+    ,c$bv_5[0+:2]};
+      end
+    end
+    // register end
+
+    assign c$bv_6 = (x >> (64'sd24));
+
+    assign c$bv_7 = (m >> (64'sd1));
+
+    assign c$bv_8 = (c$bv_7[0+:23]);
+
+    assign c$bv_9 = (m >> (64'sd11));
+
+    assign c$bv_10 = (c$bv_9[0+:13]);
+
+    assign c$bv_11 = (x[0+:24]);
+
+    assign c$bv_12 = (m[0+:11]);
+
+    // register begin
+    always_ff @(posedge clk or  posedge  rst) begin : c$packet_app_arg_register
+      if ( rst) begin
+        c$packet_app_arg <= {23'd0,22'd0,24'd0,26'd0,24'd0};
+      end else  if (en)  begin
+        c$packet_app_arg <= {c$packet_app_arg_0.Mont1_sel0
+    ,c$bv_6[0+:22]
+    ,({{(24-23) {1'b0}},(c$bv_7[0+:23])}) - ({{(24-13) {1'b0}},(c$bv_9[0+:13])})
+    ,(({{(26-24) {1'b0}},(x[0+:24])}) + ({{(26-24) {1'b0}},m})) + ({{(26-24) {1'b0}},c$app_arg_22})
+    ,({{(24-11) {1'b0}},(m[0+:11])}) << (64'sd13)};
+      end
+    end
+    // register end
+
+    assign c$bv_13 = ((m));
+
+    assign c$app_arg_22 = ((c$bv_13[(64'sd0)]) == (1'b1)) ? 24'd8388608 : 24'd0;
+
+    assign m = c$packet_app_arg_0.Mont1_sel2;
+
+    assign x = c$packet_app_arg_0.Mont1_sel1;
+
+    assign c$bv_14 = (x_0[0+:24]);
+
+    assign c$bv_15 = (c$bv_14[0+:11]);
+
+    // register begin
+    always_ff @(posedge clk or  posedge  rst) begin : c$packet_app_arg_0_register
+      if ( rst) begin
+        c$packet_app_arg_0 <= {23'd0,46'd0,24'd0};
+      end else  if (en)  begin
+        c$packet_app_arg_0 <= {a_0
+    ,x_0
+    ,(c$app_arg_23 - (({{(24-11) {1'b0}},(c$bv_14[0+:11])}) << (64'sd13))) - (x_0[0+:24])};
+      end
+    end
+    // register end
+
+    assign a_0 = ds_1.Tuple2_5_sel0;
+
+    assign c$bv_16 = (((x_0[0+:24])));
+
+    assign c$app_arg_23 = ((c$bv_16[(64'sd0)]) == (1'b1)) ? 24'd8388608 : 24'd0;
+
+    assign x_0 = ds_1.Tuple2_5_sel1;
+
+    assign c$bv_17 = c$ds_app_arg_3.MulPartial3_sel1;
+
+    assign c$bv_18 = c$ds_app_arg_3.MulPartial3_sel2;
+
+    // register begin
+    always_ff @(posedge clk or  posedge  rst) begin : ds_1_register
+      if ( rst) begin
+        ds_1 <= {23'd0,46'd0};
+      end else  if (en)  begin
+        ds_1 <= {c$ds_app_arg_3.MulPartial3_sel0
+    ,({{(46-35) {1'b0}},c$ds_app_arg_3.MulPartial3_sel1}) + (({{(46-34) {1'b0}},c$ds_app_arg_3.MulPartial3_sel2}) << (64'sd12))};
+      end
+    end
+    // register end
+
+    assign c$bv_19 = c$ds_app_arg_4.MulPartial2_sel1;
+
+    assign c$bv_20 = c$ds_app_arg_4.MulPartial2_sel2;
+
+    assign c$bv_21 = c$ds_app_arg_4.MulPartial2_sel3;
+
+    assign c$bv_22 = c$ds_app_arg_4.MulPartial2_sel4;
+
+    // register begin
+    always_ff @(posedge clk or  posedge  rst) begin : c$ds_app_arg_3_register
+      if ( rst) begin
+        c$ds_app_arg_3 <= {23'd0,35'd0,34'd0};
+      end else  if (en)  begin
+        c$ds_app_arg_3 <= {c$ds_app_arg_4.MulPartial2_sel0
+    ,({{(35-29) {1'b0}},c$ds_app_arg_4.MulPartial2_sel1}) + (({{(35-29) {1'b0}},c$ds_app_arg_4.MulPartial2_sel2}) << (64'sd6))
+    ,({{(34-29) {1'b0}},c$ds_app_arg_4.MulPartial2_sel3}) + (({{(34-28) {1'b0}},c$ds_app_arg_4.MulPartial2_sel4}) << (64'sd6))};
+      end
+    end
+    // register end
+
+    assign c$bv_23 = c$ds_app_arg_5.MulPartial1_sel1;
+
+    assign c$bv_24 = c$ds_app_arg_5.MulPartial1_sel2;
+
+    assign c$bv_25 = c$ds_app_arg_5.MulPartial1_sel3;
+
+    assign c$bv_26 = c$ds_app_arg_5.MulPartial1_sel4;
+
+    assign c$bv_27 = c$ds_app_arg_5.MulPartial1_sel5;
+
+    assign c$bv_28 = c$ds_app_arg_5.MulPartial1_sel6;
+
+    assign c$bv_29 = c$ds_app_arg_5.MulPartial1_sel7;
+
+    assign c$bv_30 = c$ds_app_arg_5.MulPartial1_sel8;
+
+    // register begin
+    always_ff @(posedge clk or  posedge  rst) begin : c$ds_app_arg_4_register
+      if ( rst) begin
+        c$ds_app_arg_4 <= {23'd0,29'd0,29'd0,29'd0,28'd0};
+      end else  if (en)  begin
+        c$ds_app_arg_4 <= {c$ds_app_arg_5.MulPartial1_sel0
+    ,({{(29-26) {1'b0}},c$ds_app_arg_5.MulPartial1_sel1}) + (({{(29-26) {1'b0}},c$ds_app_arg_5.MulPartial1_sel2}) << (64'sd3))
+    ,({{(29-26) {1'b0}},c$ds_app_arg_5.MulPartial1_sel3}) + (({{(29-26) {1'b0}},c$ds_app_arg_5.MulPartial1_sel4}) << (64'sd3))
+    ,({{(29-26) {1'b0}},c$ds_app_arg_5.MulPartial1_sel5}) + (({{(29-26) {1'b0}},c$ds_app_arg_5.MulPartial1_sel6}) << (64'sd3))
+    ,({{(28-26) {1'b0}},c$ds_app_arg_5.MulPartial1_sel7}) + (({{(28-25) {1'b0}},c$ds_app_arg_5.MulPartial1_sel8}) << (64'sd3))};
+      end
+    end
+    // register end
+
+    // register begin
+    always_ff @(posedge clk or  posedge  rst) begin : c$ds_app_arg_5_register
+      if ( rst) begin
+        c$ds_app_arg_5 <= {23'd0,26'd0,26'd0,26'd0,26'd0,26'd0,26'd0,26'd0,25'd0};
+      end else  if (en)  begin
+        c$ds_app_arg_5 <= {a_1
+    ,c$app_arg_31
+    ,c$app_arg_30
+    ,c$app_arg_29
+    ,c$app_arg_28
+    ,c$app_arg_27
+    ,c$app_arg_26
+    ,c$app_arg_25
+    ,c$app_arg_24};
+      end
+    end
+    // register end
+
+    assign a_1 = map_in.Tuple3_sel0;
+
+    assign b = map_in.Tuple3_sel1;
+
+    assign zeta = map_in.Tuple3_sel2;
+
+    assign c$bv_31 = (b >> (64'sd21));
+
+    assign c$app_arg_24 = zeta * (c$bv_31[0+:2]);
+
+    assign c$bv_32 = (b >> (64'sd18));
+
+    assign c$app_arg_25 = zeta * (c$bv_32[0+:3]);
+
+    assign c$bv_33 = (b >> (64'sd15));
+
+    assign c$app_arg_26 = zeta * (c$bv_33[0+:3]);
+
+    assign c$bv_34 = (b >> (64'sd12));
+
+    assign c$app_arg_27 = zeta * (c$bv_34[0+:3]);
+
+    assign c$bv_35 = (b >> (64'sd9));
+
+    assign c$app_arg_28 = zeta * (c$bv_35[0+:3]);
+
+    assign c$bv_36 = (b >> (64'sd6));
+
+    assign c$app_arg_29 = zeta * (c$bv_36[0+:3]);
+
+    assign c$bv_37 = (b >> (64'sd3));
+
+    assign c$app_arg_30 = zeta * (c$bv_37[0+:3]);
+
+    assign c$app_arg_31 = zeta * (b[0+:3]);
+
+    assign result_23 = result_24;
+
+
+    assign c$ds1_app_arg[n_5] = map_out;
+  end
+  endgenerate
+  // map end
+
+  assign result_12 = c$ds_case_alt[896:896] ? load : result_15;
+
+  Component_NTT_topEntity_coeffMemory Component_NTT_topEntity_coeffMemory_result_13
+    ( .result (result_13)
+    , .c$memoryOutputs_bindCsr (clk)
+    , .c$memoryOutputs_bindCsr_0 (rst)
+    , .c$memoryOutputs_bindCsr_1 (en)
+    , .eta (c$ds_case_alt_0)
+    , .eta1 (result_12) );
+
+  assign load = NTT256_types::array_of_32_logic_vector_28_from_lv(c$ds_case_alt[895:0]);
+
+  assign c$vec_3 = ('{32 {{1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}}});
+
+  // imap begin
+  genvar n_6;
+  generate
+  for (n_6=0; n_6 < $size(result_14); n_6 = n_6 + 1) begin : imap_0
+    logic [4:0] i_0;
+    assign i_0 = n_6;
+    logic [27:0] imap_in_0;
+    assign imap_in_0 = c$vec_3[n_6];
+    logic [27:0] imap_out_0;
     logic signed [63:0] c$ramNumber_app_arg;
     logic signed [63:0] c$ds9_app_arg;
-    logic [22:0] c$app_arg_20;
-    logic [29:0] result_22;
+    logic [22:0] c$app_arg_32;
+    logic [27:0] result_26;
     logic signed [63:0] \a# ;
     logic signed [63:0] \b# ;
     logic [7:0] ramNumber;
     logic ramIsUpper;
     logic [7:0] localRamNumber;
-    NTT256_types::Tuple2_0 ds9;
-    logic [7:0] c$i_1120;
-    logic [7:0] c$bv;
+    NTT256_types::Tuple2_2 ds9;
+    logic [7:0] c$i_1995;
+    logic [7:0] c$bv_38;
     logic signed [63:0] result_selection_res;
     logic c$dtt_rhs_1;
-    logic [0:0] c$i_1123;
-    assign imap_out_0 = result_22;
+    logic [2:0] c$i_1998;
+    assign imap_out_0 = result_26;
 
-    assign c$ramNumber_app_arg = $unsigned({{(64-3) {1'b0}},i_0});
+    assign c$ramNumber_app_arg = $unsigned({{(64-5) {1'b0}},i_0});
 
-    assign c$i_1120 = (localRamNumber >> (64'sd1));
+    assign c$i_1995 = (localRamNumber >> (64'sd1));
 
-    assign c$ds9_app_arg = $unsigned({{(64-8) {1'b0}},c$i_1120});
+    assign c$ds9_app_arg = $unsigned({{(64-8) {1'b0}},c$i_1995});
 
-    assign c$bv = ((localRamNumber));
+    assign c$bv_38 = ((localRamNumber));
 
-    assign c$app_arg_20 = ((c$bv[(64'sd0)]) == (1'b1)) ? ds9.Tuple2_0_sel1 : ds9.Tuple2_0_sel0;
+    assign c$app_arg_32 = ((c$bv_38[(64'sd0)]) == (1'b1)) ? ds9.Tuple2_2_sel1 : ds9.Tuple2_2_sel0;
 
     assign result_selection_res = (\a#  == \b# ) ? 64'sd1 : 64'sd0;
 
     always_comb begin
       case(result_selection_res)
-        64'sd1 : result_22 = {1'b1,{row
-                                   ,c$app_arg_20}};
-        default : result_22 = {1'b0,29'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
+        64'sd1 : result_26 = {1'b1,{row
+                                   ,c$app_arg_32}};
+        default : result_26 = {1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx};
       endcase
     end
 
@@ -1913,757 +3105,271 @@ module NTT256
 
     assign ramNumber = $unsigned(c$ramNumber_app_arg[0+:8]);
 
-    assign ramIsUpper = ramNumber >= 8'd4;
+    assign ramIsUpper = ramNumber >= 8'd16;
 
-    assign localRamNumber = ramIsUpper ? (ramNumber - 8'd4) : ramNumber;
+    assign localRamNumber = ramIsUpper ? (ramNumber - 8'd16) : ramNumber;
 
-    assign c$i_1123 = ($unsigned(c$ds9_app_arg[0+:1]));
+    assign c$i_1998 = ($unsigned(c$ds9_app_arg[0+:3]));
 
-    assign ds9 = c$computeCommands_app_arg[($unsigned({{(64-1) {1'b0}},c$i_1123}))];
+    assign ds9 = c$ds1_app_arg[($unsigned({{(64-3) {1'b0}},c$i_1998}))];
 
 
-    assign result_16[n_5] = imap_out_0;
+    assign result_14[n_6] = imap_out_0;
   end
   endgenerate
   // imap end
 
   assign row = writeControlSignal.CoeffControl_sel6;
 
-  assign result_17 = (~ writeControlSignal.CoeffControl_sel0) ? ('{8 {{1'b0,29'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}}}) : result_16;
+  assign result_15 = (~ writeControlSignal.CoeffControl_sel0) ? ('{32 {{1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}}}) : result_14;
 
-  assign c$vec_3 = (c$x_app_arg);
-
-  // map begin
-  genvar n_6;
-  generate
-  for (n_6=0; n_6 < $size(c$computeCommands_app_arg); n_6 = n_6 + 1) begin : map
-    NTT256_types::Tuple3 map_in;
-    assign map_in = c$vec_3[n_6];
-    NTT256_types::Tuple2_0 map_out;
-    logic [22:0] a;
-    logic [22:0] b;
-    logic [22:0] zeta;
-    logic [24:0] c$app_arg_21;
-    logic [25:0] c$app_arg_22;
-    logic [25:0] c$app_arg_23;
-    logic [25:0] c$app_arg_24;
-    logic [25:0] c$app_arg_25;
-    logic [25:0] c$app_arg_26;
-    logic [25:0] c$app_arg_27;
-    logic [25:0] c$app_arg_28;
-    NTT256_types::MulPartial1 c$ds_app_arg = {23'd0,26'd0,26'd0,26'd0,26'd0,26'd0,26'd0,26'd0,25'd0};
-    NTT256_types::MulPartial2 c$ds_app_arg_0 = {23'd0,29'd0,29'd0,29'd0,28'd0};
-    NTT256_types::MulPartial3 c$ds_app_arg_1 = {23'd0,35'd0,34'd0};
-    logic [23:0] c$app_arg_29;
-    NTT256_types::Mont1 c$packet_app_arg = {23'd0,46'd0,24'd0};
-    logic [23:0] c$app_arg_30;
-    logic [23:0] m;
-    logic [45:0] x;
-    NTT256_types::Mont2 c$packet_app_arg_0 = {23'd0,22'd0,24'd0,26'd0,24'd0};
-    NTT256_types::Mont3 c$ds_app_arg_2 = {23'd0,25'd0};
-    logic [24:0] c$case_alt_17;
-    logic [23:0] sumWide;
-    logic [22:0] result_25;
-    logic [22:0] c$app_arg_31;
-    logic [22:0] a_0;
-    logic [45:0] x_0;
-    NTT256_types::Mont3Low packet = {23'd0,25'd0,2'd0};
-    logic [22:0] a_1;
-    logic [22:0] t;
-    NTT256_types::Tuple2_4 ds = {23'd0,46'd0};
-    NTT256_types::Tuple2_0 ds_0 = {23'd0,23'd0};
-    NTT256_types::Tuple2_0 result_24 = {23'd0,23'd0};
-    NTT256_types::Tuple2_0 result_23;
-    logic [22:0] c$bv_0;
-    logic [22:0] c$bv_1;
-    logic [22:0] c$bv_2;
-    logic [22:0] c$bv_3;
-    logic [22:0] c$bv_4;
-    logic [22:0] c$bv_5;
-    logic [22:0] c$bv_6;
-    logic [25:0] c$bv_7;
-    logic [25:0] c$bv_8;
-    logic [25:0] c$bv_9;
-    logic [25:0] c$bv_10;
-    logic [25:0] c$bv_11;
-    logic [25:0] c$bv_12;
-    logic [25:0] c$bv_13;
-    logic [24:0] c$bv_14;
-    logic [28:0] c$bv_15;
-    logic [28:0] c$bv_16;
-    logic [28:0] c$bv_17;
-    logic [27:0] c$bv_18;
-    logic [23:0] c$bv_19;
-    logic [23:0] c$bv_20;
-    logic [10:0] c$bv_21;
-    logic [23:0] c$bv_22;
-    logic [45:0] c$bv_23;
-    logic [23:0] c$bv_24;
-    logic [22:0] c$bv_25;
-    logic [23:0] c$bv_26;
-    logic [12:0] c$bv_27;
-    logic [23:0] c$bv_28;
-    logic [10:0] c$bv_29;
-    logic [1:0] c$bv_30;
-    logic [23:0] c$bv_31;
-    logic [21:0] c$bv_32;
-    logic [23:0] c$bv_33;
-    logic [23:0] c$bv_34;
-    logic [25:0] c$bv_35;
-    logic [34:0] c$bv_36;
-    logic [33:0] c$bv_37;
-    assign map_out = result_23;
-
-    assign a = map_in.Tuple3_sel0;
-
-    assign b = map_in.Tuple3_sel1;
-
-    assign zeta = map_in.Tuple3_sel2;
-
-    assign c$bv_0 = (b >> (64'sd21));
-
-    assign c$app_arg_21 = zeta * (c$bv_0[0+:2]);
-
-    assign c$bv_1 = (b >> (64'sd18));
-
-    assign c$app_arg_22 = zeta * (c$bv_1[0+:3]);
-
-    assign c$bv_2 = (b >> (64'sd15));
-
-    assign c$app_arg_23 = zeta * (c$bv_2[0+:3]);
-
-    assign c$bv_3 = (b >> (64'sd12));
-
-    assign c$app_arg_24 = zeta * (c$bv_3[0+:3]);
-
-    assign c$bv_4 = (b >> (64'sd9));
-
-    assign c$app_arg_25 = zeta * (c$bv_4[0+:3]);
-
-    assign c$bv_5 = (b >> (64'sd6));
-
-    assign c$app_arg_26 = zeta * (c$bv_5[0+:3]);
-
-    assign c$bv_6 = (b >> (64'sd3));
-
-    assign c$app_arg_27 = zeta * (c$bv_6[0+:3]);
-
-    assign c$app_arg_28 = zeta * (b[0+:3]);
-
-    // register begin
-    always_ff @(posedge clk or  posedge  rst) begin : c$ds_app_arg_register
-      if ( rst) begin
-        c$ds_app_arg <= {23'd0,26'd0,26'd0,26'd0,26'd0,26'd0,26'd0,26'd0,25'd0};
-      end else  if (en)  begin
-        c$ds_app_arg <= {a
-    ,c$app_arg_28
-    ,c$app_arg_27
-    ,c$app_arg_26
-    ,c$app_arg_25
-    ,c$app_arg_24
-    ,c$app_arg_23
-    ,c$app_arg_22
-    ,c$app_arg_21};
-      end
-    end
-    // register end
-
-    assign c$bv_7 = c$ds_app_arg.MulPartial1_sel1;
-
-    assign c$bv_8 = c$ds_app_arg.MulPartial1_sel2;
-
-    assign c$bv_9 = c$ds_app_arg.MulPartial1_sel3;
-
-    assign c$bv_10 = c$ds_app_arg.MulPartial1_sel4;
-
-    assign c$bv_11 = c$ds_app_arg.MulPartial1_sel5;
-
-    assign c$bv_12 = c$ds_app_arg.MulPartial1_sel6;
-
-    assign c$bv_13 = c$ds_app_arg.MulPartial1_sel7;
-
-    assign c$bv_14 = c$ds_app_arg.MulPartial1_sel8;
-
-    // register begin
-    always_ff @(posedge clk or  posedge  rst) begin : c$ds_app_arg_0_register
-      if ( rst) begin
-        c$ds_app_arg_0 <= {23'd0,29'd0,29'd0,29'd0,28'd0};
-      end else  if (en)  begin
-        c$ds_app_arg_0 <= {c$ds_app_arg.MulPartial1_sel0
-    ,({{(29-26) {1'b0}},c$ds_app_arg.MulPartial1_sel1}) + (({{(29-26) {1'b0}},c$ds_app_arg.MulPartial1_sel2}) << (64'sd3))
-    ,({{(29-26) {1'b0}},c$ds_app_arg.MulPartial1_sel3}) + (({{(29-26) {1'b0}},c$ds_app_arg.MulPartial1_sel4}) << (64'sd3))
-    ,({{(29-26) {1'b0}},c$ds_app_arg.MulPartial1_sel5}) + (({{(29-26) {1'b0}},c$ds_app_arg.MulPartial1_sel6}) << (64'sd3))
-    ,({{(28-26) {1'b0}},c$ds_app_arg.MulPartial1_sel7}) + (({{(28-25) {1'b0}},c$ds_app_arg.MulPartial1_sel8}) << (64'sd3))};
-      end
-    end
-    // register end
-
-    assign c$bv_15 = c$ds_app_arg_0.MulPartial2_sel1;
-
-    assign c$bv_16 = c$ds_app_arg_0.MulPartial2_sel2;
-
-    assign c$bv_17 = c$ds_app_arg_0.MulPartial2_sel3;
-
-    assign c$bv_18 = c$ds_app_arg_0.MulPartial2_sel4;
-
-    // register begin
-    always_ff @(posedge clk or  posedge  rst) begin : c$ds_app_arg_1_register
-      if ( rst) begin
-        c$ds_app_arg_1 <= {23'd0,35'd0,34'd0};
-      end else  if (en)  begin
-        c$ds_app_arg_1 <= {c$ds_app_arg_0.MulPartial2_sel0
-    ,({{(35-29) {1'b0}},c$ds_app_arg_0.MulPartial2_sel1}) + (({{(35-29) {1'b0}},c$ds_app_arg_0.MulPartial2_sel2}) << (64'sd6))
-    ,({{(34-29) {1'b0}},c$ds_app_arg_0.MulPartial2_sel3}) + (({{(34-28) {1'b0}},c$ds_app_arg_0.MulPartial2_sel4}) << (64'sd6))};
-      end
-    end
-    // register end
-
-    assign c$bv_19 = (((x_0[0+:24])));
-
-    assign c$app_arg_29 = ((c$bv_19[(64'sd0)]) == (1'b1)) ? 24'd8388608 : 24'd0;
-
-    assign c$bv_20 = (x_0[0+:24]);
-
-    assign c$bv_21 = (c$bv_20[0+:11]);
-
-    // register begin
-    always_ff @(posedge clk or  posedge  rst) begin : c$packet_app_arg_register
-      if ( rst) begin
-        c$packet_app_arg <= {23'd0,46'd0,24'd0};
-      end else  if (en)  begin
-        c$packet_app_arg <= {a_0
-    ,x_0
-    ,(c$app_arg_29 - (({{(24-11) {1'b0}},(c$bv_20[0+:11])}) << (64'sd13))) - (x_0[0+:24])};
-      end
-    end
-    // register end
-
-    assign c$bv_22 = ((m));
-
-    assign c$app_arg_30 = ((c$bv_22[(64'sd0)]) == (1'b1)) ? 24'd8388608 : 24'd0;
-
-    assign m = c$packet_app_arg.Mont1_sel2;
-
-    assign x = c$packet_app_arg.Mont1_sel1;
-
-    assign c$bv_23 = (x >> (64'sd24));
-
-    assign c$bv_24 = (m >> (64'sd1));
-
-    assign c$bv_25 = (c$bv_24[0+:23]);
-
-    assign c$bv_26 = (m >> (64'sd11));
-
-    assign c$bv_27 = (c$bv_26[0+:13]);
-
-    assign c$bv_28 = (x[0+:24]);
-
-    assign c$bv_29 = (m[0+:11]);
-
-    // register begin
-    always_ff @(posedge clk or  posedge  rst) begin : c$packet_app_arg_0_register
-      if ( rst) begin
-        c$packet_app_arg_0 <= {23'd0,22'd0,24'd0,26'd0,24'd0};
-      end else  if (en)  begin
-        c$packet_app_arg_0 <= {c$packet_app_arg.Mont1_sel0
-    ,c$bv_23[0+:22]
-    ,({{(24-23) {1'b0}},(c$bv_24[0+:23])}) - ({{(24-13) {1'b0}},(c$bv_26[0+:13])})
-    ,(({{(26-24) {1'b0}},(x[0+:24])}) + ({{(26-24) {1'b0}},m})) + ({{(26-24) {1'b0}},c$app_arg_30})
-    ,({{(24-11) {1'b0}},(m[0+:11])}) << (64'sd13)};
-      end
-    end
-    // register end
-
-    assign c$bv_30 = packet.Mont3Low_sel2;
-
-    // register begin
-    always_ff @(posedge clk or  posedge  rst) begin : c$ds_app_arg_2_register
-      if ( rst) begin
-        c$ds_app_arg_2 <= {23'd0,25'd0};
-      end else  if (en)  begin
-        c$ds_app_arg_2 <= {packet.Mont3Low_sel0
-    ,packet.Mont3Low_sel1 + ({{(25-2) {1'b0}},packet.Mont3Low_sel2})};
-      end
-    end
-    // register end
-
-    assign c$case_alt_17 = (c$ds_app_arg_2.Mont3_sel1 >= 25'd8380417) ? (c$ds_app_arg_2.Mont3_sel1 - 25'd8380417) : c$ds_app_arg_2.Mont3_sel1;
-
-    assign sumWide = ({{(24-23) {1'b0}},a_1}) + ({{(24-23) {1'b0}},t});
-
-    assign c$bv_31 = (sumWide - 24'd8380417);
-
-    assign result_25 = (sumWide >= 24'd8380417) ? (c$bv_31[0+:23]) : (sumWide[0+:23]);
-
-    assign c$app_arg_31 = (a_1 >= t) ? (a_1 - t) : (23'd8380417 - (t - a_1));
-
-    assign a_0 = ds.Tuple2_4_sel0;
-
-    assign x_0 = ds.Tuple2_4_sel1;
-
-    assign c$bv_32 = c$packet_app_arg_0.Mont2_sel1;
-
-    assign c$bv_33 = c$packet_app_arg_0.Mont2_sel2;
-
-    assign c$bv_34 = c$packet_app_arg_0.Mont2_sel4;
-
-    assign c$bv_35 = ((c$packet_app_arg_0.Mont2_sel3 - ({{(26-24) {1'b0}},c$packet_app_arg_0.Mont2_sel4})) >> (64'sd24));
-
-    // register begin
-    always_ff @(posedge clk or  posedge  rst) begin : packet_register
-      if ( rst) begin
-        packet <= {23'd0,25'd0,2'd0};
-      end else  if (en)  begin
-        packet <= {c$packet_app_arg_0.Mont2_sel0
-    ,({{(25-22) {1'b0}},c$packet_app_arg_0.Mont2_sel1}) + ({{(25-24) {1'b0}},c$packet_app_arg_0.Mont2_sel2})
-    ,c$bv_35[0+:2]};
-      end
-    end
-    // register end
-
-    assign a_1 = ds_0.Tuple2_0_sel0;
-
-    assign t = ds_0.Tuple2_0_sel1;
-
-    assign c$bv_36 = c$ds_app_arg_1.MulPartial3_sel1;
-
-    assign c$bv_37 = c$ds_app_arg_1.MulPartial3_sel2;
-
-    // register begin
-    always_ff @(posedge clk or  posedge  rst) begin : ds_register
-      if ( rst) begin
-        ds <= {23'd0,46'd0};
-      end else  if (en)  begin
-        ds <= {c$ds_app_arg_1.MulPartial3_sel0
-    ,({{(46-35) {1'b0}},c$ds_app_arg_1.MulPartial3_sel1}) + (({{(46-34) {1'b0}},c$ds_app_arg_1.MulPartial3_sel2}) << (64'sd12))};
-      end
-    end
-    // register end
-
-    // register begin
-    always_ff @(posedge clk or  posedge  rst) begin : ds_0_register
-      if ( rst) begin
-        ds_0 <= {23'd0,23'd0};
-      end else  if (en)  begin
-        ds_0 <= {c$ds_app_arg_2.Mont3_sel0,c$case_alt_17[0+:23]};
-      end
-    end
-    // register end
-
-    // register begin
-    always_ff @(posedge clk or  posedge  rst) begin : result_24_register
-      if ( rst) begin
-        result_24 <= {23'd0,23'd0};
-      end else  if (en)  begin
-        result_24 <= {result_25,c$app_arg_31};
-      end
-    end
-    // register end
-
-    assign result_23 = result_24;
-
-
-    assign c$computeCommands_app_arg[n_6] = map_out;
-  end
-  endgenerate
-  // map end
-
-  assign c$vec_5 = ('{8 {{1'b0,29'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}}});
-
-  // imap begin
-  genvar n_7;
-  generate
-  for (n_7=0; n_7 < $size(result_18); n_7 = n_7 + 1) begin : imap_1
-    logic [2:0] i_1;
-    assign i_1 = n_7;
-    logic [29:0] imap_in_1;
-    assign imap_in_1 = c$vec_5[n_7];
-    logic [29:0] imap_out_1;
-    logic [7:0] ramWide;
-    logic [7:0] bankNumber;
-    logic signed [63:0] result_27;
-    logic signed [63:0] c$app_arg_32;
-    logic signed [63:0] c$ramWide_app_arg;
-    logic [29:0] result_26;
-    logic [7:0] c$i_1212;
-    logic [4:0] c$i_1213;
-    logic [7:0] c$i_1214;
-    NTT256_types::array_of_256_logic_vector_23 c$vec_4;
-    assign imap_out_1 = result_26;
-
-    assign ramWide = $unsigned(c$ramWide_app_arg[0+:8]);
-
-    assign bankNumber = ramWide / 8'd2;
-
-    assign c$i_1212 = (((bankNumber / 8'd2) * 8'd128) + (((($unsigned(c$app_arg_32[0+:8])) * 8'd4) + ((bankNumber % 8'd2) * 8'd2)) + (ramWide % 8'd2)));
-
-    assign result_27 = $unsigned({{(64-8) {1'b0}},c$i_1212});
-
-    assign c$i_1213 = stateSignal.NTTState_sel5;
-
-    assign c$app_arg_32 = $unsigned({{(64-5) {1'b0}},c$i_1213});
-
-    assign c$ramWide_app_arg = $unsigned({{(64-3) {1'b0}},i_1});
-
-    assign c$i_1214 = ($unsigned(result_27[0+:8]));
-
-    assign c$vec_4 = NTT256_types::array_of_256_logic_vector_23_from_lv(stateSignal.NTTState_sel7);
-
-    assign result_26 = {1'b1,{physicalMemoryRow
-                             ,c$vec_4[($unsigned({{(64-8) {1'b0}},c$i_1214}))]}};
-
-
-    assign result_18[n_7] = imap_out_1;
-  end
-  endgenerate
-  // imap end
-
-  assign physicalMemoryRow = $unsigned(c$physicalMemoryRow_app_arg[0+:6]);
-
-  assign c$i_1215 = stateSignal.NTTState_sel5;
-
-  assign c$physicalMemoryRow_app_arg = $unsigned({{(64-5) {1'b0}},c$i_1215});
-
-  assign c$memoryOutputs_case_alt_selection_4 = stateSignal.NTTState_sel0;
-
-  always_comb begin
-    case(c$memoryOutputs_case_alt_selection_4)
-      3'b100 : c$memoryOutputs_case_alt_0 = '{8 {result_19}};
-      default : c$memoryOutputs_case_alt_0 = '{8 {result_11}};
-    endcase
-  end
-
-  assign value_1 = stateSignal.NTTState_sel4 + ($unsigned(c$memoryOutputs_app_arg[0+:6]));
-
-  assign c$i_1217 = (value_1 - 6'd48);
-
-  assign c$app_arg_9 = $unsigned({{(64-6) {1'b0}},c$i_1217});
-
-  assign c$app_arg_10 = $unsigned({{(64-6) {1'b0}},value_1});
-
-  assign result_19 = (value_1 >= 6'd48) ? ($unsigned(c$app_arg_9[0+:6])) : ($unsigned(c$app_arg_10[0+:6]));
-
-  assign c$i_1219 = stateSignal.NTTState_sel6;
-
-  assign c$memoryOutputs_app_arg = $unsigned({{(64-5) {1'b0}},c$i_1219});
-
-  // register begin
-  always_ff @(posedge clk or  posedge  rst) begin : c$stateSignal_app_arg_register
-    if ( rst) begin
-      c$stateSignal_app_arg <= {1'b0,5'd0};
-    end else  if (en)  begin
-      c$stateSignal_app_arg <= {c$stateSignal_case_alt,stateSignal.NTTState_sel6};
-    end
-  end
-  // register end
-
-  always_comb begin
-    case(c$stateSignal_case_scrut)
-      64'sd4 : c$stateSignal_case_alt = 1'b1;
-      default : c$stateSignal_case_alt = 1'b0;
-    endcase
-  end
-
-  assign c$dtt_rhs_4 = stateSignal.NTTState_sel0;
-
-  assign c$stateSignal_case_scrut = $unsigned(c$dtt_rhs_4);
-
-  // register begin
-  always_ff @(posedge clk or  posedge  rst) begin : writeControlSignal_register
-    if ( rst) begin
-      writeControlSignal <= {1'b0
-  ,3'd0
-  ,6'd0
-  ,{NTT256_types::array_of_8_logic_vector_6_to_lv('{0: 6'd0
-                                                   ,1: 6'd0
-                                                   ,2: 6'd0
-                                                   ,3: 6'd0
-                                                   ,4: 6'd0
-                                                   ,5: 6'd0
-                                                   ,6: 6'd0
-                                                   ,7: 6'd0})}
-  ,1'b0
-  ,1'b0
-  ,6'd0
-  ,1'b0};
-    end else  if (en)  begin
-      writeControlSignal <= c$writeControlSignal_app_arg;
-    end
-  end
-  // register end
-
-  // register begin
-  always_ff @(posedge clk or  posedge  rst) begin : c$writeControlSignal_app_arg_register
-    if ( rst) begin
-      c$writeControlSignal_app_arg <= {1'b0
-  ,3'd0
-  ,6'd0
-  ,{NTT256_types::array_of_8_logic_vector_6_to_lv('{0: 6'd0
-                                                   ,1: 6'd0
-                                                   ,2: 6'd0
-                                                   ,3: 6'd0
-                                                   ,4: 6'd0
-                                                   ,5: 6'd0
-                                                   ,6: 6'd0
-                                                   ,7: 6'd0})}
-  ,1'b0
-  ,1'b0
-  ,6'd0
-  ,1'b0};
-    end else  if (en)  begin
-      c$writeControlSignal_app_arg <= c$writeControlSignal_app_arg_0;
-    end
-  end
-  // register end
-
-  // register begin
-  always_ff @(posedge clk or  posedge  rst) begin : c$writeControlSignal_app_arg_0_register
-    if ( rst) begin
-      c$writeControlSignal_app_arg_0 <= {1'b0
-  ,3'd0
-  ,6'd0
-  ,{NTT256_types::array_of_8_logic_vector_6_to_lv('{0: 6'd0
-                                                   ,1: 6'd0
-                                                   ,2: 6'd0
-                                                   ,3: 6'd0
-                                                   ,4: 6'd0
-                                                   ,5: 6'd0
-                                                   ,6: 6'd0
-                                                   ,7: 6'd0})}
-  ,1'b0
-  ,1'b0
-  ,6'd0
-  ,1'b0};
-    end else  if (en)  begin
-      c$writeControlSignal_app_arg_0 <= c$writeControlSignal_app_arg_1;
-    end
-  end
-  // register end
-
-  // register begin
-  always_ff @(posedge clk or  posedge  rst) begin : c$writeControlSignal_app_arg_1_register
-    if ( rst) begin
-      c$writeControlSignal_app_arg_1 <= {1'b0
-  ,3'd0
-  ,6'd0
-  ,{NTT256_types::array_of_8_logic_vector_6_to_lv('{0: 6'd0
-                                                   ,1: 6'd0
-                                                   ,2: 6'd0
-                                                   ,3: 6'd0
-                                                   ,4: 6'd0
-                                                   ,5: 6'd0
-                                                   ,6: 6'd0
-                                                   ,7: 6'd0})}
-  ,1'b0
-  ,1'b0
-  ,6'd0
-  ,1'b0};
-    end else  if (en)  begin
-      c$writeControlSignal_app_arg_1 <= c$writeControlSignal_app_arg_2;
-    end
-  end
-  // register end
-
-  // register begin
-  always_ff @(posedge clk or  posedge  rst) begin : c$writeControlSignal_app_arg_2_register
-    if ( rst) begin
-      c$writeControlSignal_app_arg_2 <= {1'b0
-  ,3'd0
-  ,6'd0
-  ,{NTT256_types::array_of_8_logic_vector_6_to_lv('{0: 6'd0
-                                                   ,1: 6'd0
-                                                   ,2: 6'd0
-                                                   ,3: 6'd0
-                                                   ,4: 6'd0
-                                                   ,5: 6'd0
-                                                   ,6: 6'd0
-                                                   ,7: 6'd0})}
-  ,1'b0
-  ,1'b0
-  ,6'd0
-  ,1'b0};
-    end else  if (en)  begin
-      c$writeControlSignal_app_arg_2 <= c$writeControlSignal_app_arg_3;
-    end
-  end
-  // register end
-
-  // register begin
-  always_ff @(posedge clk or  posedge  rst) begin : c$writeControlSignal_app_arg_3_register
-    if ( rst) begin
-      c$writeControlSignal_app_arg_3 <= {1'b0
-  ,3'd0
-  ,6'd0
-  ,{NTT256_types::array_of_8_logic_vector_6_to_lv('{0: 6'd0
-                                                   ,1: 6'd0
-                                                   ,2: 6'd0
-                                                   ,3: 6'd0
-                                                   ,4: 6'd0
-                                                   ,5: 6'd0
-                                                   ,6: 6'd0
-                                                   ,7: 6'd0})}
-  ,1'b0
-  ,1'b0
-  ,6'd0
-  ,1'b0};
-    end else  if (en)  begin
-      c$writeControlSignal_app_arg_3 <= c$writeControlSignal_app_arg_4;
-    end
-  end
-  // register end
-
-  // register begin
-  always_ff @(posedge clk or  posedge  rst) begin : c$writeControlSignal_app_arg_4_register
-    if ( rst) begin
-      c$writeControlSignal_app_arg_4 <= {1'b0
-  ,3'd0
-  ,6'd0
-  ,{NTT256_types::array_of_8_logic_vector_6_to_lv('{0: 6'd0
-                                                   ,1: 6'd0
-                                                   ,2: 6'd0
-                                                   ,3: 6'd0
-                                                   ,4: 6'd0
-                                                   ,5: 6'd0
-                                                   ,6: 6'd0
-                                                   ,7: 6'd0})}
-  ,1'b0
-  ,1'b0
-  ,6'd0
-  ,1'b0};
-    end else  if (en)  begin
-      c$writeControlSignal_app_arg_4 <= c$writeControlSignal_app_arg_5;
-    end
-  end
-  // register end
-
-  // register begin
-  always_ff @(posedge clk or  posedge  rst) begin : c$writeControlSignal_app_arg_5_register
-    if ( rst) begin
-      c$writeControlSignal_app_arg_5 <= {1'b0
-  ,3'd0
-  ,6'd0
-  ,{NTT256_types::array_of_8_logic_vector_6_to_lv('{0: 6'd0
-                                                   ,1: 6'd0
-                                                   ,2: 6'd0
-                                                   ,3: 6'd0
-                                                   ,4: 6'd0
-                                                   ,5: 6'd0
-                                                   ,6: 6'd0
-                                                   ,7: 6'd0})}
-  ,1'b0
-  ,1'b0
-  ,6'd0
-  ,1'b0};
-    end else  if (en)  begin
-      c$writeControlSignal_app_arg_5 <= c$writeControlSignal_app_arg_6;
-    end
-  end
-  // register end
-
-  // register begin
-  always_ff @(posedge clk or  posedge  rst) begin : c$writeControlSignal_app_arg_6_register
-    if ( rst) begin
-      c$writeControlSignal_app_arg_6 <= {1'b0
-  ,3'd0
-  ,6'd0
-  ,{NTT256_types::array_of_8_logic_vector_6_to_lv('{0: 6'd0
-                                                   ,1: 6'd0
-                                                   ,2: 6'd0
-                                                   ,3: 6'd0
-                                                   ,4: 6'd0
-                                                   ,5: 6'd0
-                                                   ,6: 6'd0
-                                                   ,7: 6'd0})}
-  ,1'b0
-  ,1'b0
-  ,6'd0
-  ,1'b0};
-    end else  if (en)  begin
-      c$writeControlSignal_app_arg_6 <= c$writeControlSignal_app_arg_7;
-    end
-  end
-  // register end
-
-  // register begin
-  always_ff @(posedge clk or  posedge  rst) begin : c$writeControlSignal_app_arg_7_register
-    if ( rst) begin
-      c$writeControlSignal_app_arg_7 <= {1'b0
-  ,3'd0
-  ,6'd0
-  ,{NTT256_types::array_of_8_logic_vector_6_to_lv('{0: 6'd0
-                                                   ,1: 6'd0
-                                                   ,2: 6'd0
-                                                   ,3: 6'd0
-                                                   ,4: 6'd0
-                                                   ,5: 6'd0
-                                                   ,6: 6'd0
-                                                   ,7: 6'd0})}
-  ,1'b0
-  ,1'b0
-  ,6'd0
-  ,1'b0};
-    end else  if (en)  begin
-      c$writeControlSignal_app_arg_7 <= c$writeControlSignal_app_arg_8;
-    end
-  end
-  // register end
-
-  // register begin
-  always_ff @(posedge clk or  posedge  rst) begin : c$writeControlSignal_app_arg_8_register
-    if ( rst) begin
-      c$writeControlSignal_app_arg_8 <= {1'b0
-  ,3'd0
-  ,6'd0
-  ,{NTT256_types::array_of_8_logic_vector_6_to_lv('{0: 6'd0
-                                                   ,1: 6'd0
-                                                   ,2: 6'd0
-                                                   ,3: 6'd0
-                                                   ,4: 6'd0
-                                                   ,5: 6'd0
-                                                   ,6: 6'd0
-                                                   ,7: 6'd0})}
-  ,1'b0
-  ,1'b0
-  ,6'd0
-  ,1'b0};
-    end else  if (en)  begin
-      c$writeControlSignal_app_arg_8 <= readControlReg;
-    end
-  end
-  // register end
-
-  assign c$bv_38 = ((issueWide));
+  assign c$bv_39 = ((issueWide));
 
   // register begin
   always_ff @(posedge clk or  posedge  rst) begin : readControlReg_register
     if ( rst) begin
       readControlReg <= {1'b0
   ,3'd0
-  ,6'd0
-  ,{NTT256_types::array_of_8_logic_vector_6_to_lv('{0: 6'd0
-                                                   ,1: 6'd0
-                                                   ,2: 6'd0
-                                                   ,3: 6'd0
-                                                   ,4: 6'd0
-                                                   ,5: 6'd0
-                                                   ,6: 6'd0
-                                                   ,7: 6'd0})}
+  ,4'd0
+  ,{NTT256_types::array_of_32_logic_vector_4_to_lv('{0: 4'd0
+                                                    ,1: 4'd0
+                                                    ,2: 4'd0
+                                                    ,3: 4'd0
+                                                    ,4: 4'd0
+                                                    ,5: 4'd0
+                                                    ,6: 4'd0
+                                                    ,7: 4'd0
+                                                    ,8: 4'd0
+                                                    ,9: 4'd0
+                                                    ,10: 4'd0
+                                                    ,11: 4'd0
+                                                    ,12: 4'd0
+                                                    ,13: 4'd0
+                                                    ,14: 4'd0
+                                                    ,15: 4'd0
+                                                    ,16: 4'd0
+                                                    ,17: 4'd0
+                                                    ,18: 4'd0
+                                                    ,19: 4'd0
+                                                    ,20: 4'd0
+                                                    ,21: 4'd0
+                                                    ,22: 4'd0
+                                                    ,23: 4'd0
+                                                    ,24: 4'd0
+                                                    ,25: 4'd0
+                                                    ,26: 4'd0
+                                                    ,27: 4'd0
+                                                    ,28: 4'd0
+                                                    ,29: 4'd0
+                                                    ,30: 4'd0
+                                                    ,31: 4'd0})}
   ,1'b0
   ,1'b0
-  ,6'd0
+  ,4'd0
   ,1'b0};
     end else  if (en)  begin
       readControlReg <= {c$controlSignal_case_alt
   ,stateSignal.NTTState_sel2
   ,stateSignal.NTTState_sel3
-  ,{NTT256_types::array_of_8_logic_vector_6_to_lv('{8 {result_11}})}
-  ,(c$bv_38[(64'sd0)]) == (1'b1)
-  ,issueWide >= 8'd32
-  ,result_9
-  ,stateSignal.NTTState_sel3 == 6'd63};
+  ,{NTT256_types::array_of_32_logic_vector_4_to_lv('{32 {result_20}})}
+  ,(c$bv_39[(64'sd0)]) == (1'b1)
+  ,issueWide >= 8'd8
+  ,result_18
+  ,stateSignal.NTTState_sel3 == 4'd15};
     end
   end
   // register end
+
+  // register begin
+  always_ff @(posedge clk or  posedge  rst) begin : writeControlSignal_register
+    if ( rst) begin
+      writeControlSignal <= {1'b0
+  ,3'd0
+  ,4'd0
+  ,{NTT256_types::array_of_32_logic_vector_4_to_lv('{0: 4'd0
+                                                    ,1: 4'd0
+                                                    ,2: 4'd0
+                                                    ,3: 4'd0
+                                                    ,4: 4'd0
+                                                    ,5: 4'd0
+                                                    ,6: 4'd0
+                                                    ,7: 4'd0
+                                                    ,8: 4'd0
+                                                    ,9: 4'd0
+                                                    ,10: 4'd0
+                                                    ,11: 4'd0
+                                                    ,12: 4'd0
+                                                    ,13: 4'd0
+                                                    ,14: 4'd0
+                                                    ,15: 4'd0
+                                                    ,16: 4'd0
+                                                    ,17: 4'd0
+                                                    ,18: 4'd0
+                                                    ,19: 4'd0
+                                                    ,20: 4'd0
+                                                    ,21: 4'd0
+                                                    ,22: 4'd0
+                                                    ,23: 4'd0
+                                                    ,24: 4'd0
+                                                    ,25: 4'd0
+                                                    ,26: 4'd0
+                                                    ,27: 4'd0
+                                                    ,28: 4'd0
+                                                    ,29: 4'd0
+                                                    ,30: 4'd0
+                                                    ,31: 4'd0})}
+  ,1'b0
+  ,1'b0
+  ,4'd0
+  ,1'b0};
+    end else  if (en)  begin
+      writeControlSignal <= c$writeControlSignal_app_arg_9;
+    end
+  end
+  // register end
+
+  always_comb begin
+    case(c$ds_case_scrut)
+      64'sd1 : c$ds_case_alt = {1'b1,{NTT256_types::array_of_32_logic_vector_28_to_lv(result_16)}};
+      default : c$ds_case_alt = {1'b0,896'bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx};
+    endcase
+  end
+
+  assign c$vec_5 = ('{32 {{1'b0,27'bxxxxxxxxxxxxxxxxxxxxxxxxxxx}}});
+
+  // imap begin
+  genvar n_7;
+  generate
+  for (n_7=0; n_7 < $size(result_16); n_7 = n_7 + 1) begin : imap_1
+    logic [4:0] i_1;
+    assign i_1 = n_7;
+    logic [27:0] imap_in_1;
+    assign imap_in_1 = c$vec_5[n_7];
+    logic [27:0] imap_out_1;
+    logic [7:0] ramWide;
+    logic [7:0] bankNumber;
+    logic signed [63:0] result_28;
+    logic signed [63:0] c$app_arg_33;
+    logic signed [63:0] c$ramWide_app_arg;
+    logic [27:0] result_27;
+    logic [7:0] c$i_2148;
+    logic [2:0] c$i_2149;
+    logic [7:0] c$i_2150;
+    NTT256_types::array_of_256_logic_vector_23 c$vec_4;
+    assign imap_out_1 = result_27;
+
+    assign ramWide = $unsigned(c$ramWide_app_arg[0+:8]);
+
+    assign bankNumber = ramWide / 8'd8;
+
+    assign c$i_2148 = (((bankNumber / 8'd2) * 8'd128) + (((($unsigned(c$app_arg_33[0+:8])) * 8'd16) + ((bankNumber % 8'd2) * 8'd8)) + (ramWide % 8'd8)));
+
+    assign result_28 = $unsigned({{(64-8) {1'b0}},c$i_2148});
+
+    assign c$i_2149 = stateSignal.NTTState_sel5;
+
+    assign c$app_arg_33 = $unsigned({{(64-3) {1'b0}},c$i_2149});
+
+    assign c$ramWide_app_arg = $unsigned({{(64-5) {1'b0}},i_1});
+
+    assign c$i_2150 = ($unsigned(result_28[0+:8]));
+
+    assign c$vec_4 = NTT256_types::array_of_256_logic_vector_23_from_lv(stateSignal.NTTState_sel7);
+
+    assign result_27 = {1'b1,{physicalMemoryRow
+                             ,c$vec_4[($unsigned({{(64-8) {1'b0}},c$i_2150}))]}};
+
+
+    assign result_16[n_7] = imap_out_1;
+  end
+  endgenerate
+  // imap end
+
+  assign physicalMemoryRow = $unsigned(c$physicalMemoryRow_app_arg[0+:4]);
+
+  assign c$i_2151 = stateSignal.NTTState_sel5;
+
+  assign c$physicalMemoryRow_app_arg = $unsigned({{(64-3) {1'b0}},c$i_2151});
+
+  assign c$dtt_rhs_4 = stateSignal.NTTState_sel0;
+
+  assign c$ds_case_scrut = $unsigned(c$dtt_rhs_4);
+
+  assign c$ds_case_alt_selection_2 = stateSignal.NTTState_sel0;
+
+  always_comb begin
+    case(c$ds_case_alt_selection_2)
+      3'b100 : c$ds_case_alt_0 = '{32 {result_17}};
+      default : c$ds_case_alt_0 = '{32 {result_20}};
+    endcase
+  end
+
+  assign value = stateSignal.NTTState_sel4 + ($unsigned(c$ds_app_arg[0+:6]));
+
+  assign c$i_2153 = (value - 6'd12);
+
+  assign c$app_arg_1 = $unsigned({{(64-6) {1'b0}},c$i_2153});
+
+  assign c$app_arg_2 = $unsigned({{(64-6) {1'b0}},value});
+
+  assign result_17 = (value >= 6'd12) ? ($unsigned(c$app_arg_1[0+:4])) : ($unsigned(c$app_arg_2[0+:4]));
+
+  assign c$i_2155 = stateSignal.NTTState_sel6;
+
+  assign c$ds_app_arg = $unsigned({{(64-3) {1'b0}},c$i_2155});
+
+  assign issueWide = $unsigned(c$issueWide_app_arg[0+:8]);
+
+  assign value_0 = result_19 + ($unsigned(c$app_arg_5[0+:6]));
+
+  assign c$i_2157 = (value_0 - 6'd12);
+
+  assign c$app_arg_3 = $unsigned({{(64-6) {1'b0}},c$i_2157});
+
+  assign c$app_arg_4 = $unsigned({{(64-6) {1'b0}},value_0});
+
+  assign result_18 = (value_0 >= 6'd12) ? ($unsigned(c$app_arg_3[0+:4])) : ($unsigned(c$app_arg_4[0+:4]));
+
+  assign c$i_2159 = ($unsigned(c$app_arg_6[0+:3]));
+
+  assign c$app_arg_5 = $unsigned({{(64-3) {1'b0}},c$i_2159});
+
+  assign c$i_2161 = (issueWide % 8'd8);
+
+  assign c$app_arg_6 = $unsigned({{(64-8) {1'b0}},c$i_2161});
+
+  assign c$case_alt_5 = (stateSignal.NTTState_sel4 == 6'd8) ? 6'd4 : 6'd0;
+
+  assign result_19 = (stateSignal.NTTState_sel4 == 6'd0) ? 6'd8 : c$case_alt_5;
+
+  assign value_1 = stateSignal.NTTState_sel4 + ($unsigned(c$app_arg_9[0+:6]));
+
+  assign c$i_2168 = (value_1 - 6'd12);
+
+  assign c$app_arg_7 = $unsigned({{(64-6) {1'b0}},c$i_2168});
+
+  assign c$app_arg_8 = $unsigned({{(64-6) {1'b0}},value_1});
+
+  assign result_20 = (value_1 >= 6'd12) ? ($unsigned(c$app_arg_7[0+:4])) : ($unsigned(c$app_arg_8[0+:4]));
+
+  assign c$i_2170 = ($unsigned(c$app_arg_10[0+:3]));
+
+  assign c$app_arg_9 = $unsigned({{(64-3) {1'b0}},c$i_2170});
+
+  assign c$i_2171 = (issueWide >> (64'sd1));
+
+  assign c$app_arg_10 = $unsigned({{(64-8) {1'b0}},c$i_2171});
+
+  assign c$i_2172 = stateSignal.NTTState_sel3;
+
+  assign c$issueWide_app_arg = $unsigned({{(64-4) {1'b0}},c$i_2172});
+
+  always_comb begin
+    case(c$ds_case_scrut)
+      64'sd2 : c$controlSignal_case_alt = 1'b1;
+      default : c$controlSignal_case_alt = 1'b0;
+    endcase
+  end
 
   assign done = result_0.Tuple2_3_sel0;
 

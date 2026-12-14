@@ -539,17 +539,13 @@ def run_clash_target(label: str) -> None:
             using_systemverilog = False
 
     add_files(verilog_files_from_manifest(manifest_path, manifest))
-
     dep_entries = manifest.get("dependencies", {})
-
     if isinstance(dep_entries, dict):
         transitive = dep_entries.get("transitive", [])
-
         if isinstance(transitive, list):
             for dep in transitive:
                 if not isinstance(dep, str):
                     continue
-
                 # Use the same HDL backend as the top module.
                 dep_manifest_path = (
                     manifest_path.parent.parent
