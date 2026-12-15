@@ -2,37 +2,28 @@
 
 This project implements parts of **ML-DSA (FIPS 204)** in Haskell and explores a synthesizable hardware implementation of the 256-point Number Theoretic Transform (NTT) using **Clash**.
 
-The repository contains:
+The hardware exposes two interfaces to the same forward NTT datapath.
 
-- a software 256-point NTT and inverse NTT in Haskell;
-- ML-DSA key-generation and polynomial-support modules;
-- a controller-driven NTT accelerator with a configurable number of processing elements (PEs);
-- pipelined Montgomery modular multiplication;
-- conflict-free banked coefficient memory;
-- one synchronous twiddle-factor read lane per PE;
-- Hspec and QuickCheck tests comparing the hardware output with the software reference;
-- Nix, Stack, Clash, Yosys, synthesis, benchmarking, and static-timing-analysis tooling.
+| Top level | Interface | 8-PE latency |
+|---|---|---:|
+| [Component.NTT](src/Component/NTT.hs) | Parallel vector with `start` and `done` | 250 cycles |
+| [Component.NTTAxis](src/Component/NTTAxis.hs) | AXI4-Stream with eight 32-bit slots per beat | 297 cycles without stalls |
 
-## Project status
+The vector measurement runs from `start` to `done`. The stream measurement includes all input and output transfers. See [AXI4-Stream integration](#axi4-stream-integration) for the wire format and [Benchmarking](#benchmarking) for reproducible commands.
 
-### Implemented
+## Quick start
 
-- Software forward NTT for 256 coefficients
-- Software inverse NTT for 256 coefficients
-- ML-DSA key-generation support
-- Polynomial and auxiliary operations
-- Modular addition and subtraction
-- Montgomery reduction and multiplication
-- Ten-stage pipelined NTT processing element
-- Configurable parallel NTT processing elements (`PECount`; latest reported benchmark: 8 PEs)
-- Iterative eight-stage, 256-point NTT controller
-- Four-bank coefficient memory with `4 * PECount` synchronous RAM blocks
-- `PECount` synchronous twiddle-factor ROM read lanes
-- Load, issue, drain, unload, and done control phases
-- Hardware-to-software NTT comparison tests
-- Nix development environment
-- Clash/Yosys synthesis, benchmark, and STA scripts
-- Simulation-based NTT cycle counting with a software-reference output check
+From the repository root, enter the development shell and run the functional tests and both cycle simulations.
+
+```bash
+nix develop
+stack build
+stack test
+stack run ntt-cycles
+stack run ntt-cycles -- --axis
+```
+
+The software includes forward and inverse transforms, polynomial operations and key-generation support. Signing and verification remain incomplete.
 
 ## Main modules
 
@@ -51,7 +42,8 @@ The repository contains:
 | Module | Purpose |
 |---|---|
 | `Component.NTT` | Top-level interface, controller state machine, load/unload logic, and module integration |
-| `Component.NTTCore` | Modular arithmetic, ten-stage pipelined PE, and generic PE array |
+| `Component.NTTAxis` | AXI4-Stream framing, parallel RAM access and backpressure |
+| `Component.NTTCore` | Modular arithmetic, 11-stage pipelined PE, and generic PE array |
 | `Component.NTTCoeffMem` | Conflict-free coefficient memory with `4 * PECount` synchronous RAM blocks |
 | `Component.NTTCoeffController` | Coefficient addresses, twiddle addresses, PE operand routing, and writeback control |
 | `Component.NTTTwiddleMem` | One synchronous twiddle-factor ROM read lane per PE |
@@ -138,20 +130,20 @@ toMontgomeryInteger x =
 
 ## Current hardware architecture
 
-The design is an iterative, memory-backed NTT accelerator. Its parallelism is
-set in `src/Component/NTTConfig.hs`. The number of process element can be change 
-by changing PECount inside NTTConfig.hs:
+Set the number of processing elements in [NTTConfig.hs](src/Component/NTTConfig.hs). The current configuration issues eight butterflies per cycle.
 
 ```haskell
-type PECount = 1,2,4,8
+type PECount = 8
 ```
 
 The controller issues coefficient-memory addresses, twiddle-ROM addresses, and
 writeback metadata. Synchronous memory outputs pass through a PE-input register
-and then the ten-stage butterfly pipelines before returning to coefficient memory.
+and then the 11-stage butterfly pipelines before returning to coefficient memory.
+
 Each PE computes one radix-2 butterfly, producing two coefficient values.
 After the pipeline fills, the array can produce `PECount` butterfly results
 (`2 * PECount` coefficient values) per cycle during a stage's output stream.
+
 The controller drains the pipeline between stages.
 
 | Parameter | Formula | 2 PEs | 4 PEs | 8 PEs | 16 PEs |
@@ -182,8 +174,9 @@ tests and cycle simulation after changing the PE count.
 The transform requires `128 / PECount` issue cycles per stage, with `PECount`
 defined in `Component.NTTConfig`. The two-PE configuration requires 64 issue
 cycles per stage. Complete operation latency also includes input loading,
-eight pipeline drains, and output unloading. `bench NTT` measures the exact
-interface-visible latency by simulation whenever it runs.
+eight pipeline drains, and output unloading.
+
+`bench NTT` measures the exact interface-visible latency by simulation whenever it runs.
 
 ### Coefficient memory
 
@@ -196,7 +189,9 @@ Its total capacity remains:
 
 The `64 / PECount` live logical rows rotate through `96 / PECount` physical
 rows. Base offsets follow `0`, `64 / PECount`, `32 / PECount`, then `0` again.
+
 For two PEs these offsets are 0, 32, and 16; for 16 PEs they are 0, 4, and 2.
+
 This arrangement uses fewer coefficient locations than two full polynomial
 buffers (`2N = 512`). Physical implementation area still depends on the target
 technology and memory mapping.
@@ -212,11 +207,11 @@ The current version uses one synchronous twiddle ROM read lane per PE and a PE-i
 | `n` | Issue coefficient and twiddle addresses |
 | `n + 1` | Receive memory outputs and aligned read control |
 | `n + 2` | Register complete PE inputs |
-| `n + 12` | Receive PE results with aligned write metadata |
+| `n + 13` | Receive PE results with aligned write metadata |
 
 The PE-input register adds one cycle of latency per stage drain but does not reduce throughput.
 
-## Top-level interface
+## Parallel vector interface
 
 `Component.NTT.topEntity` exposes:
 
@@ -233,23 +228,143 @@ topEntity
 ```
 
 The Boolean input is `start`. Pulse it for one enabled cycle while the controller
-is idle; requests during an active transform are ignored. The Boolean output is
-a one-cycle `done` indication when enable remains high, and the vector output
-contains the completed 256-point transform. Hold enable high throughout the
-benchmark measurement.
+is idle; requests during an active transform are ignored.
+
+The Boolean output is a one-cycle `done` indication when enable remains high,
+and the vector output contains the completed 256-point transform.
+
+Hold enable high throughout the benchmark measurement.
+
+## AXI4-Stream integration
+
+Use the Clash top entity `Component.NTTAxis.topEntity` to generate `NTT256Axis`.
+
+The wrapper writes incoming coefficients directly into the banked memory and reads results from the same RAMs. It processes one polynomial at a time.
+
+No separate RTL wrapper or external start signal is required.
+
+```mermaid
+flowchart TD
+    S["AXI input"] -->|"256 bits"| U["Unpack 8 coefficients"]
+    U --> W["Select RAM writes"]
+    W --> M["4 banks of 8 RAMs"]
+    M -->|"16 operands"| P["8 butterfly PEs"]
+    T["Twiddle ROM"] --> P
+    P -->|"16 results"| W
+    M --> R["Select 8 results"]
+    R --> O["Pack 256-bit AXI output"]
+    C["Controller"] -.-> W
+    C -.-> R
+    C -.-> T
+```
+
+### Ports and framing
+
+Directions are relative to the accelerator. All transfers use the rising edge of `aclk`.
+
+| Port | Direction | Function |
+|---|---|---|
+| `aclk`, `aresetn` | In | Clock and active-low reset |
+| `s_axis_tdata` | In | Input beat, 256 bits by default |
+| `s_axis_tvalid`, `s_axis_tlast` | In | Valid input and final beat of the polynomial |
+| `s_axis_tready` | Out | Wrapper can accept an input beat |
+| `m_axis_tdata` | Out | Transformed coefficients in the same slot format |
+| `m_axis_tvalid`, `m_axis_tlast` | Out | Valid output and final beat of the result |
+| `m_axis_tready` | In | Downstream component can accept an output beat |
+
+A beat transfers only when `TVALID` and `TREADY` are both high.
+
+Hold input data, valid and last stable until accepted. The wrapper holds the corresponding output signals stable during backpressure. It deasserts input ready during computation and output.
+
+Each frame contains 256 ordinary residues in `[0, 8380417)`.
+
+Slot `j` occupies bits `[32*j+31 : 32*j]`. The low 23 bits carry the coefficient. The wrapper ignores the upper nine input bits and clears them on output.
+
+Every slot is populated. There is no `TKEEP` port.
+
+| Beat (zero-based) | Bits 31–0 | Bits 63–32 | … | Bits 255–224 | TLAST |
+|---:|---|---|---|---|---:|
+| 0 | a[0] | a[1] | … | a[7] | 0 |
+| 1 | a[8] | a[9] | … | a[15] | 0 |
+| 31 | a[248] | a[249] | … | a[255] | 1 |
+
+### Controller and latency
+
+```mermaid
+stateDiagram-v2
+    [*] --> Receive
+    Receive --> Receive : Early TLAST resets position
+    Receive --> Discard : Final beat lacks TLAST
+    Discard --> Receive : Accept TLAST
+    Receive --> Issue : Accept final beat with TLAST
+    Issue --> Drain : Last issue of stage
+    Drain --> Issue : Writeback complete, more stages
+    Drain --> Prime : Final stage complete
+    Prime --> Send : First RAM read ready
+    Send --> Send : Stall or transfer nonfinal beat
+    Send --> Receive : Final output accepted
+```
+
+An early `TLAST` drops the incomplete frame.
+
+If the last expected beat lacks `TLAST`, the wrapper discards input through the next accepted `TLAST`.
+
+Neither error generates a result. The next complete frame overwrites all input locations.
+
+| Phase | Work at 8 PEs and 256 bits | Cycles without stalls |
+|---|---|---:|
+| Receive | Accept 32 beats | 32 |
+| Issue | 16 issue cycles per stage × 8 stages | 128 |
+| Drain | 13 cycles per stage × 8 stages | 104 |
+| Prime | Start the first synchronous result read | 1 |
+| Send | Transfer 32 beats | 32 |
+| **Total** | **One complete polynomial** | **297** |
+
+### Stream width
+
+[NTTAxis.hs](src/Component/NTTAxis.hs) sets `AxisLanes = PECount` by default.
+
+To fix the width independently, set `type AxisLanes = 4` for a 128-bit stream, for example. Choose a power of two that divides `2 * PECount` so each aligned beat fits in one RAM group.
+
+Regenerate the HDL and match both connected interfaces after changing the width.
+
+With eight PEs, each frame takes `256 / AxisLanes` beats in each direction.
+
+The simulated latency without stalls is:
+
+```text
+233 + 2 * (256 / AxisLanes)
+```
+
+Input gaps and output stalls extend the transaction.
+
+| TDATA width | Lanes | Beats per direction | Simulated cycles |
+|---:|---:|---:|---:|
+| 32 bits | 1 | 256 | 745 |
+| 64 bits | 2 | 128 | 489 |
+| 128 bits | 4 | 64 | 361 |
+| **256 bits** | **8** | **32** | **297** |
+| 512 bits | 16 | 16 | 265 |
 
 ## Synthesis and timing results
 
-### Architecture comparison
+### 8 PEs with an 11-stage butterfly
 
-The following historical Nangate45 standard-cell results were recorded in the
-original README. They are retained as reported; the 8-PE area and timing
-match the latest reported benchmark above. Other configurations were not
-remeasured in that invocation:
+The 32-bit stream and parallel top levels have reported synthesis and STA results. The 256-bit row has simulation results only. Area and timing depend on the synthesized interface width.
+
+| Interface | Latency (cycles) | Area (µm²) | Critical path (ns) | Worst slack (ns) |
+|---|---:|---:|---:|---:|
+| Parallel vector | 250 | 312,851.112 | 1.33 | 3.64 |
+| AXI4-Stream, 32 bits | 745 | 183,779.134 | 1.22 | 3.74 |
+| AXI4-Stream, 256 bits | 297 | — | — | — |
+
+### Historical 10-stage vector benchmarks
+
+These Nangate45 results predate the additional modular correction stage.
 
 | Metric | 2 PEs | 4 PEs | 8 PEs |
-| --- | ---: | ---: | ---: |
-| Area (µm²) | 213222.940 | 245,891.464 | 310,231.544 |
+|---|---:|---:|---:|
+| Area (µm²) | 213,222.940 | 245,891.464 | 310,231.544 |
 | Critical path (ns) | 1.28 | 1.34 | 1.36 |
 | Start-to-done latency (cycles) | 674 | 386 | 242 |
 | Worst slack at a 5 ns constraint (ns) | 3.68 | 3.62 | 3.60 |
@@ -274,7 +389,7 @@ The shell provides:
 - Clash
 - Yosys
 - Python
-- synthesis, benchmark, and STA helper commands
+- Synthesis, benchmark, and STA helper commands
 
 ## Build
 
@@ -294,13 +409,14 @@ tests/Test/NTT256.hs
 
 The tests cover:
 
-- Montgomery multiplication against ordinary modular multiplication;
-- Montgomery boundary cases;
-- zero-polynomial behavior;
-- full-transform agreement with `MLDSA.NTT.ntt`;
-- coefficient outputs remaining in `[0, q)`;
-- correct omission of zeta index zero;
-- randomized reduced-input cases.
+- Montgomery multiplication against ordinary modular multiplication
+- Montgomery boundary cases
+- Zero-polynomial behavior
+- Full-transform agreement with `MLDSA.NTT.ntt`
+- Coefficient outputs remaining in `[0, q)`
+- Correct omission of zeta index zero
+- Randomized reduced-input cases
+- AXI framing recovery, input gaps, stalled output beats, final `TLAST` and two successive frames
 
 Coefficient-memory mapping tests are located in:
 
@@ -308,7 +424,7 @@ Coefficient-memory mapping tests are located in:
 tests/Test/NTTCoeffMem.hs
 ```
 
-Ensure this module is imported and included in `tests/Main.hs`; compilation alone does not guarantee that its examples were executed.
+Ensure this module is imported and included in `tests/Main.hs`. Compilation alone does not guarantee that its examples were executed.
 
 Run all tests:
 
@@ -344,75 +460,31 @@ means compilation succeeded, but the selected filter did not match any test desc
 
 ## Benchmarking
 
-Run the complete NTT benchmark with:
+Run either target inside `nix develop`. Each command builds the design, checks the simulated transform against `MLDSA.NTT`, generates Clash HDL, runs Yosys synthesis and performs OpenSTA timing analysis.
 
 ```bash
 bench NTT
+bench NTTAxis
 ```
 
-The benchmark performs:
-
-1. Haskell build;
-2. NTT cycle simulation and a ramp-polynomial check against `MLDSA.NTT`;
-3. Clash HDL generation;
-4. Yosys synthesis;
-5. OpenSTA static timing analysis.
-
-For `NTT` (or `Component.NTT.topEntity`), the final metrics include `latency`
-in clock cycles. This is `doneCycle - startCycle`: elapsed clock periods from
-the single-cycle `start` pulse while idle to the first asserted `done`, with
-enable held high. It includes input capture, loading, all eight stages and
-their pipeline drains, and output unloading; reset and idle warm-up are excluded.
-The counter exists only in the simulation executable, so synthesis area and
-timing are unaffected. Other benchmark targets keep their existing metrics.
-
-Run just the measurement, without synthesis or STA, inside `nix develop`:
+For a faster check, run the stream tests and simulations without synthesis.
 
 ```bash
+stack test --test-arguments="--match NTTAxis"
 stack run ntt-cycles
+stack run ntt-cycles -- --axis
 ```
 
-It prints `NTT_CYCLES=<count>` on success and fails on a missing `done` within
-2048 cycles or a reference-output mismatch. The simulation runs even when HDL,
-synthesis, and STA results are cached, so a previous measurement is never reused
-after a PE-count or pipeline change.
+At eight PEs and eight lanes, expect `NTT_CYCLES=250` for the vector top and `NTT_CYCLES=297` for the stream top.
 
-The cycle-counting workflow requires `bench/NTTCycles.hs`, the `ntt-cycles`
-executable stanza in `ml-dsa.cabal`, and its integration in `scripts/bench.py`.
-These are the cycle-counting additions described below; an older checkout
-without those additions only performs build, HDL generation, synthesis, and STA.
+[NTTCycles.hs](bench/NTTCycles.hs) uses the ramp polynomial from 0 through 255 and checks the result against the software reference.
 
-### Cycle-counting files
+- **NTT** measures `doneCycle - startCycle` with enable held high.
+- **NTTAxis** measures `lastOutputCycle - firstInputCycle + 1` using accepted transfers. The source offers consecutive beats and the sink keeps ready high. The check includes the transfer count and output `TLAST`.
 
-| File | Responsibility |
-|---|---|
-| `bench/NTTCycles.hs` | Simulate `Component.NTT.topEntity`, find the first `done`, and compare the ramp-polynomial output with `MLDSA.NTT.ntt` |
-| `ml-dsa.cabal` | Define the `ntt-cycles` executable and its dependencies |
-| `scripts/bench.py` | Run the measurement for NTT targets and display the `latency` metric |
+The benchmark reruns simulation even when HDL, synthesis or STA results are cached.
 
-The printed stage durations in seconds measure tool execution time. The
-`latency` metric measures simulated hardware clock cycles; it is independent
-of how quickly the host runs the simulation. The latest reported measurement is 242 cycles for 8 PEs; cycle counts for
-other configurations must be measured separately.
-
-### Troubleshooting
-
-If the coefficient-memory configuration test rejects `16` while
-`Component.NTTConfig` selects 16 PEs, update the whitelist in
-`tests/Test/NTTCoeffMem.hs` from `[2, 4, 8]` to `[2, 4, 8, 16]`, then rerun
-`stack test`. This aligns the configuration check with the selected PE count;
-the transform and memory tests must still pass.
-
-For `IndentationError: unexpected indent` in `scripts/bench.py`, keep
-`cycles = None` inside `bench()`, aligned with the build call at four spaces.
-The `if resolved_target ...` statement also starts at four spaces, and its body
-starts at eight spaces. Use spaces consistently and check syntax before benchmarking:
-
-```bash
-python3 -m py_compile scripts/bench.py
-```
-
-Before comparing architectural changes, run the functional tests. A successful synthesis or timing report proves that the circuit was generated and analyzed; it does not prove that the NTT result is mathematically correct.
+Stage durations in seconds measure host execution time. The latency counter runs only in simulation and adds no hardware.
 
 ## Software reference
 
@@ -440,12 +512,12 @@ Hardware tests use Montgomery-domain zetas for the DUT. The software reference c
 
 The key-generation work includes functions and operations for:
 
-- seed generation and expansion;
-- matrix generation;
-- uniform polynomial sampling;
-- public-key polynomial construction;
-- seed expansion and key-generation intermediate values;
-- polynomial and NTT support used by key generation.
+- Seed generation and expansion
+- Matrix generation
+- Uniform polynomial sampling
+- Public-key polynomial construction
+- Seed expansion and key-generation intermediate values
+- Polynomial and NTT support used by key generation
 
 Relevant modules include:
 
@@ -459,8 +531,8 @@ MLDSA/NTT.hs
 ## Current limitations
 
 - Signing and verification are not yet complete.
-- The hardware currently implements the forward NTT datapath; hardware inverse NTT support remains future work.
-- The wide `Vec 256` input and output interface creates large top-level registers and routing.
+- The hardware currently implements the forward NTT datapath. Hardware inverse NTT support remains future work.
+- The parallel top's wide `Vec 256` input and output interface creates large top-level registers and routing.
 - The design waits for the pipeline to drain between stages rather than overlapping adjacent stages.
 - The synchronous twiddle table is replicated to provide one simultaneous read per PE.
 - The current standard-cell results are pre-layout and do not include clock-tree or routing effects.
@@ -471,13 +543,13 @@ MLDSA/NTT.hs
 
 Compared with the earlier fully combinational implementation, the current design:
 
-- reuses `PECount` pipelined butterfly PEs across all eight NTT stages;
-- issues `PECount` butterfly operations per issue cycle;
-- stores coefficients in a conflict-free `1.5N` memory organization;
-- reads `PECount` twiddle factors synchronously per issue cycle;
-- aligns coefficient data, twiddle data, and write metadata through explicit pipeline delays;
-- provides `start` and `done` control;
-- reduces the critical path while avoiding full combinational expansion of all 1024 butterfly operations.
+- Reuses `PECount` pipelined butterfly PEs across all eight NTT stages.
+- Issues `PECount` butterfly operations per issue cycle.
+- Stores coefficients in a conflict-free `1.5N` memory organization.
+- Reads `PECount` twiddle factors synchronously per issue cycle.
+- Aligns coefficient data, twiddle data, and write metadata through explicit pipeline delays.
+- Supports parallel `start`/`done` control and AXI4-Stream framing.
+- Reduces the critical path while avoiding full combinational expansion of all 1024 butterfly operations.
 
   
 
